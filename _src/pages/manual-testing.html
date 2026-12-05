@@ -1,0 +1,129 @@
+<!--meta {"path":"pages/manual-testing.html","page":"manual-testing","nav":"learn",
+"title":"Manual Testing: test case, bug report, severity vs priority | Belajar QA",
+"description":"Belajar manual testing dalam Bahasa Melayu: test plan, test scenario, test case, test data, test execution, bug report, severity vs priority dan defect life cycle."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / <a href="{root}pages/learn.html">Learn</a> / Manual Testing</p>
+    <span class="eyebrow">Modul 2 · Practice QA</span>
+    <h1>Manual Testing</h1>
+    <p class="lead">Skill harian QA: rancang test, tulis test case, jalankan test dan report bug yang developer suka baca. Lepas baca, terus praktis dalam <a href="{root}pages/practice-lab.html">Practice Lab</a>.</p>
+  </div>
+</div>
+<div class="wrap docs">
+{toc}
+<div class="doc-body">
+
+<section class="lesson" id="test-plan">
+  <h2>Test Plan</h2>
+  <p><b>Test plan</b> ialah dokumen yang terangkan <i>apa</i> yang akan ditest, <i>macam mana</i>, <i>bila</i> dan <i>oleh siapa</i>. Dalam team Agile, test plan selalunya ringkas (satu page Confluence), bukan dokumen 50 muka surat.</p>
+  <div class="tw"><table>
+    <tr><th>Bahagian</th><th>Isi</th><th>Contoh (feature checkout)</th></tr>
+    <tr><td>Scope</td><td>Apa yang masuk dan tak masuk</td><td>Masuk: cart, alamat, bayaran kad. Tak masuk: e-wallet (fasa 2)</td></tr>
+    <tr><td>Pendekatan</td><td>Jenis testing yang akan dibuat</td><td>Functional, regression, compatibility (Chrome, Safari)</td></tr>
+    <tr><td>Environment</td><td>Server dan device</td><td>Staging, iPhone 14, Android Samsung A54</td></tr>
+    <tr><td>Jadual</td><td>Bila mula dan siap</td><td>Sprint 12, 3–14 Mac</td></tr>
+    <tr><td>Kriteria siap</td><td>Bila boleh release</td><td>Tiada bug Critical/High yang terbuka</td></tr>
+    <tr><td>Risiko</td><td>Apa yang boleh ganggu</td><td>Payment gateway sandbox selalu down</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="test-scenario">
+  <h2>Test Scenario</h2>
+  <p><b>Test scenario</b> ialah idea besar tentang apa yang nak ditest, dalam satu ayat. Satu scenario boleh pecah jadi beberapa test case.</p>
+  <div class="grid">
+    <div class="box"><h3>Scenario</h3><p>“Check user boleh log masuk.”</p></div>
+    <div class="box"><h3>Test case daripadanya</h3><ul class="eg"><li>Login berjaya</li><li>Password salah</li><li>Field kosong</li><li>Akaun dikunci selepas 5 cubaan</li></ul></div>
+  </div>
+  <div class="box tip"><b>Tip:</b> mula dengan senarai scenario dulu. Ia bantu korang nampak gambaran penuh sebelum tenggelam dalam detail.</div>
+</section>
+
+<section class="lesson" id="testcase">
+  <h2>Tulis test case</h2>
+  <p>Test case ialah arahan step demi step untuk test satu benda, lengkap dengan expected result. Orang lain mesti boleh ikut tanpa kena tanya korang.</p>
+  <div class="tw"><table>
+    <tr><th>ID</th><th>Tajuk</th><th>Step</th><th>Data</th><th>Expected result</th></tr>
+    <tr><td>TC-01</td><td>Login berjaya</td><td>1. Buka page login<br>2. Isi emel dan password<br>3. Klik “Log masuk”</td><td>ali@contoh.my / Abc12345</td><td>Masuk ke dashboard, nama “Ali” dipaparkan</td></tr>
+    <tr><td>TC-02</td><td>Password salah</td><td>Sama macam TC-01 tapi guna password salah</td><td>ali@contoh.my / salah</td><td>Keluar mesej error yang jelas, tak masuk dashboard</td></tr>
+    <tr><td>TC-03</td><td>Field kosong</td><td>Klik “Log masuk” tanpa isi apa-apa</td><td>(kosong)</td><td>Field wajib ditanda, tiada request dihantar</td></tr>
+  </table></div>
+  <div class="box"><b>Checklist test case yang best:</b>
+    <ul><li>Satu test case, satu benda je yang diuji.</li><li>Step jelas dan boleh diulang.</li><li>Ada test data yang tepat.</li><li>Expected result boleh disahkan (pass atau fail, bukan pendapat).</li><li>Cover kes positif <i>dan</i> negatif.</li></ul></div>
+  <p><a class="btn soft small" href="{root}pages/practice-lab.html#playground">Praktis dalam Test Case Playground →</a></p>
+</section>
+
+<section class="lesson" id="test-data">
+  <h2>Test Data</h2>
+  <p><b>Test data</b> ialah input yang korang guna masa test. Data yang baik buat test boleh diulang dan cover pelbagai keadaan.</p>
+  <div class="tw"><table>
+    <tr><th>Jenis</th><th>Contoh untuk field emel</th></tr>
+    <tr><td>Sah (valid)</td><td>siti@contoh.my</td></tr>
+    <tr><td>Tak sah (invalid)</td><td>siti@, siti.contoh.my, @contoh.my</td></tr>
+    <tr><td>Sempadan (boundary)</td><td>Emel 254 aksara (maksimum), 255 aksara</td></tr>
+    <tr><td>Pelik (edge)</td><td>SITI@CONTOH.MY, emel dengan ruang di depan, emoji</td></tr>
+  </table></div>
+  <div class="box warn"><b>Jangan guna data customer sebenar</b> dalam environment test. Guna data palsu yang formatnya betul. Ini isu privasi (PDPA) dan keselamatan.</div>
+</section>
+
+<section class="lesson" id="execution">
+  <h2>Test Execution</h2>
+  <p>Execution ialah masa korang jalankan test case dan rekod keputusan. Setiap test case dapat satu status:</p>
+  <div class="grid">
+    <div class="box"><h3><span class="tag ok">Pass</span></h3><p>Actual result sama dengan expected result.</p></div>
+    <div class="box"><h3><span class="tag bad">Fail</span></h3><p>Actual result berbeza. Report bug dan link ke test case.</p></div>
+    <div class="box"><h3><span class="tag warn">Blocked</span></h3><p>Tak boleh test sebab ada halangan, contoh server down atau bug lain.</p></div>
+    <div class="box"><h3><span class="tag neutral">Not run</span></h3><p>Belum dijalankan lagi.</p></div>
+  </div>
+  <p>Hujung execution, sediakan ringkasan: berapa pass, fail, blocked, dan bug mana yang masih terbuka. Ini bantu team buat keputusan release.</p>
+</section>
+
+<section class="lesson" id="bug">
+  <h2>Report bug</h2>
+  <p>Bug report yang bagus jimatkan masa developer. Ini skill yang paling orang hargai dalam kerja QA harian.</p>
+<pre id="contoh-bug">Tajuk       : Butang "Bayar" tak respond kat Safari iPhone
+Environment : iPhone 14, iOS 17, Safari, build v2.3.1 (staging)
+Step        :
+  1. Tambah satu item ke cart
+  2. Pergi ke page checkout
+  3. Tekan butang "Bayar"
+Expected    : Page pengesahan pembayaran dibuka
+Actual      : Takde apa jadi, takde mesej error
+Kekerapan   : 5 dari 5 kali cuba
+Lampiran    : screen recording, console log
+Severity    : High    Priority: High</pre>
+  <p class="btn-row"><button class="btn small soft" type="button" data-copy-target="contoh-bug">Salin contoh</button><a class="btn small ghost" href="{root}pages/practice-lab.html#bug-generator">Cuba Bug Report Generator →</a></p>
+  <details><summary>Tip tulis report yang power</summary><ul><li>Satu bug, satu report.</li><li>Tajuk terangkan masalah dan kat mana.</li><li>Cuba reproduce sekali lagi sebelum report.</li><li>Attach screenshot atau screen recording.</li><li>Tulis fakta je, jangan salahkan developer.</li></ul></details>
+</section>
+
+<section class="lesson" id="severity">
+  <h2>Severity vs priority</h2>
+  <div class="grid">
+    <div class="box"><h3>Severity</h3><p>Seteruk mana impak teknikal bug tu.</p><ul class="eg"><li>App crash → <b>high</b></li><li>Typo kat page bantuan → <b>low</b></li></ul></div>
+    <div class="box"><h3>Priority</h3><p>Secepat mana kena fix. Biasanya business yang tentukan.</p><ul class="eg"><li>Logo salah kat homepage → severity <b>low</b>, tapi priority boleh jadi <b>high</b></li></ul></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Tahap severity</th><th>Maksud</th><th>Contoh</th></tr>
+    <tr><td>Critical</td><td>Sistem tak boleh guna langsung, data hilang</td><td>Semua user tak boleh log masuk</td></tr>
+    <tr><td>High</td><td>Feature utama rosak, tiada jalan lain</td><td>Butang “Bayar” tak berfungsi</td></tr>
+    <tr><td>Medium</td><td>Feature rosak tapi ada jalan lain</td><td>Filter harga salah, tapi carian masih jalan</td></tr>
+    <tr><td>Low</td><td>Kosmetik atau kecil</td><td>Typo, warna butang tak ikut design</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="lifecycle">
+  <h2>Defect Life Cycle</h2>
+  <p>New → Assigned → In progress → Ready for retest → Closed. Kalau retest masih gagal: Reopened. Bug pun boleh ditanda “Not a bug”, “Cannot reproduce” atau “Deferred”.</p>
+  <div class="tw"><table>
+    <tr><th>Status</th><th>Siapa</th><th>Apa jadi</th></tr>
+    <tr><td>New</td><td>QA</td><td>Bug baru direport</td></tr>
+    <tr><td>Assigned</td><td>Lead / PM</td><td>Bug diberi kepada developer</td></tr>
+    <tr><td>In progress</td><td>Developer</td><td>Sedang dibaiki</td></tr>
+    <tr><td>Ready for retest</td><td>Developer</td><td>Fix dah masuk build test</td></tr>
+    <tr><td>Closed</td><td>QA</td><td>Retest lulus</td></tr>
+    <tr><td>Reopened</td><td>QA</td><td>Retest masih gagal, balik ke developer</td></tr>
+  </table></div>
+  <details><summary>Apa maksud “Not a bug”, “Cannot reproduce” dan “Deferred”?</summary>
+    <ul><li><b>Not a bug</b>: sistem memang patut berkelakuan begitu ikut requirement.</li><li><b>Cannot reproduce</b>: developer tak dapat ulang masalah. Tambah detail environment dan step.</li><li><b>Deferred</b>: bug sah, tapi akan dibaiki dalam release akan datang.</li></ul></details>
+</section>
+
+</div>
+</div>

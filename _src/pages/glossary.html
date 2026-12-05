@@ -1,0 +1,28 @@
+<!--meta {"path":"pages/glossary.html","page":"glossary","nav":"glossary","scripts":["glossary.js"],
+"title":"Glosari QA: istilah software testing dalam Bahasa Melayu | Belajar QA",
+"description":"Kamus istilah QA dan software testing dalam Bahasa Melayu dengan contoh praktikal. Cari ikut kata kunci, huruf A–Z atau kategori."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Glossary</p>
+    <span class="eyebrow">Kamus QA</span>
+    <h1>Glosari QA</h1>
+    <p class="lead">Istilah yang korang akan dengar dalam kerja, kelas dan interview QA, diterangkan dalam bahasa mudah dengan contoh sebenar.</p>
+  </div>
+</div>
+<section class="section tight" id="glosari">
+  <div class="wrap">
+    <div class="tool">
+      <label for="cari" class="label">Cari istilah</label>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <input id="cari" type="search" placeholder="Cari istilah, contoh: regression" autocomplete="off" aria-describedby="gl-count">
+        <button type="button" class="btn ghost small" id="gl-clear">Reset</button>
+      </div>
+      <div class="az" id="gl-az" role="group" aria-label="Tapis ikut huruf"></div>
+      <div class="chips" id="gl-cats" role="group" aria-label="Tapis ikut kategori"></div>
+      <p class="gl-count" id="gl-count" aria-live="polite"></p>
+    </div>
+    <div class="gl-list" id="gl"><p class="muted">Memuatkan glosari…</p></div>
+    <p id="kosong" hidden>Tak jumpa istilah tu. Cuba kata kunci lain.</p>
+    <div data-rate="glosari" style="margin-top:24px"></div>
+  </div>
+</section>

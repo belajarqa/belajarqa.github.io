@@ -1,0 +1,71 @@
+<!--meta {"path":"pages/start-here.html","page":"start-here","nav":"start",
+"title":"Start Here: Apa itu QA dan macam mana nak mula | Belajar QA",
+"description":"Pengenalan QA untuk newbie non-IT: apa itu QA, kerja harian QA tester, perlu coding ke tak, dan skill yang patut belajar dulu."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Start Here</p>
+    <span class="eyebrow">Langkah pertama</span>
+    <h1>Start Here: kenal dunia QA</h1>
+    <p class="lead">Tak pernah kerja IT? Tak apa. Baca 5 bahagian pendek ni dulu. Lepas tu korang akan tahu apa yang QA buat, dan sama ada kerjaya ni sesuai dengan korang.</p>
+    <div class="btn-row"><a class="btn" href="#apa-qa">Mula baca</a><a class="btn ghost" href="{root}pages/career.html#assessment">Buat career assessment</a></div>
+  </div>
+</div>
+<div class="wrap docs">
+{toc}
+<div class="doc-body">
+
+<section class="lesson" id="apa-qa">
+  <h2>Apa itu QA?</h2>
+  <p><b>QA (Quality Assurance)</b> ialah kerja pastikan software berfungsi dengan betul sebelum sampai kat user. QA akan baca requirement, test app, cari bug, report dengan jelas, lepas tu confirm bug tu dah settle.</p>
+  <p>Bayangkan app bank, e-hailing atau kedai online yang korang guna setiap hari. Sebelum feature baru sampai kat telefon korang, ada orang yang dah cuba pelbagai cara untuk "rosakkan" feature tu dulu. Itulah kerja QA.</p>
+  <div class="box tip"><b>Real life:</b> kebanyakan company guna “QA” dan “tester” untuk job yang sama. Jangan stress pasal beza ni masa interview, tapi kena faham la. Beza QA, QC dan testing ada dalam <a href="{root}pages/fundamentals.html#qa-qc">QA Fundamentals</a>.</div>
+</section>
+
+<section class="lesson" id="kerja-qa">
+  <h2>Apa kerja QA tester setiap hari?</h2>
+  <p>Kerja QA bukan sekadar "klik-klik app". Ini contoh hari biasa seorang junior QA dalam team Agile:</p>
+  <div class="tw"><table>
+    <tr><th>Masa</th><th>Aktiviti</th><th>Contoh</th></tr>
+    <tr><td>Pagi</td><td>Daily stand-up dengan team</td><td>“Semalam saya test feature checkout, jumpa 2 bug. Hari ni saya retest fix dia.”</td></tr>
+    <tr><td>Pagi</td><td>Baca requirement atau user story</td><td>Faham apa yang feature “tukar alamat” patut buat</td></tr>
+    <tr><td>Tengah hari</td><td>Tulis dan jalankan test case</td><td>Test tukar alamat dengan poskod sah, tak sah dan kosong</td></tr>
+    <tr><td>Petang</td><td>Report bug dalam Jira</td><td>Tulis step, expected result, actual result, screenshot</td></tr>
+    <tr><td>Petang</td><td>Retest dan regression</td><td>Pastikan fix developer betul dan tak rosakkan benda lain</td></tr>
+  </table></div>
+  <p>Selain tu, QA selalu berbincang dengan developer, product owner dan business analyst untuk jelaskan requirement yang kabur.</p>
+</section>
+
+<section class="lesson" id="coding">
+  <h2>Perlu pandai coding ke?</h2>
+  <p><b>Untuk mula: tak perlu.</b> Ramai junior QA dan UAT tester mula dengan manual testing tanpa tulis code langsung. Yang penting ialah logik, ketelitian dan cara tulis yang jelas.</p>
+  <p><b>Untuk berkembang: ya, sikit-sikit.</b> Job QA yang gaji lebih tinggi biasanya minta automation. Masa tu korang perlu asas JavaScript atau Python. Tapi itu langkah ke-5 dalam roadmap, bukan langkah pertama.</p>
+  <div class="grid">
+    <div class="box"><h3>Tak perlu coding</h3><p>Manual testing, UAT, test case, bug report, Jira, exploratory testing.</p></div>
+    <div class="box"><h3>Sikit coding membantu</h3><p>SQL asas, API testing dengan Postman, baca console error.</p></div>
+    <div class="box"><h3>Perlu coding</h3><p>Automation dengan Playwright atau Selenium, CI/CD, role SDET.</p></div>
+  </div>
+</section>
+
+<section class="lesson" id="non-it">
+  <h2>Boleh ke orang non-IT jadi QA?</h2>
+  <p><b>Boleh.</b> Degree IT bukan satu-satunya jalan. Ramai QA bermula dari perbankan, customer service, kesihatan, logistik atau manufacturing. Pengalaman domain tu sebenarnya satu kelebihan, sebab korang faham masalah user sebenar.</p>
+  <p>Tapi korang kena buktikan skill dengan cara lain: sijil (contoh ISTQB Foundation), portfolio test case dan bug report, dan projek kecil yang boleh ditunjuk masa interview.</p>
+  <div class="box warn"><b>Jujur dengan diri sendiri:</b> pasaran kerja junior memang kompetitif. Proses cari kerja boleh ambil masa. Kami terangkan strategi realistik dalam <a href="{root}pages/career.html#peralihan">Switch dari bidang non-IT</a>.</div>
+</section>
+
+<section class="lesson" id="skill">
+  <h2>Skill yang newbie patut belajar</h2>
+  <h3>Sifat yang membantu seorang QA</h3>
+  <ul><li>Teliti, dan suka tanya “macam mana kalau…?”</li><li>Pandai tulis dengan jelas, supaya developer faham bug korang tanpa kena tanya banyak kali.</li><li>Sabar bila bug susah nak reproduce.</li><li>Boleh berbincang elok dengan developer, product manager dan client.</li></ul>
+  <h3>Skill teknikal ikut turutan</h3>
+  <ol>
+    <li><b>Konsep asas</b>: SDLC, STLC, jenis testing. Mula di <a href="{root}pages/fundamentals.html">QA Fundamentals</a>.</li>
+    <li><b>Manual testing</b>: test case dan bug report. Praktis dalam <a href="{root}pages/practice-lab.html">Practice Lab</a>.</li>
+    <li><b>Tools</b>: Jira, DevTools, Postman, SQL. Baca <a href="{root}pages/tools.html">QA Tools</a>.</li>
+    <li><b>Automation</b>: bila asas dah kukuh. Baca <a href="{root}pages/automation.html">Automation Testing</a>.</li>
+  </ol>
+  <div class="box tip"><b>Next step:</b> buka <a href="{root}pages/fundamentals.html">QA Fundamentals</a> dan tandakan setiap bahagian yang dah siap. Progress korang akan naik dalam <a href="{root}pages/progress.html">Progress saya</a>.</div>
+</section>
+
+</div>
+</div>

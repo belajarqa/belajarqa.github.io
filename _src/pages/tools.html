@@ -1,0 +1,106 @@
+<!--meta {"path":"pages/tools.html","page":"tools","nav":"learn",
+"title":"QA Tools: Jira, Postman, SQL, DevTools, GitHub | Belajar QA",
+"description":"Tool QA yang selalu diminta dalam iklan job di Malaysia: Jira, TestRail/Zephyr, Postman untuk API testing, SQL, browser DevTools, Git dan GitHub."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / <a href="{root}pages/learn.html">Learn</a> / QA Tools</p>
+    <span class="eyebrow">Modul 4 · Tools</span>
+    <h1>QA Tools</h1>
+    <p class="lead">Tool yang paling kerap keluar dalam iklan job QA. Tak perlu master semua sekali gus. Mula dengan Jira dan DevTools, lepas tu Postman dan SQL.</p>
+  </div>
+</div>
+<div class="wrap" style="padding-top:36px">
+  <h2 class="sr">Ringkasan tools</h2>
+  <div class="grid">
+    <div class="box"><h3>JIRA</h3><p>Untuk track task dan bug. Paling kerap muncul dalam iklan job QA.</p></div>
+    <div class="box"><h3>TestRail / Zephyr</h3><p>Simpan dan urus test case serta keputusan test.</p></div>
+    <div class="box"><h3>Postman</h3><p>Test API tanpa perlu UI. Senang belajar dan sangat berguna.</p></div>
+    <div class="box"><h3>SQL</h3><p>Check data dalam database. Start dengan <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>.</p></div>
+    <div class="box"><h3>Browser DevTools</h3><p>Tekan F12 untuk tengok console error dan network request. Tool harian QA.</p></div>
+    <div class="box"><h3>Git asas</h3><p>Ramai team simpan script test dalam Git. Cukup faham clone, commit, pull.</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px">Playwright dan Selenium diterangkan dalam <a href="{root}pages/automation.html#playwright">Automation Testing</a>.</p>
+</div>
+<div class="wrap docs">
+{toc}
+<div class="doc-body">
+
+<section class="lesson" id="jira">
+  <h2>Jira</h2>
+  <p>Jira ialah tool project management yang paling banyak digunakan oleh team software. QA guna Jira untuk report bug, track status, dan link bug kepada user story.</p>
+  <ul>
+    <li><b>Issue type</b>: Story, Task, Bug, Epic.</li>
+    <li><b>Board</b>: kolum To Do → In Progress → In Review → Done.</li>
+    <li><b>JQL</b>: carian lanjutan, contoh <code>project = SHOP AND type = Bug AND status != Done</code>.</li>
+  </ul>
+  <div class="box tip"><b>Praktis percuma:</b> daftar akaun Jira Free, buat project sendiri, dan report 5 bug yang korang jumpa kat mana-mana website.</div>
+</section>
+
+<section class="lesson" id="test-mgmt">
+  <h2>Test management tools</h2>
+  <p>Tool macam <b>TestRail</b>, <b>Zephyr</b> (plugin Jira) dan <b>Xray</b> simpan test case, susun test run dan rekod keputusan pass/fail. Untuk projek kecil, ramai team guna Google Sheets atau Excel.</p>
+  <p>Konsep yang sama dalam semua tool: <b>test suite</b> (kumpulan test case), <b>test run</b> (satu pusingan execution), dan <b>traceability</b> (link test case kepada requirement dan bug).</p>
+  <p><a class="btn soft small" href="{root}pages/practice-lab.html#playground">Cuba Test Case Playground (export CSV) →</a></p>
+</section>
+
+<section class="lesson" id="postman">
+  <h2>Postman &amp; API testing</h2>
+  <p><b>API</b> ialah cara satu sistem bercakap dengan sistem lain. Contoh: app mudah alih minta senarai produk dari server. Dengan Postman, korang boleh test API terus tanpa UI.</p>
+  <div class="tw"><table>
+    <tr><th>Method</th><th>Guna untuk</th><th>Status code biasa</th></tr>
+    <tr><td>GET</td><td>Ambil data</td><td>200 OK, 404 Not Found</td></tr>
+    <tr><td>POST</td><td>Cipta data baru</td><td>201 Created, 400 Bad Request</td></tr>
+    <tr><td>PUT / PATCH</td><td>Kemas kini data</td><td>200 OK</td></tr>
+    <tr><td>DELETE</td><td>Padam data</td><td>204 No Content</td></tr>
+    <tr><td>(semua)</td><td>Tak log masuk / tiada akses</td><td>401 Unauthorized, 403 Forbidden</td></tr>
+  </table></div>
+<pre><code>// Contoh test dalam tab "Tests" Postman
+pm.test("Status 201 bila cipta order", () => {
+  pm.response.to.have.status(201);
+});
+pm.test("Response ada order id", () => {
+  pm.expect(pm.response.json()).to.have.property("id");
+});</code></pre>
+</section>
+
+<section class="lesson" id="sql">
+  <h2>SQL untuk QA</h2>
+  <p>QA guna SQL untuk check data betul-betul disimpan dalam database, contoh selepas user buat order. Cukup faham <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, <code>COUNT</code> untuk mula.</p>
+  <h3>Contoh SQL yang QA selalu guna</h3>
+<pre>-- Check order yang dibuat hari ini
+SELECT id, status, jumlah
+FROM pesanan
+WHERE tarikh = CURRENT_DATE;
+
+-- Pastikan setiap order ada customer
+SELECT p.id
+FROM pesanan p
+LEFT JOIN pelanggan c ON p.pelanggan_id = c.id
+WHERE c.id IS NULL;</pre>
+  <p>Query kedua cari order yang <i>tiada</i> customer. Kalau ada hasil, itu tanda bug integriti data.</p>
+</section>
+
+<section class="lesson" id="devtools">
+  <h2>Browser DevTools</h2>
+  <p>Tekan <kbd>F12</kbd> (atau <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> di Mac). Tab yang QA paling selalu guna:</p>
+  <ul>
+    <li><b>Console</b>: error JavaScript. Salin error ni dalam bug report.</li>
+    <li><b>Network</b>: tengok request API, status code dan masa respons.</li>
+    <li><b>Device toolbar</b>: test paparan mobile dan tablet.</li>
+    <li><b>Application</b>: tengok cookie dan localStorage.</li>
+  </ul>
+  <div class="box tip"><b>Cuba sekarang:</b> buka DevTools kat page ni, pergi tab Application → Local Storage. Korang akan nampak progress belajar korang disimpan di situ.</div>
+</section>
+
+<section class="lesson" id="github">
+  <h2>Git &amp; GitHub</h2>
+  <p>Ramai team simpan script test dalam Git. Cukup faham clone, commit, pull untuk mula. GitHub pula tempat terbaik untuk letak <b>portfolio QA</b> korang: test case, bug report contoh dan projek automation.</p>
+<pre><code>git clone https://github.com/nama-korang/qa-portfolio.git
+git add .
+git commit -m "Tambah test case untuk page login"
+git push</code></pre>
+  <p>Website ni sendiri di-host secara percuma dengan GitHub Pages.</p>
+</section>
+
+</div>
+</div>

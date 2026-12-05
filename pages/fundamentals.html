@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ms" data-root="../">
+<head>
+<meta charset="utf-8">
+<!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}catch(e){}})();</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TMH6JF47');</script>
+<!-- End Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};window.track=function(n,o){try{gtag("event",n,o||{})}catch(e){}};</script>
+<title>QA Fundamentals: SDLC, STLC dan konsep testing | Belajar QA</title>
+<meta name="description" content="Konsep asas software testing dalam Bahasa Melayu: SDLC, STLC, QA vs QC, verification vs validation, 7 prinsip testing, jenis testing dan teknik design test.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Belajar QA">
+<meta name="theme-color" content="#7954DB">
+<link rel="canonical" href="https://belajarqa.github.io/pages/fundamentals.html">
+<link rel="alternate" hreflang="ms-MY" href="https://belajarqa.github.io/pages/fundamentals.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237954DB'/%3E%3Cpath d='M28 52l15 15 30-34' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:site_name" content="Belajar QA">
+<meta property="og:title" content="QA Fundamentals: SDLC, STLC dan konsep testing | Belajar QA">
+<meta property="og:description" content="Konsep asas software testing dalam Bahasa Melayu: SDLC, STLC, QA vs QC, verification vs validation, 7 prinsip testing, jenis testing dan teknik design test.">
+<meta property="og:url" content="https://belajarqa.github.io/pages/fundamentals.html">
+<meta property="og:image" content="https://belajarqa.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QA Fundamentals: SDLC, STLC dan konsep testing | Belajar QA">
+<meta name="twitter:description" content="Konsep asas software testing dalam Bahasa Melayu: SDLC, STLC, QA vs QC, verification vs validation, 7 prinsip testing, jenis testing dan teknik design test.">
+<meta name="twitter:image" content="https://belajarqa.github.io/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="fundamentals">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMH6JF47"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Belajar QA, laman utama"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Menu utama">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../pages/start-here.html">Start Here</a></li><li><a href="../pages/learn.html" aria-current="page">Learn</a></li><li><a href="../pages/practice-lab.html">Practice Lab</a></li><li><a href="../pages/career.html">QA Career</a></li><li><a href="../pages/glossary.html">Glossary</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <a class="progress-pill" href="../pages/progress.html"><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Tukar tema"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="kandungan">
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../pages/learn.html">Learn</a> / QA Fundamentals</p>
+    <span class="eyebrow">Modul 1 · Learn QA</span>
+    <h1>QA Fundamentals</h1>
+    <p class="lead">Konsep asas yang keluar dalam kerja harian, exam ISTQB dan hampir setiap interview QA. Baca ikut turutan, tandakan selesai bila dah faham.</p>
+  </div>
+</div>
+<div class="wrap docs">
+<nav class="toc" aria-label="Isi kandungan page"><h2>Dalam page ni</h2><ol><li><a href="#asas-testing">Asas software testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#sdlc">SDLC: lifecycle untuk develop software<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#stlc">STLC: lifecycle untuk testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#qa-qc">QA vs QC vs Testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#verif-valid">Verification vs Validation<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#prinsip">7 prinsip testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#fn-nfn">Functional vs Non-functional testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#pos-neg">Positive vs Negative testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#reg-smoke-sanity">Regression, Smoke &amp; Sanity testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#teknik">Teknik design test<span class="tick" aria-hidden="true">✓</span></a></li></ol></nav>
+<div class="doc-body">
+
+<section class="lesson" id="asas-testing">
+  <h2>Asas software testing</h2>
+  <p><b>Software testing</b> ialah proses check sama ada software buat apa yang sepatutnya, dan tak buat apa yang tak sepatutnya. Tujuannya bukan buktikan software tu sempurna, tapi kurangkan risiko sebelum user sebenar jumpa masalah.</p>
+  <p>Kenapa testing penting? Bug yang dijumpa awal (masa requirement atau development) jauh lebih murah untuk dibaiki berbanding bug yang dijumpa oleh customer selepas release.</p>
+  <div class="box tip"><b>Ingat:</b> testing tunjuk kewujudan bug, bukan ketiadaan bug. Kalau test korang tak jumpa bug, maksudnya risiko dah berkurang, bukan software tu 100% bebas bug.</div>
+</section>
+
+<section class="lesson" id="sdlc">
+  <h2>SDLC: lifecycle untuk develop software</h2>
+  <p>Software dibina melalui beberapa peringkat: <b>requirement → design → development → testing → release → maintenance</b>. Dua model biasa ialah <b>Waterfall</b> (siap satu peringkat baru pergi ke seterusnya) dan <b>Agile/Scrum</b> (kerja dalam kitaran pendek yang dipanggil sprint, 1–4 minggu). Kebanyakan tech company kat Malaysia guna Agile.</p>
+  <div class="grid">
+    <div class="box"><h3>Waterfall</h3><p>Turutan tetap. Testing berlaku selepas development siap. Sesuai untuk projek yang requirement dia jarang berubah.</p></div>
+    <div class="box"><h3>Agile / Scrum</h3><p>QA terlibat dari awal setiap sprint. Test berlaku sepanjang masa, bukan hanya di hujung.</p></div>
+  </div>
+</section>
+
+<section class="lesson" id="stlc">
+  <h2>STLC: lifecycle untuk testing</h2>
+  <ol>
+    <li><b>Analyse requirement</b>: faham apa yang kena test.</li>
+    <li><b>Test planning</b>: tentukan scope, jadual, tools.</li>
+    <li><b>Design test case</b>: tulis step dan expected result.</li>
+    <li><b>Setup environment</b>: server test, test data, akaun test.</li>
+    <li><b>Execute test</b>: run test dan report bug.</li>
+    <li><b>Test closure</b>: rumusan keputusan dan apa yang dipelajari.</li>
+  </ol>
+</section>
+
+<section class="lesson" id="qa-qc">
+  <h2>QA vs QC vs Testing</h2>
+  <div class="grid">
+    <div class="box"><h3>QA</h3><p>Pastikan <b>proses</b> develop software ada kualiti. Fokus untuk cegah masalah.</p></div>
+    <div class="box"><h3>QC</h3><p>Check <b>produk</b> dah ikut requirement ke belum. Fokus untuk kesan masalah.</p></div>
+    <div class="box"><h3>Testing</h3><p>Aktiviti run test untuk cari bug. Ini bahagian utama dalam QC.</p></div>
+  </div>
+  <p>Contoh mudah: QA tetapkan yang setiap feature mesti ada code review dan test case sebelum release (proses). QC pula semak build minggu ni memang ikut requirement (produk).</p>
+</section>
+
+<section class="lesson" id="verif-valid">
+  <h2>Verification vs Validation</h2>
+  <div class="tw"><table>
+    <tr><th></th><th>Verification</th><th>Validation</th></tr>
+    <tr><td><b>Soalan</b></td><td>Adakah kita bina produk dengan <b>betul</b>?</td><td>Adakah kita bina produk yang <b>betul</b>?</td></tr>
+    <tr><td><b>Fokus</b></td><td>Ikut spec, design dan standard</td><td>Penuhi keperluan sebenar user</td></tr>
+    <tr><td><b>Cara</b></td><td>Review dokumen, walkthrough, code review</td><td>Jalankan test, UAT</td></tr>
+    <tr><td><b>Contoh</b></td><td>Semak skrin login ikut design Figma</td><td>User boleh log masuk dengan mudah dan selamat</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="prinsip">
+  <h2>7 prinsip testing</h2>
+  <p>Ini prinsip dari syllabus ISTQB Foundation. Selalu keluar dalam exam dan interview.</p>
+  <ol>
+    <li><b>Testing tunjuk kewujudan defect</b>, bukan buktikan tiada defect.</li>
+    <li><b>Exhaustive testing mustahil.</b> Tak boleh test semua kombinasi, jadi pilih ikut risiko.</li>
+    <li><b>Test awal jimat masa dan kos.</b> Libatkan QA dari peringkat requirement.</li>
+    <li><b>Defect berkumpul.</b> Kebanyakan bug biasanya datang dari beberapa modul je.</li>
+    <li><b>Pesticide paradox.</b> Test yang sama diulang lama-lama tak jumpa bug baru. Kemas kini test case.</li>
+    <li><b>Testing bergantung pada konteks.</b> App bank dan game mudah alih ditest dengan cara berbeza.</li>
+    <li><b>Absence-of-errors fallacy.</b> Software tanpa bug pun tak berguna kalau tak penuhi keperluan user.</li>
+  </ol>
+</section>
+
+<section class="lesson" id="fn-nfn">
+  <h2>Functional vs Non-functional testing</h2>
+  <p><b>Functional</b> check <i>apa</i> sistem buat (feature ikut requirement). <b>Non-functional</b> check <i>sebaik mana</i> sistem buat (laju, selamat, senang guna).</p>
+  <h3>Jenis testing yang wajib tahu</h3>
+  <div class="tw"><table>
+    <tr><th>Jenis</th><th>Maksudnya</th><th>Contoh</th></tr>
+    <tr><td>Functional</td><td>Berfungsi ikut requirement</td><td>Butang “Daftar” boleh create akaun</td></tr>
+    <tr><td>Regression</td><td>Feature lama masih okey lepas ada perubahan</td><td>Lepas tambah payment, login masih boleh guna</td></tr>
+    <tr><td>Smoke</td><td>Fast check: build ni boleh test ke tak?</td><td>App boleh buka dan login</td></tr>
+    <tr><td>Sanity</td><td>Check fokus lepas fix kecil</td><td>Bug password dah okey</td></tr>
+    <tr><td>UAT</td><td>User/client confirm sistem memang sesuai</td><td>Staf bank test flow lulus pinjaman</td></tr>
+    <tr><td>Performance</td><td>Laju ke tak, tahan bebanan yang tinggi ke tak</td><td>1,000 user masuk serentak</td></tr>
+    <tr><td>Usability</td><td>Senang guna ke tak</td><td>User baru faham cara nak bayar tanpa pertolongan</td></tr>
+    <tr><td>Compatibility</td><td>Browse kat pelbagai browser/device</td><td>Chrome, Safari, Android, iPhone</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="pos-neg">
+  <h2>Positive vs Negative testing</h2>
+  <div class="grid">
+    <div class="box"><h3>Positive testing</h3><p>Guna input yang sah dan check sistem berjaya.</p><ul class="eg"><li>Login dengan emel dan password betul → masuk dashboard</li></ul></div>
+    <div class="box"><h3>Negative testing</h3><p>Guna input yang salah atau pelik dan check sistem handle dengan elok.</p><ul class="eg"><li>Password salah → mesej error jelas, tak crash</li><li>Field kosong, simbol pelik, teks terlalu panjang</li></ul></div>
+  </div>
+  <div class="box tip"><b>Tip:</b> newbie selalu tulis positive test je. Bug paling banyak bersembunyi dalam negative test.</div>
+</section>
+
+<section class="lesson" id="reg-smoke-sanity">
+  <h2>Regression, Smoke &amp; Sanity testing</h2>
+  <div class="tw"><table>
+    <tr><th></th><th>Smoke</th><th>Sanity</th><th>Regression</th></tr>
+    <tr><td><b>Bila</b></td><td>Setiap build baru</td><td>Lepas fix atau perubahan kecil</td><td>Sebelum release, lepas perubahan besar</td></tr>
+    <tr><td><b>Skop</b></td><td>Luas tapi cetek</td><td>Sempit dan fokus</td><td>Luas dan mendalam</td></tr>
+    <tr><td><b>Soalan</b></td><td>Build ni stabil untuk ditest?</td><td>Fix ni betul-betul jalan?</td><td>Benda lama masih okey?</td></tr>
+    <tr><td><b>Contoh</b></td><td>App buka, login, menu utama keluar</td><td>Bug reset password dah settle</td><td>Run semua test login, cart, payment</td></tr>
+  </table></div>
+  <p>Regression selalunya calon terbaik untuk automation, sebab ia diulang setiap release.</p>
+</section>
+
+<section class="lesson" id="teknik">
+  <h2>Teknik design test</h2>
+  <div class="grid">
+    <div class="box"><h3>Equivalence partitioning</h3><p>Bahagikan input kepada kumpulan yang bagi hasil sama, lepas tu test satu wakil dari setiap kumpulan. Contoh: field kuantiti terima 1–10. Ada 3 kumpulan: 0 dan ke bawah (tak sah), 1–10 (sah), 11 dan ke atas (tak sah). Test satu je dari setiap kumpulan, macam -1, 5 dan 15.</p></div>
+    <div class="box"><h3>Boundary value analysis</h3><p>Test kat sempadan. Kalau umur sah 18–60, test 17, 18, 60, 61.</p></div>
+    <div class="box"><h3>Exploratory testing</h3><p>Explore app tanpa script, sambil catat apa yang korang jumpa.</p></div>
+  </div>
+  <div class="box tip"><b>Tip:</b> banyak bug muncul kat sempadan dan kes “pelik” macam field kosong, huruf besar/kecil, simbol, nama panjang, dan klik dua kali.</div>
+  <p><a class="btn soft small" href="../pages/practice-lab.html#kuiz">Uji kefahaman dalam kuiz →</a></p>
+</section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+        <p style="margin-top:14px;max-width:340px">Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.</p>
+      </div>
+      <div>
+        <h2>Belajar</h2>
+        <ul>
+          <li><a href="../pages/start-here.html">Start Here</a></li>
+          <li><a href="../pages/fundamentals.html">QA Fundamentals</a></li>
+          <li><a href="../pages/manual-testing.html">Manual Testing</a></li>
+          <li><a href="../pages/automation.html">Automation Testing</a></li>
+          <li><a href="../pages/tools.html">QA Tools</a></li>
+          <li><a href="../pages/glossary.html">Glossary</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Praktis &amp; kerjaya</h2>
+        <ul>
+          <li><a href="../pages/practice-lab.html">Practice Lab</a></li>
+          <li><a href="../pages/career.html">QA Career</a></li>
+          <li><a href="../pages/progress.html">Progress saya</a></li>
+          <li><a href="../pages/career.html#sumber">Resources luar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tentang &amp; hubungi</h2>
+        <ul>
+          <li><a href="../index.html#about">Tentang Belajar QA</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Bagi feedback</a></li>
+          <li><a href="https://github.com/belajarqa/belajarqa.github.io/issues" target="_blank" rel="noopener noreferrer">Report isu di GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© <span data-year>2026</span> Belajar QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja.</span>
+      <span>Progress disimpan dalam browser korang sahaja.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

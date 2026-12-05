@@ -1,0 +1,137 @@
+<!--meta {"path":"pages/practice-lab.html","page":"practice-lab","nav":"lab","scripts":["quiz.js","bugreport.js","playground.js"],
+"title":"Practice Lab: kuiz QA, bug report generator, test case playground | Belajar QA",
+"description":"Praktis kerja QA sebenar: kuiz 3 tahap dengan penerangan jawapan, Bug Report Generator dan Test Case Playground dengan export CSV. Percuma, dalam Bahasa Melayu."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Practice Lab</p>
+    <span class="eyebrow">Belajar. Praktis. Jadi QA.</span>
+    <h1>Practice Lab</h1>
+    <p class="lead">Baca je tak cukup. Uji kefahaman dengan kuiz, tulis bug report yang profesional, dan praktis tulis test case untuk login, pendaftaran dan shopping cart.</p>
+    <div class="btn-row">
+      <a class="btn" href="#kuiz">🧪 Kuiz QA</a>
+      <a class="btn ghost" href="#bug-generator">🐞 Bug Report Generator</a>
+      <a class="btn ghost" href="#playground">📋 Test Case Playground</a>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="kuiz">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Latihan 1</span>
+      <h2>Kuiz QA</h2>
+      <p class="muted">24 soalan dalam 3 tahap. Pilih tahap, jawab, dan baca penerangan setiap jawapan. Lulus 60% untuk tandakan tahap tu siap dalam progress korang.</p>
+    </div>
+    <div class="quiz" id="kuizkotak" data-quiz data-quiz-src="data/quiz.json" data-quiz-level="beginner" aria-live="polite"><p class="muted">Memuatkan kuiz…</p><noscript><div class="box warn">Kuiz ni perlukan JavaScript.</div></noscript></div>
+    <div data-rate="kuiz" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="section alt" id="bug-generator">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Latihan 2</span>
+      <h2>Bug Report Generator</h2>
+      <p class="muted">Isi borang, tengok preview, dan salin bug report yang tersusun untuk Jira atau email. Draf disimpan dalam browser korang.</p>
+    </div>
+    <div class="tool-grid">
+      <form class="tool" id="bug-form" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="bug-title">Tajuk bug <span class="req" aria-hidden="true">*</span></label>
+            <input id="bug-title" name="title" type="text" required aria-describedby="err-title hint-title" maxlength="160" placeholder="Contoh: Butang Bayar tak respond kat Safari iPhone">
+            <span class="hint" id="hint-title">Terangkan masalah dan kat mana, dalam satu ayat.</span><span class="err" id="err-title"></span></div>
+          <div class="field full"><label for="bug-env">Environment <span class="req" aria-hidden="true">*</span></label>
+            <input id="bug-env" name="environment" type="text" required aria-describedby="err-environment" placeholder="Device, OS, browser, versi build, server (staging/production)">
+            <span class="err" id="err-environment"></span></div>
+          <div class="field full"><label for="bug-pre">Prasyarat (preconditions)</label>
+            <input id="bug-pre" name="preconditions" type="text" placeholder="Contoh: user dah log masuk, ada item dalam cart"></div>
+          <div class="field full"><label for="bug-steps">Step untuk reproduce <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-steps" name="steps" required aria-describedby="hint-steps err-steps" placeholder="Satu step satu baris"></textarea>
+            <span class="hint" id="hint-steps">Satu step setiap baris. Nombor akan ditambah automatik.</span><span class="err" id="err-steps"></span></div>
+          <div class="field"><label for="bug-exp">Expected result <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-exp" name="expected" required aria-describedby="err-expected" style="min-height:72px"></textarea><span class="err" id="err-expected"></span></div>
+          <div class="field"><label for="bug-act">Actual result <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-act" name="actual" required aria-describedby="err-actual" style="min-height:72px"></textarea><span class="err" id="err-actual"></span></div>
+          <div class="field"><label for="bug-sev">Severity</label>
+            <select id="bug-sev" name="severity"><option>Critical</option><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          <div class="field"><label for="bug-pri">Priority</label>
+            <select id="bug-pri" name="priority"><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          <div class="field"><label for="bug-freq">Kekerapan</label>
+            <input id="bug-freq" name="frequency" type="text" placeholder="Contoh: 5 dari 5 kali cuba"></div>
+          <div class="field"><label for="bug-att">Lampiran</label>
+            <input id="bug-att" name="attachments" type="text" aria-describedby="hint-att" placeholder="Nama fail atau link">
+            <span class="hint" id="hint-att">Tulis nama fail atau link. Upload fail sebenar dalam Jira.</span></div>
+        </div>
+        <p class="hint muted" style="font-size:.84rem"><span class="req">*</span> wajib diisi. Jangan masukkan data peribadi customer sebenar.</p>
+        <div class="btn-row">
+          <button class="btn" type="submit" id="bug-preview">Preview report</button>
+          <button class="btn soft" type="button" id="bug-copy">Salin report</button>
+          <button class="btn ghost" type="button" id="bug-sample">Isi contoh</button>
+          <button class="btn ghost" type="button" id="bug-reset">Reset</button>
+        </div>
+      </form>
+      <div>
+        <h3 id="bug-out-label">Preview</h3>
+        <pre class="preview empty" id="bug-output" tabindex="-1" aria-labelledby="bug-out-label" aria-live="polite">Preview bug report akan keluar di sini bila korang mula isi borang.</pre>
+        <details style="margin-top:14px"><summary>Panduan lampiran yang membantu developer</summary>
+          <ul><li><b>Screenshot</b> dengan bahagian bermasalah ditanda.</li><li><b>Screen recording</b> untuk bug yang melibatkan beberapa step.</li><li><b>Console log</b> dan <b>network log</b> dari DevTools (F12).</li><li>Buang data sensitif (password, nombor IC, kad) sebelum upload.</li></ul></details>
+        <div data-rate="bug-generator" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="playground">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Latihan 3</span>
+      <h2>Test Case Playground</h2>
+      <p class="muted">Pilih satu latihan, baca requirement, dan tulis test case sendiri. Tanda Pass/Fail, edit, padam dan export ke CSV untuk portfolio. Data disimpan dalam browser korang.</p>
+    </div>
+    <div class="btn-row" style="margin-bottom:14px" role="group" aria-label="Pilih latihan">
+      <button type="button" class="chip" data-exercise="login" aria-pressed="false">🔐 Latihan login</button>
+      <button type="button" class="chip" data-exercise="register" aria-pressed="false">📝 Latihan pendaftaran</button>
+      <button type="button" class="chip" data-exercise="cart" aria-pressed="false">🛒 Latihan shopping cart</button>
+    </div>
+    <div class="exercise" id="tc-exercise" hidden aria-live="polite"></div>
+    <form class="tool" id="tc-form" novalidate>
+      <h3 id="tc-form-title" style="margin-top:0">Tambah test case</h3>
+      <div class="form-grid">
+        <div class="field"><label for="tc-id">Test Case ID <span class="req" aria-hidden="true">*</span></label>
+          <input id="tc-id" name="id" type="text" required maxlength="20" aria-describedby="tcerr-id"><span class="err" id="tcerr-id"></span></div>
+        <div class="field"><label for="tc-status">Status</label>
+          <select id="tc-status" name="status"><option>Not run</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></div>
+        <div class="field full"><label for="tc-scenario">Test Scenario <span class="req" aria-hidden="true">*</span></label>
+          <input id="tc-scenario" name="scenario" type="text" required aria-describedby="tcerr-scenario" placeholder="Contoh: Login dengan password salah"><span class="err" id="tcerr-scenario"></span></div>
+        <div class="field full"><label for="tc-pre">Preconditions</label>
+          <input id="tc-pre" name="pre" type="text" placeholder="Contoh: akaun ali@contoh.my wujud"></div>
+        <div class="field"><label for="tc-steps">Test Steps <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="tc-steps" name="steps" required aria-describedby="tcerr-steps" placeholder="1. Buka page login&#10;2. …"></textarea><span class="err" id="tcerr-steps"></span></div>
+        <div class="field"><label for="tc-data">Test Data</label>
+          <textarea id="tc-data" name="data" placeholder="Contoh: ali@contoh.my / salah123"></textarea></div>
+        <div class="field"><label for="tc-expected">Expected Result <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="tc-expected" name="expected" required aria-describedby="tcerr-expected" style="min-height:72px"></textarea><span class="err" id="tcerr-expected"></span></div>
+        <div class="field"><label for="tc-actual">Actual Result</label>
+          <textarea id="tc-actual" name="actual" style="min-height:72px" placeholder="Isi selepas jalankan test"></textarea></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="tc-submit">Tambah test case</button>
+        <button class="btn ghost" type="button" id="tc-cancel" hidden>Batal edit</button>
+      </div>
+    </form>
+
+    <div style="margin-top:28px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <h3 style="margin:0">Test case korang</h3>
+        <div class="btn-row"><button type="button" class="btn small soft" id="tc-export">⬇ Export CSV</button><button type="button" class="btn small ghost" id="tc-clear">Padam semua</button></div>
+      </div>
+      <div class="counts" id="tc-counts" aria-live="polite"></div>
+      <div class="tw tc-table-wrap"><table class="tc-table">
+        <thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col">Steps &amp; data</th><th scope="col">Expected / actual</th><th scope="col">Status</th><th scope="col">Tindakan</th></tr></thead>
+        <tbody id="tc-tbody"></tbody>
+      </table></div>
+      <div class="tc-cards" id="tc-cards"></div>
+      <div data-rate="playground" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
