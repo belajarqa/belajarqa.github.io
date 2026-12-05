@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar QA untuk Newbie | Panduan Software Testing Bahasa Melayu</title>
+<meta name="description" content="Panduan percuma belajar QA dan software testing dalam Bahasa Melayu untuk newbie dan career switcher non-IT di Malaysia. Test case, bug report, roadmap 6 bulan.">
+<meta name="keywords" content="belajar QA, software testing Malaysia, QA tester, kerjaya QA, switch career IT, ISTQB, test case, bug report">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Belajar QA">
+<meta name="theme-color" content="#0b6b5c">
+<link rel="canonical" href="https://belajarqa.github.io/">
+<link rel="alternate" hreflang="ms-MY" href="https://belajarqa.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:site_name" content="Belajar QA">
+<meta property="og:title" content="Belajar QA untuk Newbie | Panduan Software Testing Bahasa Melayu">
+<meta property="og:description" content="Belajar QA dari zero dalam Bahasa Melayu. Sesuai untuk newbie dan career switcher dari bidang non-IT.">
+<meta property="og:url" content="https://belajarqa.github.io/">
+<meta property="og:image" content="https://belajarqa.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Belajar QA untuk Newbie | Panduan Software Testing Bahasa Melayu">
+<meta name="twitter:description" content="Test case, bug report, tools dan roadmap 6 bulan. Percuma, dalam Bahasa Melayu.">
+<meta name="twitter:image" content="https://belajarqa.github.io/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Belajar QA","url":"https://belajarqa.github.io/","inLanguage":"ms-MY"},
+{"@type":"LearningResource","name":"Belajar QA untuk Newbie","description":"Panduan software testing dan QA dalam Bahasa Melayu untuk pemula dan career switcher non-IT.","url":"https://belajarqa.github.io/","inLanguage":"ms-MY","learningResourceType":"Panduan","audience":{"@type":"Audience","audienceType":"Pemula dan career switcher non-IT"},"isAccessibleForFree":true,"teaches":["Software testing","Test case","Bug report","Test automation asas"]}
+]}
+</script>
+<script>
+/* Google Analytics 4: tukar G-XXXXXXXXXX kepada Measurement ID sebenar you */
+window.SITE={gaId:"G-XXXXXXXXXX"};
+window.dataLayer=window.dataLayer||[];
+window.gtag=function(){dataLayer.push(arguments)};
+window.track=function(n,o){try{if(window.__ga)gtag("event",n,o||{})}catch(e){}};
+(function(){
+  var id=window.SITE.gaId;
+  if(!/^G-[A-Z0-9]{6,}$/.test(id)||id==="G-XXXXXXXXXX")return;
+  if(navigator.doNotTrack==="1")return;
+  var sc=document.createElement("script");sc.async=true;
+  sc.src="https://www.googletagmanager.com/gtag/js?id="+id;
+  document.head.appendChild(sc);
+  gtag("js",new Date());
+  gtag("config",id,{anonymize_ip:true});
+  window.__ga=true;
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--ink:#17231f;--mute:#566660;--line:#d9dfda;--accent:#0b6b5c;--accent-ink:#fff;--hl:#ffe36e;--ok:#17803d;--bad:#b42318;--code:#eef2ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--surface:#17221e;--ink:#e8efeb;--mute:#9fb0a8;--line:#2b3b35;--accent:#4fd1b5;--accent-ink:#06211b;--hl:#5c4d00;--ok:#4ade80;--bad:#f87171;--code:#1d2b26}}
+:root[data-theme="dark"]{--bg:#101815;--surface:#17221e;--ink:#e8efeb;--mute:#9fb0a8;--line:#2b3b35;--accent:#4fd1b5;--accent-ink:#06211b;--hl:#5c4d00;--ok:#4ade80;--bad:#f87171;--code:#1d2b26}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.6vw,2.1rem);font-weight:800;margin-top:0}
+h3{font-size:1.2rem;font-weight:600;margin-top:1.4em}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.brand b{background:var(--hl);padding:0 .3em;border-radius:3px}
+nav.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin}
+nav.links a{white-space:nowrap;padding:6px 10px;border-radius:6px;text-decoration:none;color:var(--mute);font-size:.95rem}
+nav.links a:hover{background:var(--code);color:var(--ink)}
+#tema{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:0 18px 80px}
+section{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.hero{padding-top:48px}
+.hero p.lead{font-size:1.2rem;max-width:60ch;color:var(--mute)}
+mark{background:var(--hl);color:inherit;padding:0 .2em;border-radius:3px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.box.tip{border-left:6px solid var(--accent)}
+.box.warn{border-left:6px solid var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+.grid .box{margin:0}
+.grid h3{margin-top:0}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+pre,code{background:var(--code);border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+code{padding:1px 5px}
+pre{padding:14px;overflow-x:auto;line-height:1.5}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+ul.check{list-style:none;padding:0}
+ul.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+ul.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--accent);flex:none}
+.bar{height:10px;background:var(--code);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+#cari{width:100%;padding:10px 14px;font:inherit;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+dl{margin:14px 0}
+dt{font-weight:700;margin-top:12px}
+dd{margin:2px 0 0;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{text-align:center;color:var(--mute);padding:30px 18px;font-size:.9rem}
+@media (max-width:640px){.brand{font-size:1rem}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Belajar <b>QA</b></div>
+  <nav class="links" aria-label="Menu utama">
+    <a href="#mula">Mula</a><a href="#asas">Asas</a><a href="#testcase">Test case</a><a href="#bug">Bug report</a><a href="#alatan">Tools</a><a href="#automasi">Automation</a><a href="#laluan">Roadmap</a><a href="#peralihan">Dari non-IT?</a><a href="#kuiz">Kuiz</a><a href="#glosari">Glosari</a><a href="#sumber">Resources</a>
+  </nav>
+  <button id="tema" type="button" aria-label="Tukar tema">Tema</button>
+</header>
+<main>
+
+<section id="mula" class="hero">
+  <h1>Belajar QA dari <mark>zero</mark>, senang je.</h1>
+  <p class="lead">Panduan untuk newbie yang takde background IT. Baca ikut turutan, atau terus skip ke bahagian yang you nak. Tak payah pandai coding pun untuk start.</p>
+  <p><a class="btn" href="#asas">Jom mula</a> <a class="btn alt" href="#laluan">Tengok roadmap 6 bulan</a></p>
+
+  <h3>Apa itu QA?</h3>
+  <p><b>QA (Quality Assurance)</b> ialah kerja pastikan software berfungsi dengan betul sebelum sampai kat user. QA akan baca requirement, test app, cari bug, report dengan jelas, lepas tu confirm bug tu dah settle.</p>
+  <div class="grid">
+    <div class="box"><h3>QA</h3><p>Pastikan <b>proses</b> develop software ada kualiti. Fokus untuk cegah masalah.</p></div>
+    <div class="box"><h3>QC</h3><p>Check <b>produk</b> dah ikut requirement ke belum. Fokus untuk kesan masalah.</p></div>
+    <div class="box"><h3>Testing</h3><p>Aktiviti run test untuk cari bug. Ini bahagian utama dalam QC.</p></div>
+  </div>
+  <div class="box tip"><b>Real life:</b> kebanyakan company guna “QA” dan “tester” untuk job yang sama. Jangan stress pasal beza ni masa interview, tapi kena faham la.</div>
+
+  <h3>Sifat yang membantu seorang QA</h3>
+  <ul><li>Teliti, dan suka tanya “macam mana kalau…?”</li><li>Pandai tulis dengan jelas, supaya developer faham bug you tanpa kena tanya banyak kali.</li><li>Sabar bila bug susah nak reproduce.</li><li>Boleh berbincang elok dengan developer, product manager dan client.</li></ul>
+</section>
+
+<section id="asas">
+  <h2>Konsep asas</h2>
+  <h3>SDLC: lifecycle untuk develop software</h3>
+  <p>Software dibina melalui beberapa peringkat: <b>requirement → design → development → testing → release → maintenance</b>. Dua model biasa ialah <b>Waterfall</b> (siap satu peringkat baru pergi ke seterusnya) dan <b>Agile/Scrum</b> (kerja dalam kitaran pendek yang dipanggil sprint, 1–4 minggu). Kebanyakan tech company kat Malaysia guna Agile.</p>
+  <h3>STLC: lifecycle untuk testing</h3>
+  <ol>
+    <li><b>Analyse requirement</b>: faham apa yang kena test.</li>
+    <li><b>Test planning</b>: tentukan scope, jadual, tools.</li>
+    <li><b>Design test case</b>: tulis step dan expected result.</li>
+    <li><b>Setup environment</b>: server test, test data, akaun test.</li>
+    <li><b>Execute test</b>: run test dan report bug.</li>
+    <li><b>Test closure</b>: rumusan keputusan dan apa yang dipelajari.</li>
+  </ol>
+
+  <h3>Jenis testing yang wajib tahu</h3>
+  <div class="tw"><table>
+    <tr><th>Jenis</th><th>Maksudnya</th><th>Contoh</th></tr>
+    <tr><td>Functional</td><td>Fungsi berjalan ikut requirement</td><td>Butang “Daftar” boleh create akaun</td></tr>
+    <tr><td>Regression</td><td>Fitur lama masih okey lepas ada perubahan</td><td>Lepas tambah payment, login masih boleh guna</td></tr>
+    <tr><td>Smoke</td><td>Check cepat: build ni boleh test ke tak?</td><td>App boleh buka dan login</td></tr>
+    <tr><td>Sanity</td><td>Check fokus lepas fix kecil</td><td>Bug password dah okey</td></tr>
+    <tr><td>UAT</td><td>User/client confirm sistem memang sesuai</td><td>Staf bank test flow lulus pinjaman</td></tr>
+    <tr><td>Performance</td><td>Laju ke tak, tahan beban ke tak</td><td>1,000 user masuk serentak</td></tr>
+    <tr><td>Usability</td><td>Senang guna ke tak</td><td>User baru faham cara bayar tanpa tolong</td></tr>
+    <tr><td>Compatibility</td><td>Jalan kat pelbagai browser/device</td><td>Chrome, Safari, Android, iPhone</td></tr>
+  </table></div>
+
+  <h3>Teknik design test</h3>
+  <div class="grid">
+    <div class="box"><h3>Equivalence partitioning</h3><p>Bahagikan input kepada kumpulan yang behave sama, lepas tu test satu wakil dari setiap kumpulan.</p></div>
+    <div class="box"><h3>Boundary value analysis</h3><p>Test kat sempadan. Kalau umur sah 18–60, test 17, 18, 60, 61.</p></div>
+    <div class="box"><h3>Exploratory testing</h3><p>Terokai app tanpa script, sambil catat apa yang you jumpa.</p></div>
+  </div>
+  <div class="box tip"><b>Tip:</b> banyak bug muncul kat sempadan dan kes “pelik” macam field kosong, huruf besar/kecil, simbol, nama panjang, dan klik dua kali.</div>
+</section>
+
+<section id="testcase">
+  <h2>Tulis test case</h2>
+  <p>Test case ialah arahan step demi step untuk test satu benda, lengkap dengan expected result. Orang lain mesti boleh ikut tanpa kena tanya you.</p>
+  <div class="tw"><table>
+    <tr><th>ID</th><th>Tajuk</th><th>Step</th><th>Data</th><th>Expected result</th></tr>
+    <tr><td>TC-01</td><td>Login berjaya</td><td>1. Buka page login<br>2. Isi emel dan password<br>3. Klik “Log masuk”</td><td>ali@contoh.my / Abc12345</td><td>Masuk ke dashboard, nama “Ali” dipaparkan</td></tr>
+    <tr><td>TC-02</td><td>Password salah</td><td>Sama macam TC-01 tapi guna password salah</td><td>ali@contoh.my / salah</td><td>Keluar mesej error yang jelas, tak masuk dashboard</td></tr>
+    <tr><td>TC-03</td><td>Field kosong</td><td>Klik “Log masuk” tanpa isi apa-apa</td><td>(kosong)</td><td>Field wajib ditanda, tiada request dihantar</td></tr>
+  </table></div>
+  <div class="box"><b>Checklist test case yang best:</b>
+    <ul><li>Satu test case, satu benda je yang diuji.</li><li>Step jelas dan boleh diulang.</li><li>Ada test data yang tepat.</li><li>Expected result boleh disahkan (pass atau fail, bukan pendapat).</li><li>Cover kes positif <i>dan</i> negatif.</li></ul></div>
+</section>
+
+<section id="bug">
+  <h2>Report bug</h2>
+  <p>Bug report yang bagus jimatkan masa developer. Ini skill yang paling orang hargai dalam kerja QA harian.</p>
+<pre>Tajuk       : Butang "Bayar" tak respond kat Safari iPhone
+Environment : iPhone 14, iOS 17, Safari, build v2.3.1 (staging)
+Step        :
+  1. Tambah satu item ke cart
+  2. Pergi ke page checkout
+  3. Tekan butang "Bayar"
+Expected    : Page pengesahan pembayaran dibuka
+Actual      : Takde apa jadi, takde mesej error
+Kekerapan   : 5 dari 5 kali cuba
+Lampiran    : screen recording, console log
+Severity    : High    Priority: High</pre>
+  <h3>Severity vs priority</h3>
+  <div class="grid">
+    <div class="box"><h3>Severity</h3><p>Seteruk mana impak teknikal bug tu. App crash = high. Typo kat page bantuan = low.</p></div>
+    <div class="box"><h3>Priority</h3><p>Secepat mana kena fix. Biasanya business yang tentukan. Logo salah kat homepage: severity low, tapi priority boleh jadi high.</p></div>
+  </div>
+  <details><summary>Lifecycle bug</summary><p>New → Assigned → In progress → Ready for retest → Closed. Kalau retest masih gagal: Reopened. Bug pun boleh ditanda “Not a bug”, “Cannot reproduce” atau “Deferred”.</p></details>
+  <details><summary>Tip tulis report yang power</summary><ul><li>Satu bug, satu report.</li><li>Tajuk terangkan masalah dan kat mana.</li><li>Cuba reproduce sekali lagi sebelum report.</li><li>Attach screenshot atau screen recording.</li><li>Tulis fakta je, jangan salahkan developer.</li></ul></details>
+</section>
+
+<section id="alatan">
+  <h2>Tools asas</h2>
+  <div class="grid">
+    <div class="box"><h3>JIRA</h3><p>Untuk track task dan bug. Paling kerap muncul dalam iklan job QA.</p></div>
+    <div class="box"><h3>TestRail / Zephyr</h3><p>Simpan dan urus test case serta keputusan test.</p></div>
+    <div class="box"><h3>Postman</h3><p>Test API tanpa perlu UI. Senang belajar dan sangat berguna.</p></div>
+    <div class="box"><h3>SQL</h3><p>Check data dalam database. Start dengan <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>.</p></div>
+    <div class="box"><h3>Browser DevTools</h3><p>Tekan F12 untuk tengok console error dan network request. Tool harian QA.</p></div>
+    <div class="box"><h3>Git asas</h3><p>Ramai team simpan script test dalam Git. Cukup faham clone, commit, pull.</p></div>
+  </div>
+  <h3>Contoh SQL yang QA selalu guna</h3>
+<pre>-- Check order yang dibuat hari ini
+SELECT id, status, jumlah
+FROM pesanan
+WHERE tarikh = CURRENT_DATE;
+
+-- Pastikan setiap order ada customer
+SELECT p.id
+FROM pesanan p
+LEFT JOIN pelanggan c ON p.pelanggan_id = c.id
+WHERE c.id IS NULL;</pre>
+</section>
+
+<section id="automasi">
+  <h2>Automation dan AI</h2>
+  <p><b>Test automation</b> ialah tulis script supaya komputer run test yang berulang, terutamanya regression. Job QA yang gaji lebih tinggi hampir semuanya minta skill ni.</p>
+  <div class="grid">
+    <div class="box"><h3>Playwright</h3><p>Moden dan laju, guna JavaScript/TypeScript atau Python. Pilihan yang bagus untuk start.</p></div>
+    <div class="box"><h3>Selenium</h3><p>Dah lama wujud, ramai company besar guna. Java atau Python.</p></div>
+    <div class="box"><h3>Katalon</h3><p>Low-code, sesuai sebagai langkah pertama.</p></div>
+    <div class="box"><h3>Appium</h3><p>Automation untuk mobile app (Android/iOS).</p></div>
+  </div>
+  <div class="box warn"><b>Realiti 2026:</b> pemain industri cakap kerja manual yang berulang paling senang kena automate, termasuk dengan bantuan AI. Maksudnya untuk newbie: belajar manual dulu, tapi terus naik ke automation dan skill fikir pasal risiko, sebab itu yang AI susah nak gantikan.</div>
+  <p>Guna AI sebagai pembantu: minta dia cadangkan test case tambahan, jelaskan error message, atau tulis kerangka script. Tapi kena check sendiri hasilnya, sebab AI pun boleh silap.</p>
+</section>
+
+<section id="laluan">
+  <h2>Roadmap belajar 6 bulan</h2>
+  <p>Tick bila dah siap. Progress disimpan dalam browser you (kalau browser benarkan).</p>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barfill"></i></div>
+  <p id="pct">0% siap</p>
+  <h3>Bulan 1–2: Asas</h3>
+  <ul class="check">
+    <li><input type="checkbox" id="c1"><label for="c1">Faham SDLC, STLC, Agile/Scrum</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Tahu jenis testing utama dan teknik design test</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Tulis 20 test case untuk satu website sebenar</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Tulis 5 bug report yang format elok</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Guna JIRA (akaun free) untuk track bug sendiri</label></li>
+  </ul>
+  <h3>Bulan 2–3: Skill sokongan</h3>
+  <ul class="check">
+    <li><input type="checkbox" id="c6"><label for="c6">Belajar SQL asas (SELECT, WHERE, JOIN)</label></li>
+    <li><input type="checkbox" id="c7"><label for="c7">Test API guna Postman (GET, POST, status code)</label></li>
+    <li><input type="checkbox" id="c8"><label for="c8">Guna DevTools untuk siasat error</label></li>
+    <li><input type="checkbox" id="c9"><label for="c9">Ambil exam ISTQB Foundation Level (CTFL)</label></li>
+  </ul>
+  <h3>Bulan 4–5: Automation</h3>
+  <ul class="check">
+    <li><input type="checkbox" id="c10"><label for="c10">Belajar asas JavaScript atau Python</label></li>
+    <li><input type="checkbox" id="c11"><label for="c11">Tulis 10 automated test guna Playwright atau Selenium</label></li>
+    <li><input type="checkbox" id="c12"><label for="c12">Letak projek kat GitHub dengan README yang jelas</label></li>
+  </ul>
+  <h3>Bulan 6: Apply kerja</h3>
+  <ul class="check">
+    <li><input type="checkbox" id="c13"><label for="c13">Update resume dan LinkedIn untuk role QA</label></li>
+    <li><input type="checkbox" id="c14"><label for="c14">Siapkan jawapan untuk soalan interview asas</label></li>
+    <li><input type="checkbox" id="c15"><label for="c15">Apply 5 job seminggu: junior QA, UAT analyst, intern, kontrak</label></li>
+  </ul>
+</section>
+
+<section id="peralihan">
+  <h2>Switch dari bidang non-IT</h2>
+  <p>Degree IT bukan satu-satunya jalan, tapi you kena buktikan skill dengan cara lain.</p>
+  <h3>Guna pengalaman lama you</h3>
+  <div class="tw"><table>
+    <tr><th>Background</th><th>Role QA yang sesuai</th></tr>
+    <tr><td>Perbankan, insurans, kewangan</td><td>QA sistem pembayaran, UAT analyst kat bank atau fintech</td></tr>
+    <tr><td>Kesihatan, farmasi</td><td>QA sistem rekod pesakit, software compliance</td></tr>
+    <tr><td>Logistik, retail, e-commerce</td><td>QA sistem inventory, POS, order</td></tr>
+    <tr><td>Customer service</td><td>QA yang betul-betul faham masalah user sebenar</td></tr>
+    <tr><td>Manufacturing, quality control</td><td>Mindset QA dah ada, tinggal belajar versi software</td></tr>
+  </table></div>
+  <h3>Macam mana nak buktikan diri tanpa degree IT</h3>
+  <ul>
+    <li><b>Sijil ISTQB Foundation</b> tunjuk you faham istilah dan proses.</li>
+    <li><b>Portfolio</b>: test case, bug report dan script automation untuk website sebenar, simpan kat GitHub atau Google Drive.</li>
+    <li><b>Resume</b>: letak skill dan projek QA kat atas, lepas tu terangkan pengalaman lama dari sudut kualiti, ketelitian dan domain knowledge.</li>
+    <li><b>Pengalaman real</b>: cuba crowd-testing, test app kawan atau NGO, atau apply internship.</li>
+  </ul>
+  <div class="box warn"><b>Jujur dengan diri sendiri:</b> banyak iklan “junior” minta 2–3 tahun pengalaman, dan ada yang minta degree berkaitan. Apply je tetap, sebab ramai majikan fleksibel, tapi expect proses cari kerja ambil masa. Pertimbangkan contract, UAT atau intern sebagai pintu masuk.</div>
+  <h3>Soalan interview yang biasa</h3>
+  <details><summary>Apa beza severity dan priority?</summary><p>Severity ialah impak teknikal, priority ialah tahap kecemasan untuk fix dari sudut business.</p></details>
+  <details><summary>Kalau developer kata “ini bukan bug”, you buat apa?</summary><p>Rujuk requirement atau spec, tunjuk bukti dan step reproduce, dan libatkan product owner kalau perlu. Kekalkan nada hormat.</p></details>
+  <details><summary>Macam mana you test butang login?</summary><p>Start dengan kes positif, lepas tu negatif (password salah, field kosong), boundary (panjang maksimum), security asas, dan pelbagai browser serta device.</p></details>
+  <details><summary>Kenapa nak switch ke QA?</summary><p>Kaitkan pengalaman lama you dengan kualiti, cerita apa yang dah you belajar dan bina, dan sebut bidang domain yang you faham.</p></details>
+</section>
+
+<section id="kuiz">
+  <h2>Kuiz pantas</h2>
+  <p>Test sikit kefahaman you. Enam soalan je.</p>
+  <div class="box" id="kuizkotak" aria-live="polite"></div>
+</section>
+
+<section id="glosari">
+  <h2>Glosari</h2>
+  <label for="cari" class="sr">Cari istilah</label>
+  <input id="cari" type="search" placeholder="Cari istilah, contoh: regression" autocomplete="off">
+  <dl id="gl"></dl>
+  <p id="kosong" hidden>Tak jumpa istilah tu. Cuba kata kunci lain.</p>
+</section>
+
+<section id="sumber">
+  <h2>Resources free untuk terus belajar</h2>
+  <ul>
+    <li><a href="https://www.istqb.org" target="_blank" rel="noopener">ISTQB</a>: syllabus rasmi Foundation Level (boleh download free).</li>
+    <li><a href="https://www.ministryoftesting.com" target="_blank" rel="noopener">Ministry of Testing</a>: komuniti dan artikel pasal career QA.</li>
+    <li><a href="https://testautomationu.applitools.com" target="_blank" rel="noopener">Test Automation University</a>: kursus automation free.</li>
+    <li><a href="https://playwright.dev" target="_blank" rel="noopener">Playwright</a>: dokumentasi rasmi.</li>
+    <li><a href="https://learning.postman.com" target="_blank" rel="noopener">Postman Learning Center</a>: belajar API testing.</li>
+    <li><a href="https://sqlbolt.com" target="_blank" rel="noopener">SQLBolt</a>: latihan SQL interaktif.</li>
+  </ul>
+  <p>Jangan lupa check program upskilling MDEC dan HRD Corp untuk kelayakan dan pembiayaan terkini.</p>
+</section>
+</main>
+<footer>Website belajar untuk newbie QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja.</footer>
+
+<script>
+(function(){
+// Tema
+var root=document.documentElement,btn=document.getElementById('tema');
+btn.addEventListener('click',function(){
+  var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+  root.setAttribute('data-theme',dark?'light':'dark');
+});
+// Senarai semak
+var boxes=[].slice.call(document.querySelectorAll('ul.check input'));
+var saved={};
+try{saved=JSON.parse(localStorage.getItem('qa-progress')||'{}')}catch(e){saved={}}
+function upd(){
+  var n=boxes.filter(function(b){return b.checked}).length,p=Math.round(n/boxes.length*100);
+  document.getElementById('barfill').style.width=p+'%';
+  document.getElementById('bar').setAttribute('aria-valuenow',p);
+  document.getElementById('pct').textContent=p+'% siap ('+n+' dari '+boxes.length+')';
+}
+boxes.forEach(function(b){
+  b.checked=!!saved[b.id];
+  b.addEventListener('change',function(){
+    saved[b.id]=b.checked;
+    try{localStorage.setItem('qa-progress',JSON.stringify(saved))}catch(e){}
+    upd();
+    track('checklist_toggle',{item:b.id,checked:b.checked});
+  });
+});
+upd();
+// Kuiz
+var Q=[
+ {q:'Antara ni, yang mana regression testing?',o:['Check fitur baru je','Check fitur lama masih okey lepas ada perubahan','Test kelajuan dengan 1,000 user','Check warna butang'],a:1,e:'Regression pastikan perubahan baru tak rosakkan fitur yang dah sedia ada.'},
+ {q:'Umur sah ialah 18 hingga 60. Nilai boundary yang paling penting nak test ialah…',o:['25 dan 40','17, 18, 60, 61','0 dan 100 je','Nombor apa-apa pun'],a:1,e:'Bug selalu berlaku kat sempadan, jadi test nilai dalam dan luar sempadan.'},
+ {q:'Bug buat app crash, tapi jarang jadi dan kat fitur yang jarang orang guna. Severity biasanya…',o:['Low','High','Tak berkenaan','Sama dengan priority'],a:1,e:'Severity ukur impak teknikal. Crash tu impak yang teruk walaupun jarang berlaku.'},
+ {q:'Apa ciri bug report yang bagus?',o:['Tajuk kabur supaya ringkas','Step reproduce, expected, actual result dan environment','Screenshot je','Salahkan developer'],a:1,e:'Report yang jelas dan boleh reproduce jimatkan masa semua orang.'},
+ {q:'UAT dibuat oleh siapa?',o:['Developer je','User atau wakil client','Pengurus HR','Server'],a:1,e:'User Acceptance Testing confirm sistem sesuai dengan keperluan user sebenar.'},
+ {q:'Tool mana paling sesuai untuk test API tanpa UI?',o:['Postman','Photoshop','Excel je','Notepad'],a:0,e:'Postman boleh hantar API request dan check response.'}
+];
+var qi=0,sk=0,box=document.getElementById('kuizkotak');
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function show(){
+  if(qi>=Q.length){track('quiz_complete',{score:sk,total:Q.length});
+    box.innerHTML='<h3 style="margin-top:0">Skor you: '+sk+' / '+Q.length+'</h3><p>'+(sk>=5?'Power! You dah faham asas.':sk>=3?'Boleh tahan. Baca balik bahagian yang tersilap.':'Takpe. Baca balik bahagian Asas dan cuba lagi.')+'</p><button class="btn" id="ulang" type="button">Cuba lagi</button>';
+    document.getElementById('ulang').onclick=function(){qi=0;sk=0;show()};return;
+  }
+  var c=Q[qi],h='<p><b>Soalan '+(qi+1)+' dari '+Q.length+'</b></p><p>'+esc(c.q)+'</p>';
+  c.o.forEach(function(t,i){h+='<button type="button" class="opt" data-i="'+i+'">'+esc(t)+'</button>'});
+  h+='<p id="fb"></p>';box.innerHTML=h;
+  [].forEach.call(box.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      var i=+b.dataset.i,ok=i===c.a;if(ok)sk++;
+      [].forEach.call(box.querySelectorAll('.opt'),function(x){x.disabled=true;if(+x.dataset.i===c.a)x.classList.add('ok')});
+      if(!ok)b.classList.add('no');
+      document.getElementById('fb').innerHTML=(ok?'<b>Betul!</b> ':'<b>Alamak, salah.</b> ')+esc(c.e)+'<br><br><button class="btn" id="seterusnya" type="button">'+(qi===Q.length-1?'Lihat skor':'Soalan seterusnya')+'</button>';
+      document.getElementById('seterusnya').onclick=function(){qi++;show()};
+    });
+  });
+}
+show();
+// Glosari
+var G=[
+['Bug / Defect','Kesilapan dalam software yang buat dia behave tak ikut yang dijangka.'],
+['Test case','Set step, data dan expected result untuk test satu benda.'],
+['Test plan','Dokumen yang terangkan scope, pendekatan, jadual dan resource untuk testing.'],
+['Test suite','Kumpulan test case yang dirun sekali gus.'],
+['Regression testing','Test semula fitur sedia ada lepas code berubah.'],
+['Smoke testing','Check cepat untuk tengok build tu cukup stabil untuk test lanjut.'],
+['Sanity testing','Check fokus lepas fix atau perubahan kecil.'],
+['UAT','User Acceptance Testing: user atau client confirm sebelum release.'],
+['SDLC','Software Development Life Cycle: peringkat bina software dari requirement sampai maintenance.'],
+['STLC','Software Testing Life Cycle: peringkat aktiviti testing.'],
+['Agile','Cara develop software dalam kitaran pendek dengan feedback yang kerap.'],
+['Scrum','Framework Agile dengan sprint, daily stand-up dan review hujung sprint.'],
+['Sprint','Tempoh tetap (biasanya 1–4 minggu) untuk siapkan sekumpulan kerja.'],
+['Severity','Tahap teruk impak teknikal sesuatu bug.'],
+['Priority','Tahap kecemasan untuk fix bug dari sudut business.'],
+['Boundary value analysis','Teknik test nilai kat sempadan julat input.'],
+['Equivalence partitioning','Teknik bahagi input kepada kumpulan yang behave sama.'],
+['Exploratory testing','Test sambil belajar, tanpa script tetap.'],
+['API','Interface yang bagi satu sistem berhubung dengan sistem lain.'],
+['Staging','Environment yang menyerupai production, untuk test sebelum release.'],
+['Production','Environment sebenar yang user sebenar guna.'],
+['CI/CD','Proses automatik untuk build, test dan deploy code.'],
+['SDET','Software Development Engineer in Test: engineer yang tulis code untuk test software.'],
+['ISTQB','Badan pensijilan software testing yang diiktiraf antarabangsa.'],
+['Traceability matrix','Jadual yang petakan requirement kepada test case.'],
+['Flaky test','Automated test yang kadang-kadang pass, kadang-kadang fail walaupun code tak berubah.']
+];
+var gl=document.getElementById('gl'),cari=document.getElementById('cari'),ko=document.getElementById('kosong');
+function rgl(f){
+  f=(f||'').toLowerCase().trim();var h='',n=0;
+  G.forEach(function(g){if(!f||g[0].toLowerCase().indexOf(f)>-1||g[1].toLowerCase().indexOf(f)>-1){n++;h+='<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'}});
+  gl.innerHTML=h;ko.hidden=n>0;
+}
+cari.addEventListener('input',function(){rgl(cari.value)});
+rgl('');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target=_blank]');if(a)track('outbound_click',{url:a.href})});
+})();
+</script>
+</body>
+</html>
