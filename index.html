@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"Belajar QA","url":"https://belajarqa.github.io/","inLanguage":"ms-MY"},
-{"@type":"LearningResource","name":"Belajar QA untuk Newbie","description":"Panduan software testing dan QA dalam Bahasa Melayu untuk pemula dan career switcher non-IT.","url":"https://belajarqa.github.io/","inLanguage":"ms-MY","learningResourceType":"Panduan","audience":{"@type":"Audience","audienceType":"Pemula dan career switcher non-IT"},"isAccessibleForFree":true,"teaches":["Software testing","Test case","Bug report","Test automation asas"]}
+{"@type":"LearningResource","name":"Belajar QA untuk Newbie","description":"Panduan software testing dan QA dalam Bahasa Melayu untuk newbie dan career switcher non-IT.","url":"https://belajarqa.github.io/","inLanguage":"ms-MY","learningResourceType":"Panduan","audience":{"@type":"Audience","audienceType":"Newbie dan career switcher non-IT"},"isAccessibleForFree":true,"teaches":["Software testing","Test case","Bug report","Test automation asas"]}
 ]}
 </script>
 <script>
@@ -168,8 +168,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h3>Jenis testing yang wajib tahu</h3>
   <div class="tw"><table>
     <tr><th>Jenis</th><th>Maksudnya</th><th>Contoh</th></tr>
-    <tr><td>Functional</td><td>Fungsi berjalan ikut requirement</td><td>Butang “Daftar” boleh create akaun</td></tr>
-    <tr><td>Regression</td><td>Fitur lama masih okey lepas ada perubahan</td><td>Lepas tambah payment, login masih boleh guna</td></tr>
+    <tr><td>Functional</td><td>Berfungsi ikut requirement</td><td>Butang “Daftar” boleh create akaun</td></tr>
+    <tr><td>Regression</td><td>Feature lama masih okey lepas ada perubahan</td><td>Lepas tambah payment, login masih boleh guna</td></tr>
     <tr><td>Smoke</td><td>Check cepat: build ni boleh test ke tak?</td><td>App boleh buka dan login</td></tr>
     <tr><td>Sanity</td><td>Check fokus lepas fix kecil</td><td>Bug password dah okey</td></tr>
     <tr><td>UAT</td><td>User/client confirm sistem memang sesuai</td><td>Staf bank test flow lulus pinjaman</td></tr>
@@ -314,7 +314,7 @@ WHERE c.id IS NULL;</pre>
   </ul>
   <div class="box warn"><b>Jujur dengan diri sendiri:</b> banyak iklan “junior” minta 2–3 tahun pengalaman, dan ada yang minta degree berkaitan. Apply je tetap, sebab ramai majikan fleksibel, tapi expect proses cari kerja ambil masa. Pertimbangkan contract, UAT atau intern sebagai pintu masuk.</div>
   <h3>Soalan interview yang biasa</h3>
-  <details><summary>Apa beza severity dan priority?</summary><p>Severity ialah impak teknikal, priority ialah tahap kecemasan untuk fix dari sudut business.</p></details>
+  <details><summary>Apa beza severity dan priority?</summary><p>Severity ialah impak teknikal, priority ialah urgency level untuk fix dari sudut business.</p></details>
   <details><summary>Kalau developer kata “ini bukan bug”, you buat apa?</summary><p>Rujuk requirement atau spec, tunjuk bukti dan step reproduce, dan libatkan product owner kalau perlu. Kekalkan nada hormat.</p></details>
   <details><summary>Macam mana you test butang login?</summary><p>Start dengan kes positif, lepas tu negatif (password salah, field kosong), boundary (panjang maksimum), security asas, dan pelbagai browser serta device.</p></details>
   <details><summary>Kenapa nak switch ke QA?</summary><p>Kaitkan pengalaman lama you dengan kualiti, cerita apa yang dah you belajar dan bina, dan sebut bidang domain yang you faham.</p></details>
@@ -379,9 +379,9 @@ boxes.forEach(function(b){
 upd();
 // Kuiz
 var Q=[
- {q:'Antara ni, yang mana regression testing?',o:['Check fitur baru je','Check fitur lama masih okey lepas ada perubahan','Test kelajuan dengan 1,000 user','Check warna butang'],a:1,e:'Regression pastikan perubahan baru tak rosakkan fitur yang dah sedia ada.'},
+ {q:'Antara ni, yang mana regression testing?',o:['Check feature baru je','Check feature lama masih okey lepas ada perubahan','Test kelajuan dengan 1,000 user','Check warna butang'],a:1,e:'Regression pastikan perubahan baru tak rosakkan feature yang dah sedia ada.'},
  {q:'Umur sah ialah 18 hingga 60. Nilai boundary yang paling penting nak test ialah…',o:['25 dan 40','17, 18, 60, 61','0 dan 100 je','Nombor apa-apa pun'],a:1,e:'Bug selalu berlaku kat sempadan, jadi test nilai dalam dan luar sempadan.'},
- {q:'Bug buat app crash, tapi jarang jadi dan kat fitur yang jarang orang guna. Severity biasanya…',o:['Low','High','Tak berkenaan','Sama dengan priority'],a:1,e:'Severity ukur impak teknikal. Crash tu impak yang teruk walaupun jarang berlaku.'},
+ {q:'Bug buat app crash, tapi jarang jadi dan kat feature yang jarang orang guna. Severity biasanya…',o:['Low','High','Tak berkenaan','Sama dengan priority'],a:1,e:'Severity ukur impak teknikal. Crash tu impak yang teruk walaupun jarang berlaku.'},
  {q:'Apa ciri bug report yang bagus?',o:['Tajuk kabur supaya ringkas','Step reproduce, expected, actual result dan environment','Screenshot je','Salahkan developer'],a:1,e:'Report yang jelas dan boleh reproduce jimatkan masa semua orang.'},
  {q:'UAT dibuat oleh siapa?',o:['Developer je','User atau wakil client','Pengurus HR','Server'],a:1,e:'User Acceptance Testing confirm sistem sesuai dengan keperluan user sebenar.'},
  {q:'Tool mana paling sesuai untuk test API tanpa UI?',o:['Postman','Photoshop','Excel je','Notepad'],a:0,e:'Postman boleh hantar API request dan check response.'}
@@ -413,7 +413,7 @@ var G=[
 ['Test case','Set step, data dan expected result untuk test satu benda.'],
 ['Test plan','Dokumen yang terangkan scope, pendekatan, jadual dan resource untuk testing.'],
 ['Test suite','Kumpulan test case yang dirun sekali gus.'],
-['Regression testing','Test semula fitur sedia ada lepas code berubah.'],
+['Regression testing','Test semula feature sedia ada lepas code berubah.'],
 ['Smoke testing','Check cepat untuk tengok build tu cukup stabil untuk test lanjut.'],
 ['Sanity testing','Check fokus lepas fix atau perubahan kecil.'],
 ['UAT','User Acceptance Testing: user atau client confirm sebelum release.'],
@@ -423,7 +423,7 @@ var G=[
 ['Scrum','Framework Agile dengan sprint, daily stand-up dan review hujung sprint.'],
 ['Sprint','Tempoh tetap (biasanya 1–4 minggu) untuk siapkan sekumpulan kerja.'],
 ['Severity','Tahap teruk impak teknikal sesuatu bug.'],
-['Priority','Tahap kecemasan untuk fix bug dari sudut business.'],
+['Priority','Urgency level untuk fix bug dari sudut business.'],
 ['Boundary value analysis','Teknik test nilai kat sempadan julat input.'],
 ['Equivalence partitioning','Teknik bahagi input kepada kumpulan yang behave sama.'],
 ['Exploratory testing','Test sambil belajar, tanpa script tetap.'],
