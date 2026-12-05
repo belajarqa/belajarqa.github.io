@@ -135,8 +135,7 @@ main{display:block;min-height:60vh}
 .stack>*+*{margin-top:16px}
 
 /* Page header (sub pages) */
-.page-hero{position:relative;padding:56px 0 48px;background:
-  radial-gradient(560px 230px at 82% 50%,color-mix(in srgb,var(--lavender) 24%,transparent),transparent 70%),var(--bg)}
+.page-hero{position:relative;padding:56px 0 48px;background:var(--bg)}
 .page-hero::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(var(--wrap),100%);height:1px;
   background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
 .page-hero h1{font-size:clamp(1.9rem,4.4vw,2.9rem);margin-bottom:.35em}
