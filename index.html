@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 window.SITE={gaId:"G-XXXXXXXXXX"};
 window.dataLayer=window.dataLayer||[];
 window.gtag=function(){dataLayer.push(arguments)};
-window.track=function(n,o){try{if(window.__ga)gtag("event",n,o||{});else dataLayer.push(Object.assign({event:n},o||{}))}catch(e){}};
+window.track=function(n,o){try{gtag("event",n,o||{})}catch(e){}};
 (function(){
   var id=window.SITE.gaId;
   if(!/^G-[A-Z0-9]{6,}$/.test(id)||id==="G-XXXXXXXXXX")return;
