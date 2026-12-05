@@ -2,6 +2,9 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
+<!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -337,12 +340,12 @@ WHERE c.id IS NULL;</pre>
 <section id="sumber">
   <h2>Resources free untuk terus belajar</h2>
   <ul>
-    <li><a href="https://www.istqb.org" target="_blank" rel="noopener">ISTQB</a>: syllabus rasmi Foundation Level (boleh download free).</li>
-    <li><a href="https://www.ministryoftesting.com" target="_blank" rel="noopener">Ministry of Testing</a>: komuniti dan artikel pasal career QA.</li>
-    <li><a href="https://testautomationu.applitools.com" target="_blank" rel="noopener">Test Automation University</a>: kursus automation free.</li>
-    <li><a href="https://playwright.dev" target="_blank" rel="noopener">Playwright</a>: dokumentasi rasmi.</li>
-    <li><a href="https://learning.postman.com" target="_blank" rel="noopener">Postman Learning Center</a>: belajar API testing.</li>
-    <li><a href="https://sqlbolt.com" target="_blank" rel="noopener">SQLBolt</a>: latihan SQL interaktif.</li>
+    <li><a href="https://www.istqb.org" target="_blank" rel="noopener noreferrer">ISTQB</a>: syllabus rasmi Foundation Level (boleh download free).</li>
+    <li><a href="https://www.ministryoftesting.com" target="_blank" rel="noopener noreferrer">Ministry of Testing</a>: komuniti dan artikel pasal career QA.</li>
+    <li><a href="https://testautomationu.applitools.com" target="_blank" rel="noopener noreferrer">Test Automation University</a>: kursus automation free.</li>
+    <li><a href="https://playwright.dev" target="_blank" rel="noopener noreferrer">Playwright</a>: dokumentasi rasmi.</li>
+    <li><a href="https://learning.postman.com" target="_blank" rel="noopener noreferrer">Postman Learning Center</a>: belajar API testing.</li>
+    <li><a href="https://sqlbolt.com" target="_blank" rel="noopener noreferrer">SQLBolt</a>: latihan SQL interaktif.</li>
   </ul>
   <p>Jangan lupa check program upskilling MDEC dan HRD Corp untuk kelayakan dan pembiayaan terkini.</p>
 </section>
@@ -387,7 +390,7 @@ var Q=[
  {q:'Tool mana paling sesuai untuk test API tanpa UI?',o:['Postman','Photoshop','Excel je','Notepad'],a:0,e:'Postman boleh hantar API request dan check response.'}
 ];
 var qi=0,sk=0,box=document.getElementById('kuizkotak');
-function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function show(){
   if(qi>=Q.length){track('quiz_complete',{score:sk,total:Q.length});
     box.innerHTML='<h3 style="margin-top:0">Skor you: '+sk+' / '+Q.length+'</h3><p>'+(sk>=5?'Power! You dah faham asas.':sk>=3?'Boleh tahan. Baca balik bahagian yang tersilap.':'Takpe. Baca balik bahagian Asas dan cuba lagi.')+'</p><button class="btn" id="ulang" type="button">Cuba lagi</button>';
