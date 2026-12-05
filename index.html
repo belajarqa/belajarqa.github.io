@@ -1,4 +1,4 @@
-ƒ<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 window.SITE={gaId:"G-XXXXXXXXXX"};
 window.dataLayer=window.dataLayer||[];
 window.gtag=function(){dataLayer.push(arguments)};
-window.track=function(n,o){try{if(window.__ga)gtag("event",n,o||{})}catch(e){}};
+window.track=function(n,o){try{if(window.__ga)gtag("event",n,o||{});else dataLayer.push(Object.assign({event:n},o||{}))}catch(e){}};
 (function(){
   var id=window.SITE.gaId;
   if(!/^G-[A-Z0-9]{6,}$/.test(id)||id==="G-XXXXXXXXXX")return;
@@ -117,6 +117,9 @@ dl{margin:14px 0}
 dt{font-weight:700;margin-top:12px}
 dd{margin:2px 0 0;color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 8px;color:var(--mute);font-size:.95rem}
+.rate button{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font:inherit;font-size:1.1rem;line-height:1.4;cursor:pointer}
+.rate button:hover{border-color:var(--accent)}
 footer{text-align:center;color:var(--mute);padding:30px 18px;font-size:.9rem}
 @media (max-width:640px){.brand{font-size:1rem}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
@@ -349,8 +352,14 @@ WHERE c.id IS NULL;</pre>
   </ul>
   <p>Jangan lupa check program upskilling MDEC dan HRD Corp untuk kelayakan dan pembiayaan terkini.</p>
 </section>
+
+<section id="feedback">
+  <h2>Feedback</h2>
+  <p>Ada cadangan, jumpa kesilapan, atau nak topik baru? Bagitahu kami. Ambil masa kurang dari 1 minit.</p>
+  <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Isi borang feedback</a></p>
+</section>
 </main>
-<footer>Website belajar untuk newbie QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja.</footer>
+<footer>Website belajar untuk newbie QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja. <a href="#feedback">Bagi feedback</a></footer>
 
 <script>
 (function(){
@@ -448,6 +457,22 @@ function rgl(f){
 cari.addEventListener('input',function(){rgl(cari.value)});
 rgl('');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target=_blank]');if(a)track('outbound_click',{url:a.href})});
+// Feedback setiap bahagian
+var voted={};try{voted=JSON.parse(localStorage.getItem('qa-rate')||'{}')}catch(e){voted={}}
+[].forEach.call(document.querySelectorAll('main section[id]'),function(s){
+  if(s.id==='mula'||s.id==='feedback')return;
+  var d=document.createElement('div');d.className='rate';d.setAttribute('aria-live','polite');
+  function thanks(v){d.innerHTML=v==='no'?'<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="#feedback">Isi borang feedback</a></span>':'<span>Terima kasih atas feedback!</span>'}
+  if(voted[s.id]){thanks(voted[s.id])}else{
+    d.innerHTML='<span>Bahagian ni membantu?</span><button type="button" data-v="yes" aria-label="Ya, membantu">👍</button><button type="button" data-v="no" aria-label="Tak membantu">👎</button>';
+    d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      track('section_feedback',{section:s.id,helpful:b.dataset.v});
+      voted[s.id]=b.dataset.v;try{localStorage.setItem('qa-rate',JSON.stringify(voted))}catch(e){}
+      thanks(b.dataset.v);
+    });
+  }
+  s.appendChild(d);
+});
 })();
 </script>
 </body>
