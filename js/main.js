@@ -270,6 +270,20 @@
     });
   }
 
+  /* ---------- Header: garis + bayang bila scroll ---------- */
+  function initHeaderScroll() {
+    var h = doc.querySelector('.site-header');
+    if (!h) return;
+    var on = null, tick = false;
+    function update() {
+      tick = false;
+      var s = (window.scrollY || doc.documentElement.scrollTop) > 8;
+      if (s !== on) { on = s; h.classList.toggle('is-scrolled', s); }
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
   /* ---------- Animasi scroll ---------- */
   function initReveal() {
     var els = doc.querySelectorAll('.reveal');
@@ -305,7 +319,7 @@
 
   function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
-    initTheme(); initNav(); initLessons(); initRateBlocks(); initReveal(); initCopyButtons();
+    initTheme(); initNav(); initLessons(); initRateBlocks(); initReveal(); initHeaderScroll(); initCopyButtons();
     updatePill(); P.on(updatePill);
     var y = doc.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
   });
