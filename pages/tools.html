@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ms" data-root="../">
+<head>
+<meta charset="utf-8">
+<!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}catch(e){}})();</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TMH6JF47');</script>
+<!-- End Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};window.track=function(n,o){try{gtag("event",n,o||{})}catch(e){}};</script>
+<title>QA Tools: Jira, Postman, SQL, DevTools, GitHub | Belajar QA</title>
+<meta name="description" content="Tool QA yang selalu diminta dalam iklan job di Malaysia: Jira, TestRail/Zephyr, Postman untuk API testing, SQL, browser DevTools, Git dan GitHub.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Belajar QA">
+<meta name="theme-color" content="#7954DB">
+<link rel="canonical" href="https://belajarqa.github.io/pages/tools.html">
+<link rel="alternate" hreflang="ms-MY" href="https://belajarqa.github.io/pages/tools.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237954DB'/%3E%3Cpath d='M28 52l15 15 30-34' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:site_name" content="Belajar QA">
+<meta property="og:title" content="QA Tools: Jira, Postman, SQL, DevTools, GitHub | Belajar QA">
+<meta property="og:description" content="Tool QA yang selalu diminta dalam iklan job di Malaysia: Jira, TestRail/Zephyr, Postman untuk API testing, SQL, browser DevTools, Git dan GitHub.">
+<meta property="og:url" content="https://belajarqa.github.io/pages/tools.html">
+<meta property="og:image" content="https://belajarqa.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QA Tools: Jira, Postman, SQL, DevTools, GitHub | Belajar QA">
+<meta name="twitter:description" content="Tool QA yang selalu diminta dalam iklan job di Malaysia: Jira, TestRail/Zephyr, Postman untuk API testing, SQL, browser DevTools, Git dan GitHub.">
+<meta name="twitter:image" content="https://belajarqa.github.io/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="tools">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMH6JF47"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Belajar QA, laman utama"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Menu utama">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../pages/start-here.html">Start Here</a></li><li><a href="../pages/learn.html" aria-current="page">Learn</a></li><li><a href="../pages/practice-lab.html">Practice Lab</a></li><li><a href="../pages/career.html">QA Career</a></li><li><a href="../pages/glossary.html">Glossary</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <a class="progress-pill" href="../pages/progress.html"><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Tukar tema"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="kandungan">
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="../pages/learn.html">Learn</a> / QA Tools</p>
+    <span class="eyebrow">Modul 4 · Tools</span>
+    <h1>QA Tools</h1>
+    <p class="lead">Tool yang paling kerap keluar dalam iklan job QA. Tak perlu master semua sekali gus. Mula dengan Jira dan DevTools, lepas tu Postman dan SQL.</p>
+  </div>
+</div>
+<div class="wrap" style="padding-top:36px">
+  <h2 class="sr">Ringkasan tools</h2>
+  <div class="grid">
+    <div class="box"><h3>JIRA</h3><p>Untuk track task dan bug. Paling kerap muncul dalam iklan job QA.</p></div>
+    <div class="box"><h3>TestRail / Zephyr</h3><p>Simpan dan urus test case serta keputusan test.</p></div>
+    <div class="box"><h3>Postman</h3><p>Test API tanpa perlu UI. Senang belajar dan sangat berguna.</p></div>
+    <div class="box"><h3>SQL</h3><p>Check data dalam database. Start dengan <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>.</p></div>
+    <div class="box"><h3>Browser DevTools</h3><p>Tekan F12 untuk tengok console error dan network request. Tool harian QA.</p></div>
+    <div class="box"><h3>Git asas</h3><p>Ramai team simpan script test dalam Git. Cukup faham clone, commit, pull.</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px">Playwright dan Selenium diterangkan dalam <a href="../pages/automation.html#playwright">Automation Testing</a>.</p>
+</div>
+<div class="wrap docs">
+<nav class="toc" aria-label="Isi kandungan page"><h2>Dalam page ni</h2><ol><li><a href="#jira">Jira<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#test-mgmt">Test management tools<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#postman">Postman &amp; API testing<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#sql">SQL untuk QA<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#devtools">Browser DevTools<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#github">Git &amp; GitHub<span class="tick" aria-hidden="true">✓</span></a></li></ol></nav>
+<div class="doc-body">
+
+<section class="lesson" id="jira">
+  <h2>Jira</h2>
+  <p>Jira ialah tool project management yang paling banyak digunakan oleh team software. QA guna Jira untuk report bug, track status, dan link bug kepada user story.</p>
+  <ul>
+    <li><b>Issue type</b>: Story, Task, Bug, Epic.</li>
+    <li><b>Board</b>: kolum To Do → In Progress → In Review → Done.</li>
+    <li><b>JQL</b>: carian lanjutan, contoh <code>project = SHOP AND type = Bug AND status != Done</code>.</li>
+  </ul>
+  <div class="box tip"><b>Praktis percuma:</b> daftar akaun Jira Free, buat project sendiri, dan report 5 bug yang korang jumpa kat mana-mana website.</div>
+</section>
+
+<section class="lesson" id="test-mgmt">
+  <h2>Test management tools</h2>
+  <p>Tool macam <b>TestRail</b>, <b>Zephyr</b> (plugin Jira) dan <b>Xray</b> simpan test case, susun test run dan rekod keputusan pass/fail. Untuk projek kecil, ramai team guna Google Sheets atau Excel.</p>
+  <p>Konsep yang sama dalam semua tool: <b>test suite</b> (kumpulan test case), <b>test run</b> (satu pusingan execution), dan <b>traceability</b> (link test case kepada requirement dan bug).</p>
+  <p><a class="btn soft small" href="../pages/practice-lab.html#playground">Cuba Test Case Playground (export CSV) →</a></p>
+</section>
+
+<section class="lesson" id="postman">
+  <h2>Postman &amp; API testing</h2>
+  <p><b>API</b> ialah cara satu sistem bercakap dengan sistem lain. Contoh: app mudah alih minta senarai produk dari server. Dengan Postman, korang boleh test API terus tanpa UI.</p>
+  <div class="tw"><table>
+    <tr><th>Method</th><th>Guna untuk</th><th>Status code biasa</th></tr>
+    <tr><td>GET</td><td>Ambil data</td><td>200 OK, 404 Not Found</td></tr>
+    <tr><td>POST</td><td>Cipta data baru</td><td>201 Created, 400 Bad Request</td></tr>
+    <tr><td>PUT / PATCH</td><td>Kemas kini data</td><td>200 OK</td></tr>
+    <tr><td>DELETE</td><td>Padam data</td><td>204 No Content</td></tr>
+    <tr><td>(semua)</td><td>Tak log masuk / tiada akses</td><td>401 Unauthorized, 403 Forbidden</td></tr>
+  </table></div>
+<pre><code>// Contoh test dalam tab "Tests" Postman
+pm.test("Status 201 bila cipta order", () => {
+  pm.response.to.have.status(201);
+});
+pm.test("Response ada order id", () => {
+  pm.expect(pm.response.json()).to.have.property("id");
+});</code></pre>
+</section>
+
+<section class="lesson" id="sql">
+  <h2>SQL untuk QA</h2>
+  <p>QA guna SQL untuk check data betul-betul disimpan dalam database, contoh selepas user buat order. Cukup faham <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, <code>COUNT</code> untuk mula.</p>
+  <h3>Contoh SQL yang QA selalu guna</h3>
+<pre>-- Check order yang dibuat hari ini
+SELECT id, status, jumlah
+FROM pesanan
+WHERE tarikh = CURRENT_DATE;
+
+-- Pastikan setiap order ada customer
+SELECT p.id
+FROM pesanan p
+LEFT JOIN pelanggan c ON p.pelanggan_id = c.id
+WHERE c.id IS NULL;</pre>
+  <p>Query kedua cari order yang <i>tiada</i> customer. Kalau ada hasil, itu tanda bug integriti data.</p>
+</section>
+
+<section class="lesson" id="devtools">
+  <h2>Browser DevTools</h2>
+  <p>Tekan <kbd>F12</kbd> (atau <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> di Mac). Tab yang QA paling selalu guna:</p>
+  <ul>
+    <li><b>Console</b>: error JavaScript. Salin error ni dalam bug report.</li>
+    <li><b>Network</b>: tengok request API, status code dan masa respons.</li>
+    <li><b>Device toolbar</b>: test paparan mobile dan tablet.</li>
+    <li><b>Application</b>: tengok cookie dan localStorage.</li>
+  </ul>
+  <div class="box tip"><b>Cuba sekarang:</b> buka DevTools kat page ni, pergi tab Application → Local Storage. Korang akan nampak progress belajar korang disimpan di situ.</div>
+</section>
+
+<section class="lesson" id="github">
+  <h2>Git &amp; GitHub</h2>
+  <p>Ramai team simpan script test dalam Git. Cukup faham clone, commit, pull untuk mula. GitHub pula tempat terbaik untuk letak <b>portfolio QA</b> korang: test case, bug report contoh dan projek automation.</p>
+<pre><code>git clone https://github.com/nama-korang/qa-portfolio.git
+git add .
+git commit -m "Tambah test case untuk page login"
+git push</code></pre>
+  <p>Website ni sendiri di-host secara percuma dengan GitHub Pages.</p>
+</section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+        <p style="margin-top:14px;max-width:340px">Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.</p>
+      </div>
+      <div>
+        <h2>Belajar</h2>
+        <ul>
+          <li><a href="../pages/start-here.html">Start Here</a></li>
+          <li><a href="../pages/fundamentals.html">QA Fundamentals</a></li>
+          <li><a href="../pages/manual-testing.html">Manual Testing</a></li>
+          <li><a href="../pages/automation.html">Automation Testing</a></li>
+          <li><a href="../pages/tools.html">QA Tools</a></li>
+          <li><a href="../pages/glossary.html">Glossary</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Praktis &amp; kerjaya</h2>
+        <ul>
+          <li><a href="../pages/practice-lab.html">Practice Lab</a></li>
+          <li><a href="../pages/career.html">QA Career</a></li>
+          <li><a href="../pages/progress.html">Progress saya</a></li>
+          <li><a href="../pages/career.html#sumber">Resources luar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tentang &amp; hubungi</h2>
+        <ul>
+          <li><a href="../index.html#about">Tentang Belajar QA</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Bagi feedback</a></li>
+          <li><a href="https://github.com/belajarqa/belajarqa.github.io/issues" target="_blank" rel="noopener noreferrer">Report isu di GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© <span data-year>2026</span> Belajar QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja.</span>
+      <span>Progress disimpan dalam browser korang sahaja.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

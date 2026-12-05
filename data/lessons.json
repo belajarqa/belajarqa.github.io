@@ -1,0 +1,366 @@
+{
+ "modules": [
+  {
+   "id": "start",
+   "title": "Start Here",
+   "icon": "🚀",
+   "page": "pages/start-here.html",
+   "desc": "Kenal dunia QA dulu sebelum mula belajar.",
+   "lessons": [
+    {
+     "id": "apa-qa",
+     "title": "Apa itu QA?"
+    },
+    {
+     "id": "kerja-qa",
+     "title": "Apa kerja QA tester setiap hari?"
+    },
+    {
+     "id": "coding",
+     "title": "Perlu pandai coding ke?"
+    },
+    {
+     "id": "non-it",
+     "title": "Boleh ke orang non-IT jadi QA?"
+    },
+    {
+     "id": "skill",
+     "title": "Skill yang newbie patut belajar"
+    }
+   ]
+  },
+  {
+   "id": "fundamentals",
+   "title": "QA Fundamentals",
+   "icon": "🧠",
+   "page": "pages/fundamentals.html",
+   "desc": "Konsep asas software testing yang keluar dalam kerja dan interview.",
+   "lessons": [
+    {
+     "id": "asas-testing",
+     "title": "Asas software testing"
+    },
+    {
+     "id": "sdlc",
+     "title": "SDLC"
+    },
+    {
+     "id": "stlc",
+     "title": "STLC"
+    },
+    {
+     "id": "qa-qc",
+     "title": "QA vs QC"
+    },
+    {
+     "id": "verif-valid",
+     "title": "Verification vs Validation"
+    },
+    {
+     "id": "prinsip",
+     "title": "7 prinsip testing"
+    },
+    {
+     "id": "fn-nfn",
+     "title": "Functional vs Non-functional"
+    },
+    {
+     "id": "pos-neg",
+     "title": "Positive vs Negative testing"
+    },
+    {
+     "id": "reg-smoke-sanity",
+     "title": "Regression, Smoke & Sanity"
+    },
+    {
+     "id": "teknik",
+     "title": "Teknik design test"
+    }
+   ]
+  },
+  {
+   "id": "manual",
+   "title": "Manual Testing",
+   "icon": "📝",
+   "page": "pages/manual-testing.html",
+   "desc": "Skill harian QA: rancang, tulis, jalankan test dan report bug.",
+   "lessons": [
+    {
+     "id": "test-plan",
+     "title": "Test Plan"
+    },
+    {
+     "id": "test-scenario",
+     "title": "Test Scenario"
+    },
+    {
+     "id": "testcase",
+     "title": "Test Case"
+    },
+    {
+     "id": "test-data",
+     "title": "Test Data"
+    },
+    {
+     "id": "execution",
+     "title": "Test Execution"
+    },
+    {
+     "id": "bug",
+     "title": "Bug Reporting"
+    },
+    {
+     "id": "severity",
+     "title": "Severity vs Priority"
+    },
+    {
+     "id": "lifecycle",
+     "title": "Defect Life Cycle"
+    }
+   ]
+  },
+  {
+   "id": "automation",
+   "title": "Automation Testing",
+   "icon": "🤖",
+   "page": "pages/automation.html",
+   "desc": "Langkah seterusnya lepas manual: script, framework, CI/CD dan AI.",
+   "lessons": [
+    {
+     "id": "automasi",
+     "title": "Pengenalan automation"
+    },
+    {
+     "id": "manual-vs-auto",
+     "title": "Manual vs Automation"
+    },
+    {
+     "id": "prog",
+     "title": "Asas programming untuk QA"
+    },
+    {
+     "id": "selenium",
+     "title": "Selenium"
+    },
+    {
+     "id": "playwright",
+     "title": "Playwright"
+    },
+    {
+     "id": "framework",
+     "title": "Automation framework"
+    },
+    {
+     "id": "pom",
+     "title": "Page Object Model"
+    },
+    {
+     "id": "cicd",
+     "title": "Pengenalan CI/CD"
+    },
+    {
+     "id": "ai",
+     "title": "AI untuk QA"
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "QA Tools",
+   "icon": "🧰",
+   "page": "pages/tools.html",
+   "desc": "Tool yang selalu keluar dalam iklan job QA di Malaysia.",
+   "lessons": [
+    {
+     "id": "jira",
+     "title": "Jira"
+    },
+    {
+     "id": "test-mgmt",
+     "title": "Test management tools"
+    },
+    {
+     "id": "postman",
+     "title": "Postman & API testing"
+    },
+    {
+     "id": "sql",
+     "title": "SQL untuk QA"
+    },
+    {
+     "id": "devtools",
+     "title": "Browser DevTools"
+    },
+    {
+     "id": "github",
+     "title": "Git & GitHub"
+    }
+   ]
+  },
+  {
+   "id": "career",
+   "title": "QA Career",
+   "icon": "💼",
+   "page": "pages/career.html",
+   "desc": "Roadmap, resume, portfolio dan interview untuk job QA pertama.",
+   "lessons": [
+    {
+     "id": "laluan",
+     "title": "Roadmap belajar 6 bulan"
+    },
+    {
+     "id": "peralihan",
+     "title": "Switch dari bidang non-IT"
+    },
+    {
+     "id": "resume",
+     "title": "Sediakan resume QA"
+    },
+    {
+     "id": "portfolio",
+     "title": "Bina portfolio"
+    },
+    {
+     "id": "interview",
+     "title": "Persediaan interview"
+    },
+    {
+     "id": "apply",
+     "title": "Panduan apply kerja"
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "item": "quiz:beginner",
+   "title": "Lulus kuiz Beginner (60%+)",
+   "href": "pages/practice-lab.html#kuiz"
+  },
+  {
+   "item": "quiz:intermediate",
+   "title": "Lulus kuiz Intermediate (60%+)",
+   "href": "pages/practice-lab.html#kuiz"
+  },
+  {
+   "item": "quiz:advanced",
+   "title": "Lulus kuiz Advanced (60%+)",
+   "href": "pages/practice-lab.html#kuiz"
+  },
+  {
+   "item": "practice:bugreport",
+   "title": "Jana bug report pertama",
+   "href": "pages/practice-lab.html#bug-generator"
+  },
+  {
+   "item": "practice:testcase",
+   "title": "Tulis test case dalam Playground",
+   "href": "pages/practice-lab.html#playground"
+  },
+  {
+   "item": "practice:assessment",
+   "title": "Siapkan career assessment",
+   "href": "pages/career.html#assessment"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Faham asas QA",
+   "desc": "Apa itu QA, SDLC, STLC dan konsep testing.",
+   "href": "pages/fundamentals.html",
+   "items": [
+    "lesson:apa-qa",
+    "lesson:kerja-qa",
+    "lesson:asas-testing",
+    "lesson:sdlc",
+    "lesson:stlc",
+    "lesson:qa-qc",
+    "lesson:verif-valid",
+    "lesson:prinsip",
+    "lesson:fn-nfn",
+    "lesson:pos-neg",
+    "lesson:reg-smoke-sanity",
+    "quiz:beginner"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Belajar manual testing",
+   "desc": "Test case, bug report dan teknik design test.",
+   "href": "pages/manual-testing.html",
+   "items": [
+    "lesson:teknik",
+    "lesson:test-plan",
+    "lesson:test-scenario",
+    "lesson:testcase",
+    "lesson:test-data",
+    "lesson:execution",
+    "lesson:bug",
+    "lesson:severity",
+    "lesson:lifecycle",
+    "practice:bugreport",
+    "practice:testcase"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Kenal QA tools",
+   "desc": "Jira, test management, DevTools dan Git.",
+   "href": "pages/tools.html",
+   "items": [
+    "lesson:jira",
+    "lesson:test-mgmt",
+    "lesson:devtools",
+    "lesson:github"
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "API & database testing",
+   "desc": "Postman, status code dan SQL asas.",
+   "href": "pages/tools.html#postman",
+   "items": [
+    "lesson:postman",
+    "lesson:sql",
+    "quiz:intermediate"
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Pengenalan automation",
+   "desc": "Selenium, Playwright, POM, CI/CD dan AI.",
+   "href": "pages/automation.html",
+   "items": [
+    "lesson:automasi",
+    "lesson:manual-vs-auto",
+    "lesson:prog",
+    "lesson:selenium",
+    "lesson:playwright",
+    "lesson:framework",
+    "lesson:pom",
+    "lesson:cicd",
+    "lesson:ai",
+    "quiz:advanced"
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Sedia untuk kerjaya QA",
+   "desc": "Resume, portfolio, interview dan apply kerja.",
+   "href": "pages/career.html",
+   "items": [
+    "lesson:coding",
+    "lesson:non-it",
+    "lesson:skill",
+    "lesson:laluan",
+    "lesson:peralihan",
+    "lesson:resume",
+    "lesson:portfolio",
+    "lesson:interview",
+    "lesson:apply",
+    "practice:assessment"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ms" data-root="../">
+<head>
+<meta charset="utf-8">
+<!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}catch(e){}})();</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TMH6JF47');</script>
+<!-- End Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};window.track=function(n,o){try{gtag("event",n,o||{})}catch(e){}};</script>
+<title>Start Here: Apa itu QA dan macam mana nak mula | Belajar QA</title>
+<meta name="description" content="Pengenalan QA untuk newbie non-IT: apa itu QA, kerja harian QA tester, perlu coding ke tak, dan skill yang patut belajar dulu.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Belajar QA">
+<meta name="theme-color" content="#7954DB">
+<link rel="canonical" href="https://belajarqa.github.io/pages/start-here.html">
+<link rel="alternate" hreflang="ms-MY" href="https://belajarqa.github.io/pages/start-here.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237954DB'/%3E%3Cpath d='M28 52l15 15 30-34' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:site_name" content="Belajar QA">
+<meta property="og:title" content="Start Here: Apa itu QA dan macam mana nak mula | Belajar QA">
+<meta property="og:description" content="Pengenalan QA untuk newbie non-IT: apa itu QA, kerja harian QA tester, perlu coding ke tak, dan skill yang patut belajar dulu.">
+<meta property="og:url" content="https://belajarqa.github.io/pages/start-here.html">
+<meta property="og:image" content="https://belajarqa.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Start Here: Apa itu QA dan macam mana nak mula | Belajar QA">
+<meta name="twitter:description" content="Pengenalan QA untuk newbie non-IT: apa itu QA, kerja harian QA tester, perlu coding ke tak, dan skill yang patut belajar dulu.">
+<meta name="twitter:image" content="https://belajarqa.github.io/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-page="start-here">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMH6JF47"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Belajar QA, laman utama"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Menu utama">
+      <ul><li><a href="../index.html">Home</a></li><li><a href="../pages/start-here.html" aria-current="page">Start Here</a></li><li><a href="../pages/learn.html">Learn</a></li><li><a href="../pages/practice-lab.html">Practice Lab</a></li><li><a href="../pages/career.html">QA Career</a></li><li><a href="../pages/glossary.html">Glossary</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <a class="progress-pill" href="../pages/progress.html"><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Tukar tema"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="kandungan">
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / Start Here</p>
+    <span class="eyebrow">Langkah pertama</span>
+    <h1>Start Here: kenal dunia QA</h1>
+    <p class="lead">Tak pernah kerja IT? Tak apa. Baca 5 bahagian pendek ni dulu. Lepas tu korang akan tahu apa yang QA buat, dan sama ada kerjaya ni sesuai dengan korang.</p>
+    <div class="btn-row"><a class="btn" href="#apa-qa">Mula baca</a><a class="btn ghost" href="../pages/career.html#assessment">Buat career assessment</a></div>
+  </div>
+</div>
+<div class="wrap docs">
+<nav class="toc" aria-label="Isi kandungan page"><h2>Dalam page ni</h2><ol><li><a href="#apa-qa">Apa itu QA?<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#kerja-qa">Apa kerja QA tester setiap hari?<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#coding">Perlu pandai coding ke?<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#non-it">Boleh ke orang non-IT jadi QA?<span class="tick" aria-hidden="true">✓</span></a></li><li><a href="#skill">Skill yang newbie patut belajar<span class="tick" aria-hidden="true">✓</span></a></li></ol></nav>
+<div class="doc-body">
+
+<section class="lesson" id="apa-qa">
+  <h2>Apa itu QA?</h2>
+  <p><b>QA (Quality Assurance)</b> ialah kerja pastikan software berfungsi dengan betul sebelum sampai kat user. QA akan baca requirement, test app, cari bug, report dengan jelas, lepas tu confirm bug tu dah settle.</p>
+  <p>Bayangkan app bank, e-hailing atau kedai online yang korang guna setiap hari. Sebelum feature baru sampai kat telefon korang, ada orang yang dah cuba pelbagai cara untuk "rosakkan" feature tu dulu. Itulah kerja QA.</p>
+  <div class="box tip"><b>Real life:</b> kebanyakan company guna “QA” dan “tester” untuk job yang sama. Jangan stress pasal beza ni masa interview, tapi kena faham la. Beza QA, QC dan testing ada dalam <a href="../pages/fundamentals.html#qa-qc">QA Fundamentals</a>.</div>
+</section>
+
+<section class="lesson" id="kerja-qa">
+  <h2>Apa kerja QA tester setiap hari?</h2>
+  <p>Kerja QA bukan sekadar "klik-klik app". Ini contoh hari biasa seorang junior QA dalam team Agile:</p>
+  <div class="tw"><table>
+    <tr><th>Masa</th><th>Aktiviti</th><th>Contoh</th></tr>
+    <tr><td>Pagi</td><td>Daily stand-up dengan team</td><td>“Semalam saya test feature checkout, jumpa 2 bug. Hari ni saya retest fix dia.”</td></tr>
+    <tr><td>Pagi</td><td>Baca requirement atau user story</td><td>Faham apa yang feature “tukar alamat” patut buat</td></tr>
+    <tr><td>Tengah hari</td><td>Tulis dan jalankan test case</td><td>Test tukar alamat dengan poskod sah, tak sah dan kosong</td></tr>
+    <tr><td>Petang</td><td>Report bug dalam Jira</td><td>Tulis step, expected result, actual result, screenshot</td></tr>
+    <tr><td>Petang</td><td>Retest dan regression</td><td>Pastikan fix developer betul dan tak rosakkan benda lain</td></tr>
+  </table></div>
+  <p>Selain tu, QA selalu berbincang dengan developer, product owner dan business analyst untuk jelaskan requirement yang kabur.</p>
+</section>
+
+<section class="lesson" id="coding">
+  <h2>Perlu pandai coding ke?</h2>
+  <p><b>Untuk mula: tak perlu.</b> Ramai junior QA dan UAT tester mula dengan manual testing tanpa tulis code langsung. Yang penting ialah logik, ketelitian dan cara tulis yang jelas.</p>
+  <p><b>Untuk berkembang: ya, sikit-sikit.</b> Job QA yang gaji lebih tinggi biasanya minta automation. Masa tu korang perlu asas JavaScript atau Python. Tapi itu langkah ke-5 dalam roadmap, bukan langkah pertama.</p>
+  <div class="grid">
+    <div class="box"><h3>Tak perlu coding</h3><p>Manual testing, UAT, test case, bug report, Jira, exploratory testing.</p></div>
+    <div class="box"><h3>Sikit coding membantu</h3><p>SQL asas, API testing dengan Postman, baca console error.</p></div>
+    <div class="box"><h3>Perlu coding</h3><p>Automation dengan Playwright atau Selenium, CI/CD, role SDET.</p></div>
+  </div>
+</section>
+
+<section class="lesson" id="non-it">
+  <h2>Boleh ke orang non-IT jadi QA?</h2>
+  <p><b>Boleh.</b> Degree IT bukan satu-satunya jalan. Ramai QA bermula dari perbankan, customer service, kesihatan, logistik atau manufacturing. Pengalaman domain tu sebenarnya satu kelebihan, sebab korang faham masalah user sebenar.</p>
+  <p>Tapi korang kena buktikan skill dengan cara lain: sijil (contoh ISTQB Foundation), portfolio test case dan bug report, dan projek kecil yang boleh ditunjuk masa interview.</p>
+  <div class="box warn"><b>Jujur dengan diri sendiri:</b> pasaran kerja junior memang kompetitif. Proses cari kerja boleh ambil masa. Kami terangkan strategi realistik dalam <a href="../pages/career.html#peralihan">Switch dari bidang non-IT</a>.</div>
+</section>
+
+<section class="lesson" id="skill">
+  <h2>Skill yang newbie patut belajar</h2>
+  <h3>Sifat yang membantu seorang QA</h3>
+  <ul><li>Teliti, dan suka tanya “macam mana kalau…?”</li><li>Pandai tulis dengan jelas, supaya developer faham bug korang tanpa kena tanya banyak kali.</li><li>Sabar bila bug susah nak reproduce.</li><li>Boleh berbincang elok dengan developer, product manager dan client.</li></ul>
+  <h3>Skill teknikal ikut turutan</h3>
+  <ol>
+    <li><b>Konsep asas</b>: SDLC, STLC, jenis testing. Mula di <a href="../pages/fundamentals.html">QA Fundamentals</a>.</li>
+    <li><b>Manual testing</b>: test case dan bug report. Praktis dalam <a href="../pages/practice-lab.html">Practice Lab</a>.</li>
+    <li><b>Tools</b>: Jira, DevTools, Postman, SQL. Baca <a href="../pages/tools.html">QA Tools</a>.</li>
+    <li><b>Automation</b>: bila asas dah kukuh. Baca <a href="../pages/automation.html">Automation Testing</a>.</li>
+  </ol>
+  <div class="box tip"><b>Next step:</b> buka <a href="../pages/fundamentals.html">QA Fundamentals</a> dan tandakan setiap bahagian yang dah siap. Progress korang akan naik dalam <a href="../pages/progress.html">Progress saya</a>.</div>
+</section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+        <p style="margin-top:14px;max-width:340px">Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.</p>
+      </div>
+      <div>
+        <h2>Belajar</h2>
+        <ul>
+          <li><a href="../pages/start-here.html">Start Here</a></li>
+          <li><a href="../pages/fundamentals.html">QA Fundamentals</a></li>
+          <li><a href="../pages/manual-testing.html">Manual Testing</a></li>
+          <li><a href="../pages/automation.html">Automation Testing</a></li>
+          <li><a href="../pages/tools.html">QA Tools</a></li>
+          <li><a href="../pages/glossary.html">Glossary</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Praktis &amp; kerjaya</h2>
+        <ul>
+          <li><a href="../pages/practice-lab.html">Practice Lab</a></li>
+          <li><a href="../pages/career.html">QA Career</a></li>
+          <li><a href="../pages/progress.html">Progress saya</a></li>
+          <li><a href="../pages/career.html#sumber">Resources luar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tentang &amp; hubungi</h2>
+        <ul>
+          <li><a href="../index.html#about">Tentang Belajar QA</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Bagi feedback</a></li>
+          <li><a href="https://github.com/belajarqa/belajarqa.github.io/issues" target="_blank" rel="noopener noreferrer">Report isu di GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© <span data-year>2026</span> Belajar QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja.</span>
+      <span>Progress disimpan dalam browser korang sahaja.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!--meta {"path":"pages/progress.html","page":"progress","nav":"progress","scripts":["progress.js"],
+"title":"Progress saya | Belajar QA",
+"description":"Pantau progress belajar QA korang: pelajaran siap, keputusan kuiz, latihan praktikal dan milestone kerjaya. Disimpan dalam browser korang sahaja.",
+"robots":"noindex, follow"} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Progress saya</p>
+    <span class="eyebrow">Learning tracker</span>
+    <h1>Progress saya</h1>
+    <p class="lead">Semua pelajaran yang korang tandakan selesai, keputusan kuiz dan latihan praktikal dikumpul di sini.</p>
+  </div>
+</div>
+<section class="section tight">
+  <div class="wrap">
+    <div id="dashboard" aria-live="polite"><p class="muted">Memuatkan progress…</p></div>
+    <div class="box note" style="margin-top:32px">
+      <b>Di mana progress disimpan?</b> Dalam <b>localStorage browser ni</b> sahaja. Ia tak dihantar ke server dan <b>tak diselaraskan antara device atau browser</b>. Kalau korang guna mod incognito, kosongkan data browser, atau tukar telefon, progress akan bermula semula.
+    </div>
+    <div class="btn-row" style="margin-top:8px">
+      <button type="button" class="btn danger" id="reset-progress">Reset semua progress</button>
+      <a class="btn ghost" href="{root}pages/learn.html">Sambung belajar</a>
+    </div>
+  </div>
+</section>

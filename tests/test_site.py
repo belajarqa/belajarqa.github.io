@@ -1,0 +1,485 @@
+"""Belajar QA 2.0 — end-to-end QA suite (Playwright + pytest).
+
+Run:  pip install playwright pytest && python -m pytest tests -v
+(Uses installed Google Chrome; BQA_BROWSER=chromium for bundled Chromium after `playwright install chromium`.)
+"""
+import csv, io, re, urllib.parse
+import pytest
+from playwright.sync_api import expect
+from conftest import PAGES, make_context
+
+
+# ---------- 1. Homepage rendering ----------
+def test_01_homepage_renders(page, data):
+    page.goto('index.html')
+    expect(page).to_have_title(re.compile('Belajar QA'))
+    expect(page.locator('h1')).to_have_text('Dari Zero ke QA Hero.')
+    expect(page.get_by_role('link', name='MULA BELAJAR SEKARANG')).to_have_attribute('href', 'pages/start-here.html')
+    expect(page.get_by_role('link', name='EXPLORE PRACTICE LAB')).to_have_attribute('href', 'pages/practice-lab.html')
+    cards = page.locator('#laluan-belajar a.card')
+    expect(cards).to_have_count(4)
+    hrefs = [cards.nth(i).get_attribute('href') for i in range(4)]
+    assert hrefs == ['pages/fundamentals.html', 'pages/practice-lab.html', 'pages/automation.html', 'pages/career.html']
+    # Statistik hero mesti sama dengan data sebenar (tiada nombor palsu)
+    stats = page.locator('.hero-stats b').all_inner_texts()
+    n_lessons = sum(len(m['lessons']) for m in data['lessons']['modules'])
+    assert stats == [str(len(data['lessons']['modules'])), str(n_lessons), str(len(data['quiz']['questions'])), str(len(data['glossary']['terms']))]
+    expect(page.locator('[data-stages-home] li')).to_have_count(6)
+    expect(page.locator('[data-stages-home] li .bar').first).to_be_visible()
+    for sec in ('#roadmap', '#practice-preview', '#featured', '#career-prep', '#about', '#feedback', 'footer.site-footer'):
+        expect(page.locator(sec)).to_be_visible()
+    assert page.errors == []
+
+
+# ---------- 2. Desktop navigation ----------
+def test_02_desktop_navigation(page):
+    page.goto('index.html')
+    nav = page.locator('#site-nav')
+    expect(nav).to_be_visible()
+    expect(page.locator('.nav-toggle')).to_be_hidden()
+    expected = [('Start Here', 'start-here.html'), ('Learn', 'learn.html'), ('Practice Lab', 'practice-lab.html'),
+                ('QA Career', 'career.html'), ('Glossary', 'glossary.html'), ('Home', 'index.html')]
+    for label, path in expected:
+        page.locator('#site-nav').get_by_role('link', name=label, exact=True).click()
+        expect(page).to_have_url(re.compile(re.escape(path) + '$'))
+        expect(page.locator('#site-nav').get_by_role('link', name=label, exact=True)).to_have_attribute('aria-current', 'page')
+    page.goto('pages/fundamentals.html')
+    expect(page.locator('#site-nav').get_by_role('link', name='Learn', exact=True)).to_have_attribute('aria-current', 'page')
+    assert page.errors == []
+
+
+# ---------- 3. Mobile navigation ----------
+def test_03_mobile_navigation(browser, base_url):
+    ctx = make_context(browser, base_url, viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True)
+    pg = ctx.new_page()
+    pg.goto('index.html')
+    toggle, nav = pg.locator('.nav-toggle'), pg.locator('#site-nav')
+    expect(toggle).to_be_visible()
+    expect(nav).to_be_hidden()
+    toggle.click()
+    expect(toggle).to_have_attribute('aria-expanded', 'true')
+    expect(nav).to_be_visible()
+    pg.keyboard.press('Escape')
+    expect(toggle).to_have_attribute('aria-expanded', 'false')
+    expect(nav).to_be_hidden()
+    toggle.click()
+    nav.get_by_role('link', name='Practice Lab').click()
+    expect(pg).to_have_url(re.compile('practice-lab.html$'))
+    expect(pg.locator('#site-nav')).to_be_hidden()
+    ctx.close()
+
+
+# ---------- 4. Internal links ----------
+def test_04_internal_links_and_anchors(page, base_url):
+    checked, ids_cache, broken = set(), {}, []
+    for p in PAGES:
+        page.goto(p)
+        hrefs = page.eval_on_selector_all('a[href]', 'els => els.map(a => a.href)')
+        for h in hrefs:
+            if not h.startswith(base_url):
+                continue
+            url, _, frag = h.partition('#')
+            if url not in checked:
+                r = page.request.get(url)
+                if r.status != 200:
+                    broken.append(f'{p}: {h} -> HTTP {r.status}')
+                checked.add(url)
+            if frag:
+                if url not in ids_cache:
+                    page2 = page.context.new_page()
+                    page2.goto(url)
+                    page2.wait_for_load_state('networkidle')
+                    ids_cache[url] = set(page2.eval_on_selector_all('[id]', 'els => els.map(e => e.id)'))
+                    page2.close()
+                if frag not in ids_cache[url]:
+                    broken.append(f'{p}: {h} -> anchor #{frag} tak wujud')
+    assert broken == [], '\n'.join(broken)
+    assert len(checked) >= 12
+
+
+def test_04b_old_anchor_links_redirect(page):
+    page.goto('index.html#kuiz')
+    expect(page).to_have_url(re.compile('pages/practice-lab.html#kuiz$'))
+    page.goto('index.html#glosari')
+    expect(page).to_have_url(re.compile('pages/glossary.html$'))
+
+
+def test_04c_lessons_json_matches_pages(page, data):
+    for m in data['lessons']['modules']:
+        page.goto(m['page'])
+        for l in m['lessons']:
+            expect(page.locator(f'section.lesson#{l["id"]}')).to_have_count(1)
+
+
+# ---------- helpers: kuiz ----------
+def answer_current(page, data, correct=True):
+    qtext = page.locator('.quiz-q').inner_text()
+    q = next(x for x in data['quiz']['questions'] if x['q'] == qtext)
+    idx = q['a'] if correct else (q['a'] + 1) % len(q['o'])
+    page.locator(f'.opt[data-opt="{idx}"]').click()
+    return q
+
+
+# ---------- 5. Quiz scoring ----------
+def test_05_quiz_scoring_all_correct(page, data):
+    page.goto('pages/practice-lab.html')
+    quiz = page.locator('#kuizkotak')
+    expect(quiz.locator('.quiz-q')).to_be_visible()
+    n = len([q for q in data['quiz']['questions'] if q['level'] == 'beginner'])
+    for i in range(n):
+        expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan {i + 1} dari {n}')
+        answer_current(page, data, True)
+        expect(quiz.locator('.fb.ok')).to_contain_text('Betul!')
+        expect(quiz.locator('[data-quiz-score]')).to_have_text(str(i + 1))
+        quiz.locator('[data-next], [data-finish]').click()
+    expect(quiz.locator('[data-quiz-final]')).to_have_text(f'{n} / {n}')
+    best = page.evaluate("JSON.parse(localStorage.getItem('bqa-progress-v2')).quizzes.beginner.best")
+    assert best == 100
+    assert page.errors == []
+
+
+def test_05b_quiz_levels_and_navigation(page, data):
+    page.goto('pages/practice-lab.html')
+    quiz = page.locator('#kuizkotak')
+    quiz.locator('[data-level="advanced"]').click()
+    n_adv = len([q for q in data['quiz']['questions'] if q['level'] == 'advanced'])
+    expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan 1 dari {n_adv}')
+    quiz.locator('[data-next]').click()
+    expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan 2 dari {n_adv}')
+    quiz.locator('[data-prev]').click()
+    expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan 1 dari {n_adv}')
+    quiz.locator('[data-go="4"]').click()
+    expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan 5 dari {n_adv}')
+    quiz.locator('[data-level="all"]').click()
+    expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan 1 dari {len(data["quiz"]["questions"])}')
+
+
+# ---------- 6. Quiz answer validation, review & retry ----------
+def test_06_quiz_wrong_answer_review_retry(page, data):
+    page.goto('pages/practice-lab.html')
+    quiz = page.locator('#kuizkotak')
+    expect(quiz.locator('.quiz-q')).to_be_visible()
+    q = answer_current(page, data, False)
+    expect(quiz.locator('.fb.no')).to_contain_text('Alamak, salah.')
+    expect(quiz.locator('.fb.no')).to_contain_text(q['o'][q['a']])
+    expect(quiz.locator('.opt.ok')).to_have_count(1)
+    expect(quiz.locator('.opt.no')).to_have_count(1)
+    expect(quiz.locator('.opt').first).to_be_disabled()
+    n = len([x for x in data['quiz']['questions'] if x['level'] == 'beginner'])
+    quiz.locator('[data-next]').click()
+    for _ in range(n - 1):
+        answer_current(page, data, True)
+        quiz.locator('[data-next], [data-finish]').click()
+    expect(quiz.locator('[data-quiz-final]')).to_have_text(f'{n - 1} / {n}')
+    quiz.locator('[data-review-btn]').click()
+    expect(quiz.locator('[data-review] .review-item')).to_have_count(1)
+    expect(quiz.locator('[data-review]')).to_contain_text(q['q'])
+    quiz.locator('[data-retry]').click()
+    expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan 1 dari {n}')
+    expect(quiz.locator('[data-quiz-score]')).to_have_text('0')
+
+
+def test_06b_quiz_cannot_finish_with_unanswered(page, data):
+    page.goto('pages/practice-lab.html')
+    quiz = page.locator('#kuizkotak')
+    n = len([x for x in data['quiz']['questions'] if x['level'] == 'beginner'])
+    quiz.locator(f'[data-go="{n - 1}"]').click()
+    answer_current(page, data, True)
+    quiz.locator('[data-finish]').click()
+    expect(quiz.locator('[data-quiz-pos]')).to_have_text(f'Soalan 1 dari {n}')
+    expect(quiz.locator('[data-quiz-final]')).to_have_count(0)
+
+
+# ---------- 7. Bug report generation ----------
+def test_07_bug_report_validation_and_output(page):
+    page.goto('pages/practice-lab.html#bug-generator')
+    page.locator('#bug-preview').click()
+    expect(page.locator('#bug-form [aria-invalid="true"]')).to_have_count(5)
+    expect(page.locator('#err-title')).to_have_text('Tajuk bug wajib diisi.')
+    expect(page.locator('#bug-title')).to_be_focused()
+    page.fill('#bug-title', 'Butang Simpan tak berfungsi')
+    page.fill('#bug-env', 'Chrome 120, Windows 11, staging v1.2')
+    page.fill('#bug-steps', 'Buka profile\nUbah nama\nKlik Simpan')
+    page.fill('#bug-exp', 'Nama dikemas kini')
+    page.fill('#bug-act', 'Tiada perubahan, tiada mesej')
+    page.select_option('#bug-sev', 'Medium')
+    page.select_option('#bug-pri', 'Low')
+    page.locator('#bug-preview').click()
+    expect(page.locator('#bug-form [aria-invalid="true"]')).to_have_count(0)
+    out = page.locator('#bug-output').inner_text()
+    assert 'Tajuk       : Butang Simpan tak berfungsi' in out
+    assert '  1. Buka profile\n  2. Ubah nama\n  3. Klik Simpan' in out
+    assert 'Severity    : Medium    Priority: Low' in out
+    assert page.evaluate("JSON.parse(localStorage.getItem('bqa-progress-v2')).practice.bugreport > 0")
+    page.reload()
+    expect(page.locator('#bug-title')).to_have_value('Butang Simpan tak berfungsi')   # draf dipulihkan
+    page.once('dialog', lambda d: d.accept())
+    page.locator('#bug-reset').click()
+    expect(page.locator('#bug-title')).to_have_value('')
+    expect(page.locator('#bug-output')).to_have_class(re.compile('empty'))
+    assert page.errors == []
+
+
+# ---------- 8. Clipboard ----------
+def test_08_clipboard_copy(browser, base_url):
+    ctx = make_context(browser, base_url, viewport={'width': 1280, 'height': 900})
+    ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
+    pg = ctx.new_page()
+    pg.goto('pages/practice-lab.html#bug-generator')
+    pg.locator('#bug-sample').click()
+    pg.locator('#bug-copy').click()
+    expect(pg.locator('.toast')).to_have_text('Bug report disalin ke clipboard.')
+    clip = pg.evaluate('navigator.clipboard.readText()')
+    assert clip == pg.locator('#bug-output').inner_text()
+    assert 'Butang "Bayar" tak respond kat Safari iPhone' in clip
+    pg.goto('pages/manual-testing.html#bug')
+    pg.get_by_role('button', name='Salin contoh').click()
+    assert pg.evaluate('navigator.clipboard.readText()').startswith('Tajuk       : Butang "Bayar"')
+    ctx.close()
+
+
+# ---------- 9. Test case creation ----------
+def add_tc(page, scenario, steps='1. Buka page\n2. Klik', expected='Berjaya'):
+    page.fill('#tc-scenario', scenario)
+    page.fill('#tc-steps', steps)
+    page.fill('#tc-expected', expected)
+    page.locator('#tc-submit').click()
+
+
+def test_09_testcase_create_and_validate(page):
+    page.goto('pages/practice-lab.html#playground')
+    page.locator('#tc-submit').click()
+    expect(page.locator('#tc-form [aria-invalid="true"]')).to_have_count(3)
+    expect(page.locator('#tc-id')).to_have_value('TC-01')
+    add_tc(page, 'Login dengan password salah')
+    expect(page.locator('#tc-tbody tr[data-row="TC-01"]')).to_contain_text('Login dengan password salah')
+    expect(page.locator('#tc-id')).to_have_value('TC-02')
+    page.fill('#tc-id', 'TC-01')
+    add_tc(page, 'Duplikat')
+    expect(page.locator('#tcerr-id')).to_have_text('ID ni dah digunakan. Guna ID lain.')
+    page.locator('[data-exercise="cart"]').click()
+    expect(page.locator('#tc-exercise')).to_contain_text('Shopping cart')
+    page.locator('[data-load-samples]').click()
+    expect(page.locator('#tc-tbody tr')).to_have_count(3)
+    expect(page.locator('#tc-counts')).to_contain_text('3 test case')
+    page.reload()
+    expect(page.locator('#tc-tbody tr')).to_have_count(3)   # kekal selepas reload
+    assert page.errors == []
+
+
+# ---------- 10. Test case edit, status & delete ----------
+def test_10_testcase_edit_status_delete(page):
+    page.goto('pages/practice-lab.html#playground')
+    add_tc(page, 'Scenario asal')
+    add_tc(page, 'Scenario kedua')
+    page.locator('#tc-tbody [data-edit="0"]').click()
+    expect(page.locator('#tc-form-title')).to_have_text('Edit TC-01')
+    page.fill('#tc-scenario', 'Scenario dikemas kini')
+    page.locator('#tc-submit').click()
+    expect(page.locator('#tc-tbody tr[data-row="TC-01"]')).to_contain_text('Scenario dikemas kini')
+    page.locator('#tc-tbody #st-1').select_option('Fail')
+    expect(page.locator('#tc-counts')).to_contain_text('Fail: 1')
+    page.locator('#tc-tbody #st-0').select_option('Pass')
+    expect(page.locator('#tc-counts')).to_contain_text('Pass: 1')
+    page.once('dialog', lambda d: d.dismiss())
+    page.locator('#tc-tbody [data-del="0"]').click()
+    expect(page.locator('#tc-tbody tr')).to_have_count(2)       # batal padam
+    page.once('dialog', lambda d: d.accept())
+    page.locator('#tc-tbody [data-del="0"]').click()
+    expect(page.locator('#tc-tbody tr')).to_have_count(1)
+    expect(page.locator('#tc-tbody tr[data-row="TC-02"]')).to_be_visible()
+
+
+# ---------- 11. CSV export ----------
+def test_11_csv_export(page):
+    page.goto('pages/practice-lab.html#playground')
+    add_tc(page, 'Nama dengan "petikan", koma', steps='1. Satu\n2. Dua', expected='OK')
+    with page.expect_download() as dl:
+        page.locator('#tc-export').click()
+    d = dl.value
+    assert d.suggested_filename == 'test-cases-belajarqa.csv'
+    raw = open(d.path(), encoding='utf-8-sig').read()
+    rows = list(csv.reader(io.StringIO(raw)))
+    assert rows[0] == ['Test Case ID', 'Test Scenario', 'Preconditions', 'Test Steps', 'Test Data', 'Expected Result', 'Actual Result', 'Status']
+    assert rows[1][0] == 'TC-01'
+    assert rows[1][1] == 'Nama dengan "petikan", koma'
+    assert rows[1][3] == '1. Satu\n2. Dua'
+    assert rows[1][7] == 'Not run'
+
+
+# ---------- 12. Progress persistence ----------
+def test_12_progress_persistence_and_reset(page, data):
+    page.goto('pages/fundamentals.html')
+    btn = page.locator('#sdlc .done-btn')
+    expect(btn).to_have_attribute('aria-pressed', 'false')
+    btn.click()
+    expect(btn).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('.toc a[href="#sdlc"]')).to_have_class(re.compile('done'))
+    page.reload()
+    expect(page.locator('#sdlc .done-btn')).to_have_attribute('aria-pressed', 'true')
+    total = sum(len(m['lessons']) for m in data['lessons']['modules']) + len(data['lessons']['extras'])
+    pct = round(1 / total * 100)
+    expect(page.locator('[data-progress-pct]')).to_have_text(f'{pct}%')
+    page.goto('pages/progress.html')
+    n = sum(len(m['lessons']) for m in data['lessons']['modules'])
+    expect(page.locator('[data-stat="lessons"]')).to_have_text(f'1/{n}')
+    page.goto('pages/career.html')
+    page.locator('label[for="c1"]').click()
+    page.goto('pages/progress.html')
+    expect(page.locator('[data-stat="roadmap"]')).to_have_text('1/16')
+    page.once('dialog', lambda d: d.accept())
+    page.locator('#reset-progress').click()
+    expect(page.locator('[data-stat="lessons"]')).to_have_text(f'0/{n}')
+    expect(page.locator('[data-stat="roadmap"]')).to_have_text('0/16')
+    expect(page.locator('.box.note')).to_contain_text('tak diselaraskan antara device')
+
+
+def test_12b_old_roadmap_progress_is_preserved(page):
+    page.goto('index.html')
+    page.evaluate("localStorage.setItem('qa-progress', JSON.stringify({c1:true,c16:true}))")
+    page.goto('pages/career.html')
+    expect(page.locator('#c1')).to_be_checked()
+    expect(page.locator('#c16')).to_be_checked()
+    expect(page.locator('#pct')).to_have_text('13% siap (2 dari 16)')
+
+
+# ---------- 13. Theme switching ----------
+def test_13_theme_switch_persists(page):
+    page.emulate_media(color_scheme='light')
+    page.goto('index.html')
+    html = page.locator('html')
+    expect(html).to_have_attribute('data-theme', 'light')
+    page.locator('[data-theme-toggle]').click()
+    expect(html).to_have_attribute('data-theme', 'dark')
+    bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    assert bg == 'rgb(20, 16, 31)'
+    page.goto('pages/glossary.html')
+    expect(page.locator('html')).to_have_attribute('data-theme', 'dark')
+    page.locator('[data-theme-toggle]').click()
+    expect(page.locator('html')).to_have_attribute('data-theme', 'light')
+    page.reload()
+    expect(page.locator('html')).to_have_attribute('data-theme', 'light')
+
+
+# ---------- 14. Glossary search ----------
+def test_14_glossary_search_filters(page, data):
+    page.goto('pages/glossary.html')
+    items = page.locator('#gl .gl-item')
+    expect(items).to_have_count(len(data['glossary']['terms']))
+    page.fill('#cari', 'regression')
+    expect(items.filter(has_text='Regression testing')).to_have_count(1)
+    page.fill('#cari', 'zzzzqx')
+    expect(items).to_have_count(0)
+    expect(page.locator('#kosong')).to_be_visible()
+    page.locator('#gl-clear').click()
+    n_ai = len([t for t in data['glossary']['terms'] if t['cat'] == 'AI'])
+    page.locator('#gl-cats [data-cat="AI"]').click()
+    expect(items).to_have_count(n_ai)
+    page.locator('#gl-cats [data-cat=""]').click()
+    n_s = len([t for t in data['glossary']['terms'] if t['term'].upper().startswith('S')])
+    page.locator('#gl-az [data-letter="S"]').click()
+    expect(items).to_have_count(n_s)
+    expect(page.locator('#gl-az [data-letter="Q"]')).to_be_disabled()
+    # semua 30 istilah asal masih wujud
+    for old in ['Bug / Defect', 'Traceability matrix', 'Flaky test', 'Prompt injection', 'ISTQB', 'Equivalence partitioning']:
+        assert any(t['term'] == old for t in data['glossary']['terms'])
+    assert page.errors == []
+
+
+# ---------- 15. Responsive layouts ----------
+@pytest.mark.parametrize('w,h', [(375, 812), (768, 1024), (1280, 900)])
+def test_15_no_horizontal_scroll(browser, base_url, w, h):
+    ctx = make_context(browser, base_url, viewport={'width': w, 'height': h})
+    pg = ctx.new_page()
+    bad = []
+    for p in PAGES:
+        pg.goto(p)
+        pg.wait_for_load_state('networkidle')
+        sw = pg.evaluate('document.documentElement.scrollWidth')
+        if sw > w:
+            culprit = pg.evaluate("""(w)=>{const out=[];document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();
+              if(r.right>w+1 && !e.closest('.tw') && !e.closest('pre')) out.push(e.tagName+'.'+e.className)});return out.slice(0,5)}""", w)
+            bad.append(f'{p} @ {w}px: scrollWidth {sw} {culprit}')
+    ctx.close()
+    assert bad == [], '\n'.join(bad)
+
+
+# ---------- 16. Keyboard accessibility ----------
+def test_16_keyboard_access(page, data):
+    page.goto('pages/practice-lab.html')
+    page.keyboard.press('Tab')
+    expect(page.locator('a.skip')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(page).to_have_url(re.compile('#kandungan$'))
+    # Jawab kuiz guna keyboard sahaja
+    expect(page.locator('.quiz-q')).to_be_visible()
+    qtext = page.locator('.quiz-q').inner_text()
+    q = next(x for x in data['quiz']['questions'] if x['q'] == qtext)
+    opt = page.locator(f'.opt[data-opt="{q["a"]}"]')
+    opt.focus()
+    page.keyboard.press('Enter')
+    expect(page.locator('.fb.ok')).to_be_visible()
+    expect(page.locator('[data-next]')).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(page.locator('[data-quiz-pos]')).to_contain_text('Soalan 2')
+    # Semua butang & link ada nama yang boleh dibaca
+    unnamed = page.evaluate("""[...document.querySelectorAll('a,button,input,select,textarea')].filter(e=>{
+        if(e.type==='hidden' || e.closest('[hidden]')) return false;
+        const lbl=e.getAttribute('aria-label')||e.innerText||e.value||'';
+        const hasFor=e.id && document.querySelector('label[for="'+e.id+'"]');
+        const wrapped=e.closest('label');
+        return !(lbl.trim()||hasFor||wrapped||e.getAttribute('aria-labelledby'));
+      }).map(e=>e.outerHTML.slice(0,80))""")
+    assert unnamed == [], unnamed
+
+
+def test_16b_mobile_menu_keyboard(browser, base_url):
+    ctx = make_context(browser, base_url, viewport={'width': 375, 'height': 812})
+    pg = ctx.new_page()
+    pg.goto('index.html')
+    pg.locator('.nav-toggle').focus()
+    pg.keyboard.press('Enter')
+    expect(pg.locator('#site-nav')).to_be_visible()
+    pg.keyboard.press('Escape')
+    expect(pg.locator('.nav-toggle')).to_be_focused()
+    ctx.close()
+
+
+# ---------- 17. Console errors on every page ----------
+def test_17_no_console_errors(page):
+    for p in PAGES:
+        page.goto(p)
+        page.wait_for_load_state('networkidle')
+    assert page.errors == [], '\n'.join(page.errors)
+
+
+# ---------- Extra: career assessment & SEO ----------
+def test_18_career_assessment(page):
+    page.goto('pages/career.html#assessment')
+    page.get_by_role('button', name='Lihat cadangan laluan').click()
+    expect(page.locator('#as-err-0')).to_have_text('Sila pilih satu jawapan.')
+    for i in range(6):
+        page.locator(f'input[name="q{i}"]').last.check()
+    page.get_by_role('button', name='Lihat cadangan laluan').click()
+    expect(page.locator('#as-result')).to_contain_text('Laluan Automation')
+    expect(page.locator('#as-result')).to_contain_text('tak menjamin pekerjaan')
+    page.reload()
+    expect(page.locator('#as-result')).to_be_visible()
+    page.locator('#as-retake').click()
+    expect(page.locator('#as-form')).to_be_visible()
+
+
+def test_19_seo_and_security_meta(page):
+    titles = set()
+    for p in PAGES:
+        page.goto(p)
+        t = page.title()
+        assert t and t not in titles, f'title kosong/berulang: {p}'
+        titles.add(t)
+        assert page.locator('meta[name="description"]').get_attribute('content')
+        csp = page.locator('meta[http-equiv="Content-Security-Policy"]')
+        expect(csp).to_have_count(1)
+        assert page.evaluate("document.compatMode") == 'CSS1Compat'
+        assert page.evaluate("!!document.querySelector('head meta[http-equiv=\"Content-Security-Policy\"]')")
+        assert 'GTM-TMH6JF47' in page.content()
+        assert page.locator('h1').count() == 1, f'{p}: mesti ada tepat satu h1'

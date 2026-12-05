@@ -1,0 +1,312 @@
+/* Belajar QA 2.0 — core: tema, navigasi, toast, salin, data loader, store progress,
+   butang "Tandakan selesai", feedback 👍/👎 setiap bahagian, animasi scroll. */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var BQA = window.BQA = window.BQA || {};
+  BQA.root = root.getAttribute('data-root') || '';
+
+  /* ---------- Util ---------- */
+  BQA.esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  BQA.track = function (name, params) { try { if (window.track) window.track(name, params || {}); } catch (e) {} };
+  BQA.ls = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  BQA.reducedMotion = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+
+  var cache = {};
+  BQA.loadJSON = function (path) {
+    if (!cache[path]) {
+      cache[path] = fetch(BQA.root + path, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' untuk ' + path);
+        return r.json();
+      });
+      cache[path].catch(function () { delete cache[path]; });
+    }
+    return cache[path];
+  };
+  BQA.loadError = function (el, err) {
+    if (!el) return;
+    el.innerHTML = '<div class="box warn"><b>Alamak, kandungan tak dapat dimuatkan.</b> Cuba refresh page. ' +
+      'Kalau masih gagal, <a href="' + BQA.root + 'index.html#feedback">bagitahu kami</a>.</div>';
+    if (window.console) console.error('[BelajarQA]', err);
+  };
+
+  /* ---------- Toast ---------- */
+  var toastEl, toastT;
+  BQA.toast = function (msg) {
+    if (!toastEl) {
+      toastEl = doc.createElement('div');
+      toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
+      doc.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  };
+
+  /* ---------- Salin ke clipboard (dengan fallback) ---------- */
+  BQA.copy = function (text) {
+    function fallback() {
+      return new Promise(function (resolve, reject) {
+        var ta = doc.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        doc.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = doc.execCommand('copy'); } catch (e) {}
+        doc.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy gagal'));
+      });
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(fallback);
+    }
+    return fallback();
+  };
+
+  /* ---------- Tema ---------- */
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function setThemeLabel(btn) {
+    var dark = currentTheme() === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Tukar ke tema cerah' : 'Tukar ke tema gelap');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function initTheme() {
+    if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', currentTheme());
+    doc.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      setThemeLabel(btn);
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        BQA.ls.set('bqa-theme', next);
+        setThemeLabel(btn);
+        var meta = doc.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', next === 'dark' ? '#14101F' : '#7954DB');
+        BQA.track('theme_toggle', { theme: next });
+      });
+    });
+  }
+
+  /* ---------- Navigasi mobile ---------- */
+  function initNav() {
+    var btn = doc.querySelector('.nav-toggle'), nav = doc.getElementById('site-nav');
+    if (!btn || !nav) return;
+    function set(open) {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    }
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); }
+    });
+    doc.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) set(false);
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth > 980) set(false); });
+  }
+
+  /* ---------- Store progress ---------- */
+  var KEY = 'bqa-progress-v2', ROADMAP_KEY = 'qa-progress';
+  var P = {
+    data: function () {
+      var d = BQA.ls.get(KEY, {});
+      d.lessons = d.lessons || {}; d.quizzes = d.quizzes || {}; d.practice = d.practice || {};
+      return d;
+    },
+    save: function (d) { BQA.ls.set(KEY, d); P.emit(); },
+    isLesson: function (id) { return !!P.data().lessons[id]; },
+    setLesson: function (id, on) {
+      var d = P.data();
+      if (on) d.lessons[id] = Date.now(); else delete d.lessons[id];
+      P.save(d);
+    },
+    recordQuiz: function (level, correct, total) {
+      if (!total) return;
+      var d = P.data(), pct = Math.round(correct / total * 100), q = d.quizzes[level] || { best: 0, attempts: 0 };
+      q.attempts += 1; q.last = pct; q.best = Math.max(q.best || 0, pct); q.at = Date.now();
+      d.quizzes[level] = q; P.save(d);
+    },
+    setPractice: function (id) { var d = P.data(); if (!d.practice[id]) { d.practice[id] = Date.now(); P.save(d); } },
+    roadmap: function () { return BQA.ls.get(ROADMAP_KEY, {}); },
+    reset: function () { BQA.ls.del(KEY); BQA.ls.del(ROADMAP_KEY); P.emit(); },
+    PASS: 60,
+    /* Kira item siap ikut definisi dalam data/lessons.json */
+    itemDone: function (item, d) {
+      d = d || P.data();
+      var p = item.split(':'), t = p[0], id = p[1];
+      if (t === 'lesson') return !!d.lessons[id];
+      if (t === 'quiz') return !!(d.quizzes[id] && d.quizzes[id].best >= P.PASS);
+      if (t === 'practice') return !!d.practice[id];
+      return false;
+    },
+    summary: function (meta) {
+      var d = P.data(), all = [];
+      meta.modules.forEach(function (m) { m.lessons.forEach(function (l) { all.push('lesson:' + l.id); }); });
+      meta.extras.forEach(function (x) { all.push(x.item); });
+      var done = all.filter(function (i) { return P.itemDone(i, d); }).length;
+      return { done: done, total: all.length, pct: all.length ? Math.round(done / all.length * 100) : 0 };
+    },
+    listeners: [],
+    on: function (fn) { P.listeners.push(fn); },
+    emit: function () { P.listeners.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } }); }
+  };
+  BQA.progress = P;
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === ROADMAP_KEY) P.emit(); });
+
+  function updatePill() {
+    var pills = doc.querySelectorAll('[data-progress-pct]');
+    if (!pills.length) return;
+    BQA.loadJSON('data/lessons.json').then(function (meta) {
+      var s = P.summary(meta);
+      pills.forEach(function (el) {
+        el.textContent = s.pct + '%';
+        var ring = el.parentNode.querySelector('.pill-ring');
+        if (ring) ring.style.setProperty('--p', s.pct);
+        el.parentNode.setAttribute('aria-label', 'Progress belajar: ' + s.pct + '% siap');
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- Lesson: butang selesai + 👍/👎 + TOC ---------- */
+  function initLessons() {
+    var lessons = doc.querySelectorAll('section.lesson[id]');
+    if (!lessons.length) return;
+    var voted = BQA.ls.get('qa-rate', {});
+    var page = doc.body.getAttribute('data-page') || '';
+    lessons.forEach(function (s) {
+      var id = s.id, title = (s.querySelector('h2') || {}).textContent || id;
+      var foot = doc.createElement('div'); foot.className = 'lesson-foot';
+      var b = doc.createElement('button'); b.type = 'button'; b.className = 'done-btn';
+      b.innerHTML = '<span class="ck" aria-hidden="true">✓</span><span class="t"></span>';
+      function paint() {
+        var on = P.isLesson(id);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.querySelector('.t').textContent = on ? 'Dah selesai' : 'Tandakan selesai';
+        b.setAttribute('aria-label', (on ? 'Dah selesai: ' : 'Tandakan selesai: ') + title);
+        var link = doc.querySelector('.toc a[href="#' + id + '"]');
+        if (link) link.classList.toggle('done', on);
+      }
+      b.addEventListener('click', function () {
+        var on = !P.isLesson(id);
+        P.setLesson(id, on);
+        paint();
+        if (on) BQA.toast('Bagus! "' + title + '" ditanda selesai.');
+        BQA.track('lesson_complete', { lesson: id, page: page, done: on });
+      });
+      paint();
+      P.on(paint);
+      foot.appendChild(b);
+
+      var r = doc.createElement('div'); r.className = 'rate'; r.setAttribute('aria-live', 'polite');
+      function thanks(v) {
+        r.innerHTML = v === 'no'
+          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + BQA.root + 'index.html#feedback">Isi borang feedback</a></span>'
+          : '<span>Terima kasih atas feedback!</span>';
+      }
+      if (voted[id]) thanks(voted[id]);
+      else {
+        r.innerHTML = '<span>Bahagian ni membantu?</span><button type="button" data-v="yes" aria-label="Ya, membantu">👍</button><button type="button" data-v="no" aria-label="Tak membantu">👎</button>';
+        r.addEventListener('click', function (e) {
+          var btn = e.target.closest('button'); if (!btn) return;
+          BQA.track('section_feedback', { section: id, helpful: btn.dataset.v });
+          voted[id] = btn.dataset.v; BQA.ls.set('qa-rate', voted); thanks(btn.dataset.v);
+        });
+      }
+      foot.appendChild(r);
+      s.appendChild(foot);
+    });
+
+    /* Scrollspy untuk TOC */
+    var links = doc.querySelectorAll('.toc a[href^="#"]');
+    if (links.length && 'IntersectionObserver' in window) {
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && map[en.target.id]) {
+            links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+            map[en.target.id].classList.add('active');
+            map[en.target.id].setAttribute('aria-current', 'location');
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      lessons.forEach(function (s) { io.observe(s); });
+    }
+  }
+
+  /* ---------- Feedback 👍/👎 untuk bahagian bukan-lesson (tools, kuiz, glosari) ---------- */
+  function initRateBlocks() {
+    var voted = BQA.ls.get('qa-rate', {});
+    doc.querySelectorAll('[data-rate]').forEach(function (holder) {
+      var id = holder.getAttribute('data-rate');
+      var r = doc.createElement('div'); r.className = 'rate'; r.setAttribute('aria-live', 'polite');
+      function thanks(v) {
+        r.innerHTML = v === 'no'
+          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + BQA.root + 'index.html#feedback">Isi borang feedback</a></span>'
+          : '<span>Terima kasih atas feedback!</span>';
+      }
+      if (voted[id]) thanks(voted[id]);
+      else {
+        r.innerHTML = '<span>Bahagian ni membantu?</span><button type="button" data-v="yes" aria-label="Ya, membantu">👍</button><button type="button" data-v="no" aria-label="Tak membantu">👎</button>';
+        r.addEventListener('click', function (e) {
+          var btn = e.target.closest('button'); if (!btn) return;
+          BQA.track('section_feedback', { section: id, helpful: btn.dataset.v });
+          voted[id] = btn.dataset.v; BQA.ls.set('qa-rate', voted); thanks(btn.dataset.v);
+        });
+      }
+      holder.appendChild(r);
+    });
+  }
+
+  /* ---------- Animasi scroll ---------- */
+  function initReveal() {
+    var els = doc.querySelectorAll('.reveal');
+    if (!els.length) return;
+    if (BQA.reducedMotion() || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    els.forEach(function (el) { io.observe(el); });
+    /* Pastikan tiada kandungan tersorok kalau observer lambat */
+    setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 2500);
+  }
+
+  /* ---------- Butang salin untuk blok kod ---------- */
+  function initCopyButtons() {
+    doc.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = doc.getElementById(btn.getAttribute('data-copy-target'));
+        if (!el) return;
+        BQA.copy(el.innerText).then(function () { BQA.toast('Disalin ke clipboard.'); })
+          .catch(function () { BQA.toast('Tak dapat salin. Pilih teks dan tekan Ctrl/Cmd+C.'); });
+      });
+    });
+  }
+
+  /* ---------- Link luar ---------- */
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[target=_blank]');
+    if (a) BQA.track('outbound_click', { url: a.href });
+  });
+
+  function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }
+  ready(function () {
+    initTheme(); initNav(); initLessons(); initRateBlocks(); initReveal(); initCopyButtons();
+    updatePill(); P.on(updatePill);
+    var y = doc.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
+  });
+})();
