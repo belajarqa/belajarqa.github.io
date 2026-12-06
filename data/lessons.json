@@ -4,7 +4,7 @@
    "id": "start",
    "title": "Start Here",
    "icon": "🚀",
-   "page": "pages/start-here.html",
+   "page": "pages/start-here",
    "desc": "Kenal dunia QA dulu sebelum mula belajar.",
    "lessons": [
     {
@@ -33,7 +33,7 @@
    "id": "fundamentals",
    "title": "QA Fundamentals",
    "icon": "🧠",
-   "page": "pages/fundamentals.html",
+   "page": "pages/fundamentals",
    "desc": "Konsep asas software testing yang keluar dalam kerja dan interview.",
    "lessons": [
     {
@@ -82,7 +82,7 @@
    "id": "manual",
    "title": "Manual Testing",
    "icon": "📝",
-   "page": "pages/manual-testing.html",
+   "page": "pages/manual-testing",
    "desc": "Skill harian QA: rancang, tulis, jalankan test dan report bug.",
    "lessons": [
     {
@@ -123,7 +123,7 @@
    "id": "automation",
    "title": "Automation Testing",
    "icon": "🤖",
-   "page": "pages/automation.html",
+   "page": "pages/automation",
    "desc": "Langkah seterusnya lepas manual: script, framework, CI/CD dan AI.",
    "lessons": [
     {
@@ -168,7 +168,7 @@
    "id": "tools",
    "title": "QA Tools",
    "icon": "🧰",
-   "page": "pages/tools.html",
+   "page": "pages/tools",
    "desc": "Tool yang selalu keluar dalam iklan job QA di Malaysia.",
    "lessons": [
     {
@@ -201,7 +201,7 @@
    "id": "career",
    "title": "QA Career",
    "icon": "💼",
-   "page": "pages/career.html",
+   "page": "pages/career",
    "desc": "Roadmap, resume, portfolio dan interview untuk job QA pertama.",
    "lessons": [
     {
@@ -235,32 +235,32 @@
   {
    "item": "quiz:beginner",
    "title": "Lulus kuiz Beginner (60%+)",
-   "href": "pages/practice-lab.html#kuiz"
+   "href": "pages/practice-lab#kuiz"
   },
   {
    "item": "quiz:intermediate",
    "title": "Lulus kuiz Intermediate (60%+)",
-   "href": "pages/practice-lab.html#kuiz"
+   "href": "pages/practice-lab#kuiz"
   },
   {
    "item": "quiz:advanced",
    "title": "Lulus kuiz Advanced (60%+)",
-   "href": "pages/practice-lab.html#kuiz"
+   "href": "pages/practice-lab#kuiz"
   },
   {
    "item": "practice:bugreport",
    "title": "Jana bug report pertama",
-   "href": "pages/practice-lab.html#bug-generator"
+   "href": "pages/practice-lab#bug-generator"
   },
   {
    "item": "practice:testcase",
    "title": "Tulis test case dalam Playground",
-   "href": "pages/practice-lab.html#playground"
+   "href": "pages/practice-lab#playground"
   },
   {
    "item": "practice:assessment",
    "title": "Siapkan career assessment",
-   "href": "pages/career.html#assessment"
+   "href": "pages/career#assessment"
   }
  ],
  "stages": [
@@ -268,7 +268,7 @@
    "id": "s1",
    "title": "Faham asas QA",
    "desc": "Apa itu QA, SDLC, STLC dan konsep testing.",
-   "href": "pages/fundamentals.html",
+   "href": "pages/fundamentals",
    "items": [
     "lesson:apa-qa",
     "lesson:kerja-qa",
@@ -288,7 +288,7 @@
    "id": "s2",
    "title": "Belajar manual testing",
    "desc": "Test case, bug report dan teknik design test.",
-   "href": "pages/manual-testing.html",
+   "href": "pages/manual-testing",
    "items": [
     "lesson:teknik",
     "lesson:test-plan",
@@ -307,7 +307,7 @@
    "id": "s3",
    "title": "Kenal QA tools",
    "desc": "Jira, test management, DevTools dan Git.",
-   "href": "pages/tools.html",
+   "href": "pages/tools",
    "items": [
     "lesson:jira",
     "lesson:test-mgmt",
@@ -319,7 +319,7 @@
    "id": "s4",
    "title": "API & database testing",
    "desc": "Postman, status code dan SQL asas.",
-   "href": "pages/tools.html#postman",
+   "href": "pages/tools#postman",
    "items": [
     "lesson:postman",
     "lesson:sql",
@@ -330,7 +330,7 @@
    "id": "s5",
    "title": "Pengenalan automation",
    "desc": "Selenium, Playwright, POM, CI/CD dan AI.",
-   "href": "pages/automation.html",
+   "href": "pages/automation",
    "items": [
     "lesson:automasi",
     "lesson:manual-vs-auto",
@@ -348,7 +348,7 @@
    "id": "s6",
    "title": "Sedia untuk kerjaya QA",
    "desc": "Resume, portfolio, interview dan apply kerja.",
-   "href": "pages/career.html",
+   "href": "pages/career",
    "items": [
     "lesson:coding",
     "lesson:non-it",

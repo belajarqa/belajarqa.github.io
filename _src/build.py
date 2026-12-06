@@ -36,7 +36,7 @@ ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 def head(meta, root):
     title = meta['title']
     desc = meta['description']
-    url = BASE + ('' if meta['path'] == 'index.html' else meta['path'])
+    url = BASE + ('' if meta['path'] == 'index.html' else meta['path'].removesuffix('.html'))
     ld = meta.get('jsonld')
     ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots = meta.get('robots', 'index, follow, max-image-preview:large')
@@ -192,6 +192,10 @@ def build():
             toc = f'<nav class="toc" aria-label="Isi kandungan page"><h2>Dalam page ni</h2><ol>{lis}</ol></nav>'
             body = body.replace('{toc}', toc)
         page = head(meta, root) + header(meta, root) + '<main id="kandungan">\n' + body.replace('{root}', root) + '</main>\n' + footer(meta, root)
+        # Link Home ke root folder (bukan index.html) supaya URL bersih: belajarqa.github.io/
+        page = page.replace(f'href="{root}index.html', f'href="{root or "./"}')
+        # URL bersih tanpa .html: GitHub Pages serve pages/learn.html untuk /pages/learn
+        page = re.sub(r'(pages/[a-z0-9-]+)\.html', r'\1', page)
         dest = SITE / meta['path']
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding='utf-8')
@@ -200,7 +204,7 @@ def build():
     urls = [p for p in out if p != '404.html']
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in sorted(urls, key=lambda x: (x != 'index.html', x)):
-        loc = BASE + ('' if p == 'index.html' else p)
+        loc = BASE + ('' if p == 'index.html' else p.removesuffix('.html'))
         pr = '1.0' if p == 'index.html' else '0.8'
         sm.append(f'  <url><loc>{loc}</loc><changefreq>monthly</changefreq><priority>{pr}</priority></url>')
     sm.append('</urlset>')

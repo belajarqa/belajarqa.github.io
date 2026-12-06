@@ -16,8 +16,15 @@ ANALYTICS = ('googletagmanager.com', 'google-analytics.com', 'analytics.google.c
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    """Static server that, like GitHub Pages, serves /pages/learn from pages/learn.html."""
     def log_message(self, *a):
         pass
+
+    def translate_path(self, path):
+        fs = super().translate_path(path)
+        if not os.path.exists(fs) and os.path.exists(fs + '.html'):
+            return fs + '.html'
+        return fs
 
 
 @pytest.fixture(scope='session')

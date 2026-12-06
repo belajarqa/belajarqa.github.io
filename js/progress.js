@@ -99,7 +99,7 @@
         '<div class="card"><h2 style="font-size:1.3rem">Pelajaran ikut modul</h2>' + modRows + '</div>' +
         '<div class="stack">' +
           '<div class="card"><h2 style="font-size:1.3rem">Keputusan kuiz</h2><div class="tw" style="margin:8px 0 0"><table style="min-width:0"><tr><th>Tahap</th><th>Terbaik</th><th>Terakhir</th><th>Cubaan</th><th>Status</th></tr>' + quizRows + '</table></div>' +
-          '<p style="margin-top:12px"><a class="btn small soft" href="' + BQA.root + 'pages/practice-lab.html#kuiz">Jawab kuiz</a></p></div>' +
+          '<p style="margin-top:12px"><a class="btn small soft" href="' + BQA.root + 'pages/practice-lab#kuiz">Jawab kuiz</a></p></div>' +
           '<div class="card"><h2 style="font-size:1.3rem">Latihan praktikal</h2><ul style="list-style:none;padding:0;margin:0">' + practiceList + '</ul></div>' +
         '</div>' +
       '</div>';

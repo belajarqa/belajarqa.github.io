@@ -34,7 +34,7 @@
   BQA.loadError = function (el, err) {
     if (!el) return;
     el.innerHTML = '<div class="box warn"><b>Alamak, kandungan tak dapat dimuatkan.</b> Cuba refresh page. ' +
-      'Kalau masih gagal, <a href="' + BQA.root + 'index.html#feedback">bagitahu kami</a>.</div>';
+      'Kalau masih gagal, <a href="' + (BQA.root || './') + '#feedback">bagitahu kami</a>.</div>';
     if (window.console) console.error('[BelajarQA]', err);
   };
 
@@ -212,7 +212,7 @@
       var r = doc.createElement('div'); r.className = 'rate'; r.setAttribute('aria-live', 'polite');
       function thanks(v) {
         r.innerHTML = v === 'no'
-          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + BQA.root + 'index.html#feedback">Isi borang feedback</a></span>'
+          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + (BQA.root || './') + '#feedback">Isi borang feedback</a></span>'
           : '<span>Terima kasih atas feedback!</span>';
       }
       if (voted[id]) thanks(voted[id]);
@@ -254,7 +254,7 @@
       var r = doc.createElement('div'); r.className = 'rate'; r.setAttribute('aria-live', 'polite');
       function thanks(v) {
         r.innerHTML = v === 'no'
-          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + BQA.root + 'index.html#feedback">Isi borang feedback</a></span>'
+          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + (BQA.root || './') + '#feedback">Isi borang feedback</a></span>'
           : '<span>Terima kasih atas feedback!</span>';
       }
       if (voted[id]) thanks(voted[id]);

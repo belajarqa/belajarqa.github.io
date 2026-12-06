@@ -36,30 +36,30 @@
       title: 'Laluan Manual & UAT Tester',
       why: 'Jawapan korang menunjukkan kekuatan pada ketelitian, pemahaman domain dan matlamat untuk masuk industri dengan cepat.',
       steps: [
-        ['Baca QA Fundamentals dan Manual Testing', 'pages/fundamentals.html'],
-        ['Praktis test case dan bug report dalam Practice Lab', 'pages/practice-lab.html'],
-        ['Belajar Jira dan DevTools', 'pages/tools.html#jira'],
-        ['Sediakan resume yang tonjolkan pengalaman domain', 'pages/career.html#resume']
+        ['Baca QA Fundamentals dan Manual Testing', 'pages/fundamentals'],
+        ['Praktis test case dan bug report dalam Practice Lab', 'pages/practice-lab'],
+        ['Belajar Jira dan DevTools', 'pages/tools#jira'],
+        ['Sediakan resume yang tonjolkan pengalaman domain', 'pages/career#resume']
       ]
     },
     api: {
       title: 'Laluan API & Data QA',
       why: 'Korang nampak berminat dengan data dan cara sistem berfungsi. API testing dan SQL ialah skill yang sangat dicari, dan jambatan yang baik ke automation.',
       steps: [
-        ['Kukuhkan asas dalam QA Fundamentals', 'pages/fundamentals.html'],
-        ['Belajar Postman dan status code', 'pages/tools.html#postman'],
-        ['Belajar SQL asas untuk semak data', 'pages/tools.html#sql'],
-        ['Bina collection Postman untuk portfolio', 'pages/career.html#portfolio']
+        ['Kukuhkan asas dalam QA Fundamentals', 'pages/fundamentals'],
+        ['Belajar Postman dan status code', 'pages/tools#postman'],
+        ['Belajar SQL asas untuk semak data', 'pages/tools#sql'],
+        ['Bina collection Postman untuk portfolio', 'pages/career#portfolio']
       ]
     },
     automation: {
       title: 'Laluan Automation',
       why: 'Korang ada minat atau asas coding dan masa untuk belajar. Tetap mula dengan manual testing, kemudian terus ke Playwright.',
       steps: [
-        ['Faham asas manual testing dulu', 'pages/manual-testing.html'],
-        ['Belajar Playwright dan Page Object Model', 'pages/automation.html#playwright'],
-        ['Faham CI/CD dan flaky test', 'pages/automation.html#cicd'],
-        ['Letak projek automation di GitHub', 'pages/career.html#portfolio']
+        ['Faham asas manual testing dulu', 'pages/manual-testing'],
+        ['Belajar Playwright dan Page Object Model', 'pages/automation#playwright'],
+        ['Faham CI/CD dan flaky test', 'pages/automation#cicd'],
+        ['Letak projek automation di GitHub', 'pages/career#portfolio']
       ]
     }
   };
@@ -110,7 +110,7 @@
             '<div class="bar sm" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(PATHS[k].title) + '"><i style="width:' + pct + '%"></i></div></div>';
         }).join('') +
         '<div class="box note" style="margin-top:18px"><b>Penting:</b> cadangan ni berdasarkan jawapan korang sahaja dan bertujuan bantu pilih titik mula. Ia bukan penilaian profesional, tak menentukan kesesuaian korang untuk sesuatu kerja, dan tak menjamin pekerjaan. Semua laluan boleh digabungkan.</div>' +
-        '<div class="btn-row"><button type="button" class="btn ghost" id="as-retake">Jawab semula</button><a class="btn" href="' + BQA.root + 'pages/progress.html">Lihat progress</a></div></div>';
+        '<div class="btn-row"><button type="button" class="btn ghost" id="as-retake">Jawab semula</button><a class="btn" href="' + BQA.root + 'pages/progress">Lihat progress</a></div></div>';
       if (rate) app.appendChild(rate);
       doc.getElementById('as-retake').addEventListener('click', function () { BQA.ls.del(KEY); form(); app.querySelector('input').focus(); });
       if (focus) { var r = doc.getElementById('as-result'); r.focus({ preventScroll: true }); r.scrollIntoView({ behavior: BQA.reducedMotion() ? 'auto' : 'smooth', block: 'start' }); }

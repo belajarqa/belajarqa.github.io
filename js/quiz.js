@@ -155,7 +155,7 @@
       '<div class="btn-row" style="justify-content:center">' +
       (wrong.length ? '<button type="button" class="btn soft" data-review-btn aria-expanded="' + this.reviewing + '">' + (this.reviewing ? 'Sembunyi semakan' : 'Semak jawapan salah') + '</button>' : '') +
       '<button type="button" class="btn" data-retry>Cuba lagi</button>' +
-      '<a class="btn ghost" href="' + BQA.root + 'pages/progress.html">Lihat progress</a></div>' + review;
+      '<a class="btn ghost" href="' + BQA.root + 'pages/progress">Lihat progress</a></div>' + review;
     this.bind();
     var rb = this.el.querySelector('[data-review-btn]'), rt = this.el.querySelector('[data-retry]');
     if (rb) rb.addEventListener('click', function () { self.reviewing = !self.reviewing; self.renderResult(); var r = self.el.querySelector('[data-review]'); if (r) r.scrollIntoView({ behavior: BQA.reducedMotion() ? 'auto' : 'smooth', block: 'start' }); });

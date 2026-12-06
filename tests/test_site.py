@@ -14,12 +14,12 @@ def test_01_homepage_renders(page, data):
     page.goto('index.html')
     expect(page).to_have_title(re.compile('Belajar QA'))
     expect(page.locator('h1')).to_have_text('Dari Zero ke QA Hero.')
-    expect(page.get_by_role('link', name='MULA BELAJAR SEKARANG')).to_have_attribute('href', 'pages/start-here.html')
-    expect(page.get_by_role('link', name='EXPLORE PRACTICE LAB')).to_have_attribute('href', 'pages/practice-lab.html')
+    expect(page.get_by_role('link', name='MULA BELAJAR SEKARANG')).to_have_attribute('href', 'pages/start-here')
+    expect(page.get_by_role('link', name='EXPLORE PRACTICE LAB')).to_have_attribute('href', 'pages/practice-lab')
     cards = page.locator('#laluan-belajar a.card')
     expect(cards).to_have_count(4)
     hrefs = [cards.nth(i).get_attribute('href') for i in range(4)]
-    assert hrefs == ['pages/fundamentals.html', 'pages/practice-lab.html', 'pages/automation.html', 'pages/career.html']
+    assert hrefs == ['pages/fundamentals', 'pages/practice-lab', 'pages/automation', 'pages/career']
     # Statistik hero mesti sama dengan data sebenar (tiada nombor palsu)
     stats = page.locator('.hero-stats b').all_inner_texts()
     n_lessons = sum(len(m['lessons']) for m in data['lessons']['modules'])
@@ -37,8 +37,8 @@ def test_02_desktop_navigation(page):
     nav = page.locator('#site-nav')
     expect(nav).to_be_visible()
     expect(page.locator('.nav-toggle')).to_be_hidden()
-    expected = [('Start Here', 'start-here.html'), ('Learn', 'learn.html'), ('Practice Lab', 'practice-lab.html'),
-                ('QA Career', 'career.html'), ('Glossary', 'glossary.html'), ('Home', 'index.html')]
+    expected = [('Start Here', 'start-here'), ('Learn', 'learn'), ('Practice Lab', 'practice-lab'),
+                ('QA Career', 'career'), ('Glossary', 'glossary'), ('Home', '/')]
     for label, path in expected:
         page.locator('#site-nav').get_by_role('link', name=label, exact=True).click()
         expect(page).to_have_url(re.compile(re.escape(path) + '$'))
@@ -64,7 +64,7 @@ def test_03_mobile_navigation(browser, base_url):
     expect(nav).to_be_hidden()
     toggle.click()
     nav.get_by_role('link', name='Practice Lab').click()
-    expect(pg).to_have_url(re.compile('practice-lab.html$'))
+    expect(pg).to_have_url(re.compile('practice-lab$'))
     expect(pg.locator('#site-nav')).to_be_hidden()
     ctx.close()
 
@@ -99,9 +99,9 @@ def test_04_internal_links_and_anchors(page, base_url):
 
 def test_04b_old_anchor_links_redirect(page):
     page.goto('index.html#kuiz')
-    expect(page).to_have_url(re.compile('pages/practice-lab.html#kuiz$'))
+    expect(page).to_have_url(re.compile('pages/practice-lab#kuiz$'))
     page.goto('index.html#glosari')
-    expect(page).to_have_url(re.compile('pages/glossary.html$'))
+    expect(page).to_have_url(re.compile('pages/glossary$'))
 
 
 def test_04c_lessons_json_matches_pages(page, data):
