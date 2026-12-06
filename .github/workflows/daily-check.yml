@@ -1,0 +1,82 @@
+# Belajar QA: semakan harian.
+# - tests: page yang dijana (build.py) sama dengan source, dan semua ujian Playwright lulus.
+# - live:  laman live (belajarqa.github.io): semua page, fail, ebook, pautan toyyibPay & Buy Me a Coffee.
+# Kalau gagal: GitHub hantar email kepada pemilik, dan satu issue "Semakan harian gagal" dibuka/dikemas kini.
+# Boleh juga jalan sendiri: tab Actions > Daily site check > Run workflow.
+name: Daily site check
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # setiap hari 00:00 UTC = 8:00 pagi waktu Malaysia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-check
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Build & Playwright tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Page yang dijana terkini?
+        run: |
+          python3 _src/build.py
+          if ! git diff --quiet; then
+            git diff --stat
+            echo "::error::Page HTML tak sama dengan _src. Jalankan 'python3 _src/build.py' dan commit hasilnya."
+            exit 1
+          fi
+
+      - name: Pasang pytest + Playwright
+        run: pip install pytest==8.4.2 playwright==1.60.0
+
+      - name: Jalankan ujian (Google Chrome yang sedia ada pada runner)
+        run: python -m pytest tests -q -p no:cacheprovider
+
+  live:
+    name: Live site links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Semak laman live
+        run: python3 tests/live_check.py https://belajarqa.github.io
+
+  report:
+    name: Buka issue kalau gagal
+    needs: [tests, live]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Buka atau kemas kini issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Semakan harian gagal"
+          NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number')
+          BODY="Semakan harian gagal pada $(date -u '+%Y-%m-%d %H:%M UTC'). Lihat butiran: $RUN_URL"
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
