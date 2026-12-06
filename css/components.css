@@ -149,7 +149,7 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .mock-row .tag{margin-left:auto}
 .mock-bug{position:absolute;left:-26px;bottom:-22px;width:220px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);font-size:.8rem}
 .mock-bug b{display:block;font-family:var(--font-head);margin-bottom:4px}
-.floaty{animation:floaty 6s ease-in-out infinite}
+.floaty{position:relative;animation:floaty 6s ease-in-out infinite}
 @keyframes floaty{50%{transform:translateY(-6px)}}
 
 .path-card{position:relative;overflow:hidden}
@@ -284,3 +284,11 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 /* Kad modul (Learn): butang "Buka modul" sentiasa di bawah kad */
 .mod-card{display:flex;flex-direction:column}
 .mod-card>.btn:last-child{margin-top:auto;align-self:flex-start}
+
+/* ---------- Animasi pixel homepage (js/pixel.js) ---------- */
+.hero .pixel-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 35%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 35%,#000 70%)}
+.hero .hero-grid{position:relative;z-index:1}
+.pixel-hunt{position:absolute;left:14px;bottom:100%;width:calc(100% - 28px);height:64px;pointer-events:none;image-rendering:pixelated}
+.hero .floaty{padding-top:64px}
+@media (max-width:980px){.hero .pixel-sky{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 60%);mask-image:linear-gradient(180deg,transparent 0%,#000 60%)}}

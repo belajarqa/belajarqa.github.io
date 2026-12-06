@@ -1,4 +1,4 @@
-<!--meta {"path":"index.html","page":"home","nav":"home","scripts":["progress.js"],
+<!--meta {"path":"index.html","page":"home","nav":"home","scripts":["progress.js","pixel.js"],
 "title":"Belajar QA: Dari Zero ke QA Hero | Belajar software testing dalam Bahasa Melayu",
 "description":"Platform belajar QA percuma dalam Bahasa Melayu untuk newbie non-IT di Malaysia. Belajar software testing step by step, praktis test case dan bug report, dan sedia untuk job QA pertama.",
 "jsonld":{"@context":"https://schema.org","@graph":[
@@ -10,6 +10,7 @@
 var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
 </script>
 <section class="hero">
+  <canvas class="pixel-sky" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
       <p class="tagline"><span>Belajar.</span><span>Praktis.</span><span>Jadi QA.</span></p>
@@ -28,6 +29,7 @@ var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
     </div>
     <div class="floaty" aria-hidden="true">
       <div class="mock">
+        <canvas class="pixel-hunt" aria-hidden="true"></canvas>
         <div class="mock-top"><i></i><i></i><i></i><span>Ilustrasi: test run harian</span></div>
         <div class="mock-kpis">
           <div class="mock-kpi ok"><b>42</b>Pass</div>
