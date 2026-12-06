@@ -54,6 +54,54 @@
     }).join('');
   }
 
+  /* ---------- Level pixel (XP = item siap) ---------- */
+  var RANKS = [
+    { n: 1, name: 'Intern', min: 0 },
+    { n: 2, name: 'Junior QA', min: 25 },
+    { n: 3, name: 'QA Tester', min: 50 },
+    { n: 4, name: 'Senior QA', min: 75 },
+    { n: 5, name: 'QA Hero', min: 100 }
+  ];
+  function rankOf(s) {
+    var need = function (r) { return Math.ceil(r.min / 100 * s.total); };
+    var cur = RANKS[0];
+    RANKS.forEach(function (r) { if (s.done >= need(r)) cur = r; });
+    var next = RANKS[cur.n] || null, from = need(cur), to = next ? need(next) : s.total;
+    return { cur: cur, next: next, left: next ? to - s.done : 0, pct: next ? Math.round((s.done - from) / Math.max(1, to - from) * 100) : 100 };
+  }
+  function levelHTML(s, meta, d) {
+    var r = rankOf(s);
+    var badges = meta.stages.map(function (st, i) {
+      var ss = stageStats(st, d), ok = ss.done === ss.total;
+      return '<li class="px-badge' + (ok ? ' earned' : '') + '"><canvas data-medal="' + (ok ? 1 : 0) + '" aria-hidden="true"></canvas>' +
+        '<small>' + esc(st.title) + '</small><span class="sr-only">' + (ok ? 'Badge diperoleh' : 'Belum diperoleh') + '</span></li>';
+    }).join('');
+    return '<div class="card px-level">' +
+        '<canvas class="px-avatar" aria-hidden="true"></canvas>' +
+        '<div class="px-level-info">' +
+          '<span class="eyebrow">Level ' + r.cur.n + ' / ' + RANKS.length + '</span>' +
+          '<h2 data-rank>' + esc(r.cur.name) + '</h2>' +
+          '<div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + r.pct + '" aria-label="XP ke level seterusnya"><i style="width:' + r.pct + '%"></i></div>' +
+          '<small class="muted">' + (r.next ? s.done + ' XP · ' + r.left + ' item lagi untuk naik ke <b>' + esc(r.next.name) + '</b>' : s.done + ' XP · Level tertinggi. Korang dah jadi QA Hero!') + '</small>' +
+        '</div>' +
+      '</div>' +
+      '<h2 style="margin-top:32px">Badge milestone</h2>' +
+      '<ul class="px-badges">' + badges + '</ul>';
+  }
+  function paintLevel(el, s) {
+    var px = BQA.px, r = rankOf(s), cv = el.querySelector('.px-avatar');
+    if (!px || !cv) return;
+    var prev = BQA.ls.get('qa-px-level', null), up = typeof prev === 'number' && r.cur.n > prev;
+    px.avatar(cv, r.cur.n, up);
+    el.querySelectorAll('[data-medal]').forEach(function (m) { px.medal(m, m.getAttribute('data-medal') === '1'); });
+    if (up) {
+      px.burst(cv, { n: 24, colors: ['Y', 'W', 'G'], ms: 1200 });
+      BQA.toast('Level up! Korang sekarang ' + r.cur.name + '.');
+      BQA.track('level_up', { level: r.cur.n });
+    }
+    BQA.ls.set('qa-px-level', r.cur.n);
+  }
+
   /* ---------- Dashboard ---------- */
   function renderDashboard(el, meta) {
     var d = P.data(), s = P.summary(meta), rm = P.roadmap();
@@ -94,7 +142,8 @@
           '<div class="stat"><b data-stat="roadmap">' + rmDone + '/16</b><span>Checklist roadmap 6 bulan</span></div>' +
         '</div>' +
       '</div>' +
-      '<h2>Milestone belajar</h2><ol class="timeline" data-stages></ol>' +
+      levelHTML(s, meta, d) +
+      '<h2 style="margin-top:36px">Milestone belajar</h2><ol class="timeline" data-stages></ol>' +
       '<div class="grid-2" style="margin-top:36px">' +
         '<div class="card"><h2 style="font-size:1.3rem">Pelajaran ikut modul</h2>' + modRows + '</div>' +
         '<div class="stack">' +
@@ -104,6 +153,7 @@
         '</div>' +
       '</div>';
     renderStages(el.querySelector('[data-stages]'), meta);
+    paintLevel(el, s);
   }
 
   function initReset() {

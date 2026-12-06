@@ -11,86 +11,12 @@
   var hunt = document.querySelector('.pixel-hunt');
   if (!hero || !sky || !hunt || !sky.getContext) return;
 
-  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var dpr = 1, C = {};
+  var px = window.BQA && window.BQA.px;
+  if (!px) return;
+  var reduce = px.reduce, dpr = 1, C = px.colors();
+  function readColors() { C = px.colors(); }
+  var BODY = px.S.BODY, LEGS = px.S.LEGS, GLASS = px.S.GLASS, BUG = px.S.BUG, BUG2 = px.S.BUG2, CHECK = px.S.CHECK;
 
-  /* ---------- Warna ikut tema ---------- */
-  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-  function isDark() {
-    var bg = cssVar('--bg').replace('#', '');
-    if (bg.length !== 6) return false;
-    var r = parseInt(bg.slice(0, 2), 16), g = parseInt(bg.slice(2, 4), 16), b = parseInt(bg.slice(4, 6), 16);
-    return (r * 299 + g * 587 + b * 114) / 1000 < 100;
-  }
-  function readColors() {
-    var dark = isDark();
-    C = {
-      dark: dark,
-      sky1: cssVar('--lavender') || '#B79AF7',
-      sky2: cssVar('--primary') || '#7954DB',
-      H: dark ? '#C9A27A' : '#6B4426',   // rambut
-      S: '#F2C29B',                       // kulit
-      E: '#21143F',                       // mata
-      B: cssVar('--primary') || '#7954DB',// baju
-      P: dark ? '#8E80D6' : '#3D3270',    // seluar
-      F: dark ? '#EEEAF7' : '#21143F',    // bingkai kanta
-      L: dark ? 'rgba(183,154,247,.55)' : 'rgba(121,84,219,.28)', // kanta
-      R: cssVar('--bad') || '#B42318',    // bug
-      k: dark ? '#EEEAF7' : '#21143F',    // kaki/antena bug
-      G: cssVar('--ok') || '#157F3B',     // tick
-      W: cssVar('--lavender') || '#B79AF7'// sparkle
-    };
-  }
-
-  /* ---------- Sprite (1 aksara = 1 pixel) ---------- */
-  var BODY = [
-    '...HHHH...',
-    '..HHHHHH..',
-    '..HSSSSS..',
-    '..SSSSES..',
-    '..SSSSSS..',
-    '...BBBB...',
-    '..BBBBBBS.',
-    '..BBBBB...',
-    '...BBBB...',
-    '...PPPP...'
-  ];
-  var LEGS = [['...P..P...', '..PP..PP..'], ['....PP....', '....PPP...']];
-  var GLASS = [
-    '..FFF.',
-    '.FLLLF',
-    '.FLLLF',
-    '.FLLLF',
-    '..FFF.',
-    '.F....',
-    'F.....'
-  ];
-  var BUG = [
-    '.k...k.',
-    '..RRR..',
-    '.RRkRR.',
-    'RRRRRRR',
-    '.RkRkR.',
-    'k.k.k.k'
-  ];
-  var BUG2 = [
-    'k.....k',
-    '..RRR..',
-    '.RRkRR.',
-    'RRRRRRR',
-    '.RkRkR.',
-    '.k.k.k.'
-  ];
-  var CHECK = [
-    '......G',
-    '.....GG',
-    'G...GG.',
-    'GG.GG..',
-    '.GGG...',
-    '..G....'
-  ];
-
-  /* ---------- Canvas helpers ---------- */
   function fit(cv) {
     var r = cv.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -98,18 +24,7 @@
     cv.height = Math.max(1, Math.round(r.height * dpr));
     return r;
   }
-  function sprite(ctx, rows, x, y, P, alpha) {
-    ctx.globalAlpha = alpha == null ? 1 : alpha;
-    for (var j = 0; j < rows.length; j++) {
-      for (var i = 0; i < rows[j].length; i++) {
-        var c = rows[j][i];
-        if (c === '.') continue;
-        ctx.fillStyle = C[c];
-        ctx.fillRect(Math.round((x + i) * P), Math.round((y + j) * P), Math.ceil(P), Math.ceil(P));
-      }
-    }
-    ctx.globalAlpha = 1;
-  }
+  var sprite = px.draw;
 
   /* ---------- 1. Pixel sky ---------- */
   var skyCtx = sky.getContext('2d'), stars = [], skyW = 0, skyH = 0;
@@ -245,7 +160,6 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }).observe(hero);
   }
-  // Tukar tema → baca warna semula
-  new MutationObserver(function () { readColors(); if (reduce.matches) { drawSky(0); staticHunt(); } })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  // Tukar tema → baca warna semula (kit baca CSS variable dulu)
+  px.onTheme(function () { readColors(); if (reduce.matches) { drawSky(0); staticHunt(); } });
 })();

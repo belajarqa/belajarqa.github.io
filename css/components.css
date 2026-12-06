@@ -292,3 +292,22 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .pixel-hunt{position:absolute;left:14px;bottom:100%;width:calc(100% - 28px);height:64px;pointer-events:none;image-rendering:pixelated}
 .hero .floaty{padding-top:64px}
 @media (max-width:980px){.hero .pixel-sky{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 60%);mask-image:linear-gradient(180deg,transparent 0%,#000 60%)}}
+
+/* ---------- Pixel: 404, kuiz, progress ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.nf .narrow>*{margin-left:auto;margin-right:auto}
+.px-404{display:block;width:100%;max-width:440px;height:88px;margin:4px auto 4px;image-rendering:pixelated}
+.px-mascot{display:block;width:200px;height:60px;margin:0 auto 6px;image-rendering:pixelated}
+.px-level{display:flex;gap:24px;align-items:center;margin-top:8px}
+.px-avatar{flex:0 0 96px;width:96px;height:72px;image-rendering:pixelated;background:var(--surface-2);border-radius:12px}
+.px-level-info{flex:1;min-width:0}
+.px-level-info h2{margin:2px 0 10px;font-size:1.5rem}
+.xp-bar{height:16px;border:2px solid var(--line);border-radius:4px;background:var(--surface-2);padding:2px;margin-bottom:8px}
+.xp-bar i{display:block;height:100%;min-width:0;background:repeating-linear-gradient(90deg,var(--primary) 0 10px,transparent 10px 13px)}
+.px-badges{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.px-badge{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 8px;text-align:center}
+.px-badge canvas{display:block;width:44px;height:48px;margin:0 auto 6px;image-rendering:pixelated}
+.px-badge small{display:block;font-size:.75rem;line-height:1.3;color:var(--mute-card)}
+.px-badge.earned small{color:var(--ink);font-weight:600}
+@media (max-width:860px){.px-badges{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.px-level{gap:14px}.px-avatar{flex-basis:72px;width:72px;height:60px}}

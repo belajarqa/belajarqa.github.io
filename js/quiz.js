@@ -116,6 +116,7 @@
     BQA.track('quiz_answer', { question: this.qs[this.i].id, correct: k === this.qs[this.i].a });
     this.render();
     var fb = this.el.querySelector('.fb'); if (fb) fb.setAttribute('tabindex', '-1');
+    if (fb && k === this.qs[this.i].a && BQA.px) BQA.px.burst(fb.querySelector('b') || fb, { n: 14, colors: ['G', 'W'] });
     var nb = this.el.querySelector('[data-next],[data-finish]'); if (nb) nb.focus({ preventScroll: true });
   };
 
@@ -128,8 +129,18 @@
     Object.keys(per).forEach(function (lv) { BQA.progress.recordQuiz(lv, per[lv].c, per[lv].t); });
     this.per = per; this.finished = true;
     BQA.track('quiz_complete', { score: this.score(), total: this.qs.length, level: this.level });
-    this.render();
+    this.justFinished = true; this.render(); this.justFinished = false;
     var h = this.el.querySelector('.result-title'); if (h) h.focus({ preventScroll: true });
+    this.mood(true);
+  };
+  /* Reaksi pixel pada keputusan: animate sekali bila baru habis, statik bila render semula */
+  Quiz.prototype.mood = function (animate) {
+    var cv = this.el.querySelector('.px-mascot'), px = BQA.px;
+    if (!cv || !px) return;
+    var pass = Math.round(this.score() / this.qs.length * 100) >= BQA.progress.PASS;
+    var sc = px.quizMood(cv, pass);
+    if (!animate) { sc.stop(); sc.redraw(); return; }
+    if (pass) px.burst(this.el.querySelector('.score-ring') || cv, { mode: 'rain', n: 40, colors: ['G', 'W', 'Y', 'B'], ms: 1800 });
   };
 
   Quiz.prototype.renderResult = function () {
@@ -149,6 +160,7 @@
     }
     this.el.innerHTML = this.header() +
       '<div class="center" style="padding:10px 0 4px">' +
+      '<canvas class="px-mascot" aria-hidden="true"></canvas>' +
       '<div class="score-ring" style="--p:' + pct + '" role="img" aria-label="Skor ' + pct + ' peratus"><b>' + pct + '%</b></div>' +
       '<h3 class="result-title" tabindex="-1">Skor korang: <span data-quiz-final>' + sk + ' / ' + n + '</span></h3><p>' + msg + '</p></div>' +
       '<div class="tw" style="max-width:520px;margin:14px auto"><table style="min-width:0"><tr><th>Tahap</th><th>Betul</th><th>Status (lulus 60%)</th></tr>' + rows + '</table></div>' +
@@ -157,6 +169,7 @@
       '<button type="button" class="btn" data-retry>Cuba lagi</button>' +
       '<a class="btn ghost" href="' + BQA.root + 'pages/progress">Lihat progress</a></div>' + review;
     this.bind();
+    if (!this.justFinished) this.mood(false);
     var rb = this.el.querySelector('[data-review-btn]'), rt = this.el.querySelector('[data-retry]');
     if (rb) rb.addEventListener('click', function () { self.reviewing = !self.reviewing; self.renderResult(); var r = self.el.querySelector('[data-review]'); if (r) r.scrollIntoView({ behavior: BQA.reducedMotion() ? 'auto' : 'smooth', block: 'start' }); });
     if (rt) rt.addEventListener('click', function () { self.start(true); self.focusQ(); BQA.track('quiz_retry', { level: self.level }); });
