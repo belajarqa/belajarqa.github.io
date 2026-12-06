@@ -346,6 +346,26 @@
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; show(); });
     window.addEventListener('appinstalled', function () { hide(); deferred = null; BQA.track('pwa_installed', {}); BQA.toast(BQA.t('Siap! App Belajar QA dah ada kat home screen korang 🎉', 'Done! Belajar QA is now on your home screen 🎉')); });
     if (ios) show();                              // Safari iPhone tiada prompt: tunjuk cara manual
+    /* Langkah manual (iPhone / browser tanpa prompt): kotak kecil terus bawah butang, bukan toast */
+    function toggleTip(b) {
+      var tip = b.nextElementSibling && b.nextElementSibling.classList.contains('install-tip') ? b.nextElementSibling : null;
+      if (tip) { tip.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+      tip = doc.createElement('div');
+      tip.className = 'install-tip'; tip.id = 'install-tip-' + Math.random().toString(36).slice(2, 7);
+      tip.setAttribute('role', 'note');
+      tip.innerHTML = ios
+        ? BQA.t('<b>Tambah ke home screen iPhone:</b><ol><li>Dalam Safari, tekan <span class="k">⋯</span> atau ikon Share <span class="k">⬆️</span></li><li>Pilih <b>"Add to Home Screen"</b></li><li>Tekan <b>"Add"</b>. Siap!</li></ol>',
+                '<b>Add to your iPhone home screen:</b><ol><li>In Safari, tap <span class="k">⋯</span> or the Share icon <span class="k">⬆️</span></li><li>Choose <b>"Add to Home Screen"</b></li><li>Tap <b>"Add"</b>. Done!</li></ol>')
+        : BQA.t('<b>Tambah ke home screen:</b><ol><li>Buka menu browser <span class="k">⋮</span></li><li>Pilih <b>"Install app"</b> atau <b>"Add to Home screen"</b></li></ol>',
+                '<b>Add to your home screen:</b><ol><li>Open the browser menu <span class="k">⋮</span></li><li>Choose <b>"Install app"</b> or <b>"Add to Home screen"</b></li></ol>');
+      var close = doc.createElement('button');
+      close.type = 'button'; close.className = 'install-tip-x'; close.setAttribute('aria-label', BQA.t('Tutup', 'Close')); close.textContent = '×';
+      close.addEventListener('click', function () { tip.remove(); b.setAttribute('aria-expanded', 'false'); b.focus(); });
+      tip.appendChild(close);
+      b.insertAdjacentElement('afterend', tip);
+      b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-controls', tip.id);
+      tip.scrollIntoView({ block: 'nearest', behavior: BQA.reducedMotion() ? 'auto' : 'smooth' });
+    }
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         BQA.track('pwa_install_click', { platform: deferred ? 'prompt' : (ios ? 'ios' : 'other') });
@@ -354,8 +374,7 @@
           deferred.userChoice.then(function (r) { BQA.track('pwa_install_choice', { outcome: r.outcome }); deferred = null; if (r.outcome === 'accepted') hide(); });
           return;
         }
-        BQA.toast(BQA.t('Guna iPhone? Tekan butang Share ⬆️, lepas tu pilih "Add to Home Screen".',
-                        'On iPhone: tap the Share button ⬆️, then "Add to Home Screen".'), 6000);
+        toggleTip(b);
       });
     });
   }

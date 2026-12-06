@@ -673,3 +673,27 @@ def test_22b_works_offline_after_first_visit(browser, base_url):
     ctx.set_offline(False)
     assert errors == []
     ctx.close()
+
+
+IPHONE = dict(viewport={'width': 390, 'height': 664}, device_scale_factor=3, is_mobile=True, has_touch=True,
+              user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')
+
+
+def test_22c_iphone_install_tip_opens_under_button(browser, base_url):
+    ctx = make_context(browser, base_url, **IPHONE)
+    pg = ctx.new_page()
+    for path, title in [('', 'Tambah ke home screen iPhone'), ('en/', 'Add to your iPhone home screen')]:
+        pg.goto(path)
+        pg.locator('.nav-toggle').click()
+        btn = pg.locator('.nav-install')
+        btn.click()
+        tip = pg.locator('#site-nav .install-tip')
+        expect(tip).to_contain_text(title)
+        expect(btn).to_have_attribute('aria-expanded', 'true')
+        # Kotak berada terus bawah butang (bukan toast jauh di bawah skrin)
+        b, t = btn.bounding_box(), tip.bounding_box()
+        assert 0 <= t['y'] - (b['y'] + b['height']) <= 16
+        tip.locator('.install-tip-x').click()
+        expect(tip).to_have_count(0)
+        expect(pg.locator('.toast.show')).to_have_count(0)
+    ctx.close()
