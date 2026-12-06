@@ -334,6 +334,71 @@ def test_12_progress_persistence_and_reset(page, data):
     expect(page.locator('.box.note')).to_contain_text('tak diselaraskan antara device')
 
 
+def test_12c_module_certificate_flow(page, data):
+    import json, pathlib
+    cq = json.loads((pathlib.Path(__file__).parent.parent / 'data' / 'cert-quiz.json').read_text(encoding='utf-8'))
+    mod = [m for m in data['lessons']['modules'] if m['id'] == 'tools'][0]
+    # every module page has a certificate section, and each has quiz questions
+    for m in data['lessons']['modules']:
+        assert len(cq['modules'][m['id']]) >= 5, m['id']
+    page.goto('pages/tools.html')
+    expect(page.locator('#sijil .cert-lock')).to_contain_text(f"0 / {len(mod['lessons'])} pelajaran siap")
+    for l in mod['lessons']:
+        page.locator(f"#{l['id']} .done-btn").click()
+    page.locator('[data-cert-start]').click()
+    qs = cq['modules']['tools']
+    # wrong answers -> fail with explanations
+    for i, q in enumerate(qs):
+        page.check(f'#sijil input[name="cq{i}"][value="{(q["a"] + 1) % len(q["o"])}"]')
+    page.locator('#sijil button[type=submit]').click()
+    expect(page.locator('#sijil .fb.no')).to_contain_text('Skor 0%')
+    expect(page.locator('#sijil .cq-e')).to_have_count(len(qs))
+    # retry, all correct -> pass and certificate
+    page.locator('[data-cert-retry]').click()
+    for i, q in enumerate(qs):
+        page.check(f'#sijil input[name="cq{i}"][value="{q["a"]}"]')
+    page.locator('#sijil button[type=submit]').click()
+    expect(page.locator('#sijil .tag.ok')).to_contain_text('Lulus · 100%')
+    page.fill('#sijil input[name=cert-name]', 'Ali bin Abu')
+    page.locator('#sijil .cert-form button[type=submit]').click()
+    expect(page.locator('#sijil .cert-out')).to_be_visible()
+    expect(page.locator('#sijil .cert-img')).to_have_attribute('alt', re.compile(r'QA Tools untuk Ali bin Abu, kod BQA-TOOL-[0-9A-Z]{6}'))
+    expect(page.locator('#sijil [data-cert-dl]')).to_have_attribute('href', re.compile('^data:image/png;base64,'))
+    expect(page.locator('#sijil .cert-note')).to_contain_text('bukan kelayakan rasmi')
+    # LinkedIn share: panel with post text; "Buka LinkedIn" downloads, copies and opens the post box
+    page.locator('#sijil [data-cert-share]').click()
+    post = page.locator('#sijil [data-cert-post]')
+    expect(post).to_have_value(re.compile(r'modul QA Tools di Belajar QA.*Skor kuiz sijil: 100%.*https://belajarqa.github.io', re.S))
+    # post language can be switched on its own
+    page.locator('#sijil [data-post-lang="en"]').click()
+    expect(post).to_have_value(re.compile(r'^I just completed the QA Tools module on Belajar QA.*Certificate quiz score: 100%', re.S))
+    expect(page.locator('#sijil .cert-img')).to_have_attribute('alt', re.compile(r'^Sijil QA Tools'))
+    page.locator('#sijil [data-post-lang="ms"]').click()
+    expect(post).to_have_value(re.compile(r'^Saya baru siapkan modul QA Tools'))
+    seen = []
+    page.context.route('**://www.linkedin.com/**', lambda r: (seen.append(r.request.url), r.fulfill(status=200, body='ok', content_type='text/plain')))
+    with page.expect_download() as dl, page.context.expect_page() as popup:
+        page.locator('#sijil [data-cert-open]').click()
+    assert dl.value.suggested_filename == 'sijil-belajarqa-tools.png'
+    popup.value.wait_for_load_state()
+    assert seen and 'shareActive=true' in seen[0] and 'belajarqa.github.io' in urllib.parse.unquote(seen[0])
+    popup.value.close()
+    # English version: same code, English file name, choice remembered
+    code_ms = re.search(r'BQA-TOOL-[0-9A-Z]{6}', page.get_attribute('#sijil .cert-img', 'alt')).group(0)
+    page.locator('#sijil [data-lang="en"]').click()
+    expect(page.locator('#sijil [data-lang="en"]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#sijil .cert-img')).to_have_attribute('alt', re.compile(r'\(English\) QA Tools untuk Ali bin Abu, kod ' + code_ms))
+    expect(page.locator('#sijil [data-cert-dl]')).to_have_attribute('download', 'certificate-belajarqa-tools.png')
+    expect(page.locator('#sijil [data-cert-post]')).to_have_value(re.compile(r'^I just completed the QA Tools module on Belajar QA'))
+    # remembered after reload, and listed on the progress page
+    page.reload()
+    expect(page.locator('#sijil .cert-out')).to_be_visible()
+    expect(page.locator('#sijil [data-lang="en"]')).to_have_attribute('aria-pressed', 'true')
+    page.goto('pages/progress.html')
+    expect(page.locator('#sijil .cert-list li.earned')).to_have_count(1)
+    expect(page.locator('#sijil')).to_contain_text('1 / 6 setakat ni')
+
+
 def test_12b_old_roadmap_progress_is_preserved(page):
     page.goto('index.html')
     page.evaluate("localStorage.setItem('qa-progress', JSON.stringify({c1:true,c16:true}))")

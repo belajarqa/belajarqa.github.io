@@ -194,6 +194,12 @@ def build():
                              f'<ol style="margin:0 0 14px;padding-left:1.2em;font-size:.95rem">{lis}</ol>'
                              f'<a class="btn small soft" href="{root}{m["page"]}">Buka modul <span class="arr" aria-hidden="true">→</span></a></div>')
             body = body.replace('{modules}', '\n'.join(cards))
+        for mid in re.findall(r'\{cert:([a-z]+)\}', body):
+            body = body.replace('{cert:' + mid + '}',
+                f'<section class="cert-box" id="sijil" data-cert="{mid}" aria-labelledby="sijil-h">'
+                f'<h2 id="sijil-h"><span aria-hidden="true">🎓</span> Sijil modul</h2>'
+                f'<div data-cert-body><p class="muted">Memuatkan…</p>'
+                f'<noscript><div class="box warn">Sijil perlukan JavaScript.</div></noscript></div></section>')
         if '{toc}' in body:
             items = re.findall(r'<section class="lesson[^"]*" id="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>', body, re.S)
             lis = ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}<span class="tick" aria-hidden="true">✓</span></a></li>' for i, t in items)

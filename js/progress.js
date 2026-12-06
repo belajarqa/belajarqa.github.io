@@ -160,7 +160,7 @@
     var btn = doc.getElementById('reset-progress');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      if (!window.confirm('Reset semua progress? Pelajaran siap, keputusan kuiz, latihan dan checklist roadmap akan dipadam dari browser ni. Tindakan ni tak boleh dibatalkan.')) return;
+      if (!window.confirm('Reset semua progress? Pelajaran siap, keputusan kuiz, latihan, sijil dan checklist roadmap akan dipadam dari browser ni. Tindakan ni tak boleh dibatalkan.')) return;
       P.reset();
       BQA.toast('Progress dah direset.');
       BQA.track('progress_reset', {});

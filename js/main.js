@@ -122,7 +122,7 @@
   var P = {
     data: function () {
       var d = BQA.ls.get(KEY, {});
-      d.lessons = d.lessons || {}; d.quizzes = d.quizzes || {}; d.practice = d.practice || {};
+      d.lessons = d.lessons || {}; d.quizzes = d.quizzes || {}; d.practice = d.practice || {}; d.certs = d.certs || {};
       return d;
     },
     save: function (d) { BQA.ls.set(KEY, d); P.emit(); },

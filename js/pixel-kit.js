@@ -143,13 +143,13 @@
   };
 
   /* ---------- Lukis ---------- */
-  function draw(ctx, rows, x, y, P, alpha) {
+  function draw(ctx, rows, x, y, P, alpha, pal) {
     ctx.globalAlpha = alpha == null ? 1 : alpha;
     for (var j = 0; j < rows.length; j++) {
       for (var i = 0; i < rows[j].length; i++) {
         var c = rows[j][i];
         if (c === '.') continue;
-        ctx.fillStyle = C[c] || c;
+        ctx.fillStyle = (pal && pal[c]) || C[c] || c;
         ctx.fillRect(Math.round((x + i) * P), Math.round((y + j) * P), Math.ceil(P), Math.ceil(P));
       }
     }

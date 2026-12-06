@@ -16,11 +16,13 @@ css/components.css      Cards, buttons, callouts, quiz, tools, glossary, dashboa
 js/main.js              Theme, mobile nav, toast, copy, progress store, lesson footer, TOC
 js/progress.js          Roadmap checklist, stages, progress dashboard
 js/quiz.js              Quiz engine (data/quiz.json)
+js/certificate.js       Module certificates: quiz (data/cert-quiz.json, pass 80%) + PNG/print in the browser
+js/pixel-kit.js         Shared pixel sprites and animations (homepage, 404, quiz, progress)
 js/bugreport.js         Bug Report Generator
 js/playground.js        Test Case Playground (CSV export)
 js/glossary.js          Searchable glossary (data/glossary.json)
 js/assessment.js        Career path self-assessment
-data/                   lessons.json, quiz.json, glossary.json
+data/                   lessons.json, quiz.json, cert-quiz.json, glossary.json
 assets/og-image.png     Social share image
 _src/                   Page sources + build script (not published)
 tests/                  Playwright test suite
