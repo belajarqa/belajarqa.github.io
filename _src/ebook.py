@@ -132,6 +132,13 @@ EXTRACT_JS = r"""
       a.removeAttribute('href');
       a.removeAttribute('class');
     });
+    c.querySelectorAll('details').forEach(d => {
+      const box = document.createElement('div'); box.className = 'box more';
+      const sm = d.querySelector(':scope > summary');
+      if (sm) { const h = document.createElement('h4'); h.innerHTML = sm.innerHTML; sm.remove(); box.appendChild(h); }
+      while (d.firstChild) box.appendChild(d.firstChild);
+      d.replaceWith(box);
+    });
     c.querySelectorAll('[id]').forEach(e => { if (e !== c) e.removeAttribute('id'); });
     const h = c.querySelector('h2');
     const title = h ? h.textContent.trim() : s.id;
@@ -305,6 +312,91 @@ ul.check li { display: flex; gap: 2mm; }
 .feat span { font-size: 8.8pt; color: #6B6182; }
 .cta { display: block; margin: 8mm 0 6mm; text-align: center; background: #7954DB; color: #fff !important; border-radius: 99px; padding: 4mm; font: 800 12pt 'Plus Jakarta Sans'; }
 .links p { margin: 0 0 2mm; font-size: 9pt; }
+
+/* ================= design layer ================= */
+:root { --ac: #7954DB; }
+@page { @top-right { content: "Belajar QA"; font: 700 7pt 'Plus Jakarta Sans', sans-serif; color: #B9A2F2; vertical-align: bottom; padding-bottom: 4mm; } }
+@page opener { margin: 0; @top-right { content: none; } @bottom-center { content: none; } }
+@page backp { margin: 0; @top-right { content: none; } @bottom-center { content: none; } }
+@page plain { @top-right { content: none; } }
+li::marker { color: var(--ac); font-weight: 700; }
+
+/* front pages: accent bar */
+.front > h2::before, .app > .k::before { content: ''; display: block; width: 14mm; height: 1.6mm; border-radius: 1mm; margin-bottom: 4mm;
+  background: linear-gradient(90deg, #7954DB, #B9A2F2); }
+.callout { border-left: 3px solid #7954DB; }
+.callout.warn { border-left-color: #E5A93B; }
+
+/* toc */
+.toc li { border-bottom: 0; margin: 0 0 2mm; padding: 2.2mm 3mm; border-radius: 3mm; background: #FAF8FE; border-left: 3px solid var(--ac); }
+.toc .ch { padding: 0; align-items: center; }
+.toc .ch .n { display: inline-block; min-width: 0; width: 19mm; font-size: 7.5pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ac); }
+.toc .ch .pg { min-width: 7mm; text-align: center; color: #fff; background: var(--ac); border-radius: 99px; padding: .4mm 1.6mm; font-size: 8pt; }
+.toc .ls { padding: .6mm 0 0 22mm; margin: 0; }
+
+/* chapter opener: full-bleed colour band */
+.opener { page: opener; padding: 0; height: 210mm; position: relative; overflow: hidden; }
+.opener .band { position: relative; height: 84mm; padding: 16mm 15mm 0; color: #fff; overflow: hidden;
+  background: radial-gradient(90mm 70mm at 100% 0%, color-mix(in srgb, var(--ac) 55%, #fff) 0%, transparent 70%),
+              linear-gradient(155deg, var(--ac) 0%, color-mix(in srgb, var(--ac) 55%, #1E1433) 100%); }
+.opener .band .big { position: absolute; right: 8mm; bottom: -14mm; font: 800 120pt/1 'Plus Jakarta Sans'; color: rgba(255,255,255,.13); letter-spacing: -.04em; }
+.opener .band .px { position: absolute; width: 3.5mm; height: 3.5mm; background: #fff; }
+.opener .num { color: rgba(255,255,255,.85); font-size: 9pt; }
+.opener .icon { display: grid; place-items: center; width: 15mm; height: 15mm; border-radius: 4mm; background: rgba(255,255,255,.95);
+  font-size: 19pt; margin: 4mm 0 4mm; box-shadow: 0 2mm 5mm rgba(20,10,50,.25); }
+.opener h1 { color: #fff; font-size: 25pt; margin: 0; }
+.opener .body { padding: 8mm 15mm 0; }
+.opener .lead { margin-bottom: 5mm; font-size: 10pt; }
+.opener ol { border-top: 0; }
+.opener ol li { border-bottom: 1px dashed #E4DEF2; padding: 1.35mm 0; align-items: baseline; }
+.opener ol li::before { content: counter(l); display: inline-grid; place-items: center; width: 5.2mm; height: 5.2mm; min-width: 5.2mm; border-radius: 1.5mm;
+  background: color-mix(in srgb, var(--ac) 14%, #fff); color: var(--ac); font: 800 7.5pt 'Inter'; }
+
+/* lessons */
+.lesson > h2 { display: flex; align-items: center; gap: 2.6mm; break-inside: avoid; font-size: 13.5pt; padding: 0 0 2.2mm; margin: 0 0 3.5mm;
+  border-bottom: 1.5px solid #EEE8F8; position: relative; }
+.lesson > h2::after { content: ''; position: absolute; left: 0; bottom: -1.5px; width: 16mm; height: 1.5px; background: var(--ac); }
+.lesson > h2 .k { display: inline-grid; place-items: center; flex: none; margin: 0; min-width: 9mm; height: 7mm; padding: 0 1.6mm; border-radius: 2mm;
+  background: var(--ac); color: #fff; font: 800 8pt 'Inter'; letter-spacing: 0; }
+.lesson > h2 + * { break-before: avoid; }
+.lesson h3 { color: color-mix(in srgb, var(--ac) 70%, #1E1433); }
+.lesson h3::before { content: ''; display: inline-block; width: 1.6mm; height: 1.6mm; background: var(--ac); margin: 0 1.8mm .5mm 0; vertical-align: middle; }
+.box { border-left: 3px solid color-mix(in srgb, var(--ac) 45%, #fff); }
+.box.tip { border-left-color: #3BB273; }
+.box.warn { border-left-color: #E5A93B; }
+.box.note { border-left-color: var(--ac); }
+.box.more { background: color-mix(in srgb, var(--ac) 6%, #fff); border-color: color-mix(in srgb, var(--ac) 22%, #fff); border-left-color: var(--ac); }
+.box.more > h4 { margin: 0 0 1.5mm; font-size: 9.6pt; color: color-mix(in srgb, var(--ac) 70%, #1E1433); }
+.box.more > h4::before { content: '💡 '; }
+table { border-collapse: separate; border-spacing: 0; border: 1px solid #E4DEF2; border-radius: 2.5mm; overflow: hidden; }
+th { background: color-mix(in srgb, var(--ac) 13%, #fff); color: color-mix(in srgb, var(--ac) 65%, #1E1433); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .03em; }
+tr:nth-child(even) td { background: #FBFAFE; }
+tr:last-child td { border-bottom: 0; }
+pre { border-left: 3px solid var(--ac); }
+.practice { position: relative; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--ac) 80%, #1E1433), #1E1433); }
+.practice::after { content: ''; position: absolute; right: 5mm; top: 5mm; width: 3mm; height: 3mm; background: rgba(255,255,255,.25);
+  box-shadow: 4mm 4mm 0 rgba(255,255,255,.15), -4mm 8mm 0 rgba(255,255,255,.1); }
+
+/* appendix */
+.app { --ac: #7954DB; }
+.letter { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 2.4mm; background: #7954DB; color: #fff; font-size: 11pt; margin: 5mm 0 1mm; }
+.q { padding: 2.5mm 3mm; border-radius: 2.5mm; background: #FAF8FE; border: 1px solid #EEE8F8; }
+.q .qh span { display: inline-grid; place-items: center; min-width: 6mm; height: 6mm; border-radius: 1.8mm; background: #7954DB; color: #fff; font-size: 7.5pt; margin-right: 1mm; }
+.lvl { display: inline-block; background: #F1ECFC; padding: 1mm 3mm; border-radius: 99px; }
+
+/* back page: full-bleed like the cover */
+.back { page: backp; height: 210mm; padding: 22mm 15mm 0; color: #EDE6FF; position: relative; overflow: hidden;
+  background: radial-gradient(120mm 90mm at 0% 100%, #9C7BEF 0%, rgba(156,123,239,0) 70%), linear-gradient(200deg, #7954DB 0%, #4B2FA8 55%, #2A1A63 100%); }
+.back h2 { color: #fff; }
+.back .lead { color: #E5DCFF; }
+.back .feat { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 3mm; padding: 2.6mm 3.5mm; margin: 0 0 2mm; }
+.back .feat .e { background: #fff; border-radius: 2.5mm; height: 10mm; display: grid; place-items: center; font-size: 14pt; }
+.back .feat b { color: #fff; }
+.back .feat span { color: #D9CCFB; }
+.back .cta { background: #fff; color: #4B2FA8 !important; margin: 6mm 0 5mm; }
+.back .links a { color: #fff; }
+.back .links p { color: #D9CCFB; }
+.back .px { position: absolute; width: 4mm; height: 4mm; background: #fff; }
 """
 
 
@@ -329,13 +421,30 @@ def pixel_hero_svg(px=3.2):
     return f'<svg width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}" shape-rendering="crispEdges">{"".join(rects)}</svg>'
 
 
+ACCENTS = ['#7954DB', '#4F63D9', '#0E8F8C', '#D9467A', '#C9620F', '#2E8B57']
+
+
+def page_css(lang, chapters):
+    """Running header per chapter (named @page) in the chapter's colour."""
+    L = T[lang]
+    css = []
+    for i, ch in enumerate(chapters, 1):
+        ac = ACCENTS[(i - 1) % len(ACCENTS)]
+        label = f'{L["chapter"]} {i} · {ch["title"]}'.replace('"', '')
+        css.append(f'@page c{i} {{ @top-left {{ content: "{label}"; font: 600 7pt Inter, sans-serif; color: {ac}; vertical-align: bottom; padding-bottom: 4mm; }}'
+                   f' @bottom-center {{ color: {ac}; font-weight: 800; }} }}')
+    css.append(f'@page apx {{ @top-left {{ content: "{L["appendix"]}"; font: 600 7pt Inter, sans-serif; color: #7954DB; vertical-align: bottom; padding-bottom: 4mm; }} }}')
+    css.append('.app { page: apx; }')
+    return '\n'.join(css)
+
+
 def build_html(lang, chapters, glossary, quiz, pages=None):
     L = T[lang]
     e = html.escape
     pages = pages or {}
     out = [f'<!doctype html><html lang="{L["lang"]}"><head><meta charset="utf-8"><title>Belajar QA: {e(L["title"])}</title>'
            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">'
-           f'<style>{CSS}</style></head><body>']
+           f'<style>{CSS}\n{page_css(lang, chapters)}</style></head><body>']
     # cover
     t1, _, t2 = L['title'].rpartition(' ') if lang == 'ms' else L['title'].rpartition(' ')
     title_html = e(L['title']).replace('QA Hero', '<span>QA Hero</span>')
@@ -357,7 +466,7 @@ def build_html(lang, chapters, glossary, quiz, pages=None):
     toc = [f'<section class="sheet toc front"><h2>{e(L["toc_h"])}</h2><ol>']
     for i, ch in enumerate(chapters, 1):
         pg = pages.get(f'ch-{ch["id"]}', '')
-        toc.append(f'<li><div class="ch"><span class="n">{e(L["chapter"])} {i}</span><a href="#ch-{ch["id"]}">{e(ch["icon"])} {e(ch["title"])}</a><span class="pg">{pg}</span></div>'
+        toc.append(f'<li style="--ac:{ACCENTS[(i - 1) % len(ACCENTS)]}"><div class="ch"><span class="n">{e(L["chapter"])} {i}</span><a href="#ch-{ch["id"]}">{e(ch["icon"])} {e(ch["title"])}</a><span class="pg">{pg}</span></div>'
                    f'<div class="ls">{len(ch["lessons"])} {e(L["lessons"])}</div></li>')
     for key, label, anchor in [('A', L['gloss_h'], 'app-gloss'), ('B', L['quiz_h'], 'app-quiz')]:
         toc.append(f'<li><div class="ch"><span class="n">{e(L["appendix"])} {key}</span><a href="#{anchor}">{e(label)}</a><span class="pg">{pages.get(anchor, "")}</span></div></li>')
@@ -365,10 +474,14 @@ def build_html(lang, chapters, glossary, quiz, pages=None):
     out.append(''.join(toc))
     # chapters
     for i, ch in enumerate(chapters, 1):
-        out.append(f'<section class="sheet opener" id="ch-{ch["id"]}"><div class="num">{e(L["chapter"])} {i}</div>'
-                   f'<div class="icon">{e(ch["icon"])}</div><h1>{e(ch["title"])}</h1><div class="lead">{ch["lead"]}</div><ol>'
-                   + ''.join(f'<li>{e(l["title"])}</li>' for l in ch['lessons']) + '</ol></section>')
-        body = ['<section class="sheet chapter">']
+        ac = ACCENTS[(i - 1) % len(ACCENTS)]
+        px = ''.join(f'<span class="px" style="left:{x}mm;top:{y}mm;opacity:{o}"></span>' for x, y, o in
+                     [(112, 14, .3), (122, 22, .18), (104, 28, .14), (130, 34, .22), (96, 12, .1)])
+        out.append(f'<section class="sheet opener" id="ch-{ch["id"]}" style="--ac:{ac}"><div class="band">{px}<div class="big">{i:02d}</div>'
+                   f'<div class="num">{e(L["chapter"])} {i}</div><div class="icon">{e(ch["icon"])}</div><h1>{e(ch["title"])}</h1></div>'
+                   f'<div class="body"><div class="lead">{ch["lead"]}</div><ol>'
+                   + ''.join(f'<li>{e(l["title"])}</li>' for l in ch['lessons']) + '</ol></div></section>')
+        body = [f'<section class="sheet chapter" style="--ac:{ac};page:c{i}">']
         for j, l in enumerate(ch['lessons'], 1):
             body.append(f'<article class="lesson" id="l-{l["id"]}"><h2><span class="k">{i}.{j}</span>{e(l["title"])}</h2>{l["html"]}</article>')
         cert = site_url(ch['page'] + '#sijil', lang)
@@ -409,7 +522,9 @@ def build_html(lang, chapters, glossary, quiz, pages=None):
     q.append('</section>')
     out.append(''.join(q))
     # back
-    b = [f'<section class="sheet back"><h2>{e(L["back_h"])}</h2><p class="lead">{e(L["back_lead"])}</p>']
+    bdots = ''.join(f'<span class="px" style="left:{x}mm;top:{y}mm;opacity:{o}"></span>' for x, y, o in
+                    [(120, 12, .22), (130, 20, .14), (112, 22, .1), (14, 186, .14), (24, 194, .1), (128, 190, .16)])
+    b = [f'<section class="sheet back">{bdots}<h2>{e(L["back_h"])}</h2><p class="lead">{e(L["back_lead"])}</p>']
     for emo, name, desc, path in L['back_items']:
         url = site_url(path, lang)
         b.append(f'<a class="feat" href="{e(url)}"><span class="e">{emo}</span><div><b>{e(name)}</b><span>{e(desc)}</span></div></a>')
