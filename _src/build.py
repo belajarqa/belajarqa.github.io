@@ -39,7 +39,7 @@ STR = {
                resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja kopi ☕',
                note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja.', note2='Progress disimpan dalam browser korang sahaja.',
                lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
-               toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Pasang app'),
+               toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Dapatkan app'),
     'en': dict(html='en', og='en_US', skip='Skip to content', home_label='Belajar QA, home page', menu='Main menu',
                theme='Switch theme', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
                tagline='Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.',

@@ -344,7 +344,7 @@
     function show() { btns.forEach(function (b) { b.hidden = false; }); }
     function hide() { btns.forEach(function (b) { b.hidden = true; }); }
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; show(); });
-    window.addEventListener('appinstalled', function () { hide(); deferred = null; BQA.track('pwa_installed', {}); BQA.toast(BQA.t('App Belajar QA dah dipasang 🎉', 'Belajar QA app installed 🎉')); });
+    window.addEventListener('appinstalled', function () { hide(); deferred = null; BQA.track('pwa_installed', {}); BQA.toast(BQA.t('Siap! App Belajar QA dah ada kat home screen korang 🎉', 'Done! Belajar QA is now on your home screen 🎉')); });
     if (ios) show();                              // Safari iPhone tiada prompt: tunjuk cara manual
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -354,7 +354,7 @@
           deferred.userChoice.then(function (r) { BQA.track('pwa_install_choice', { outcome: r.outcome }); deferred = null; if (r.outcome === 'accepted') hide(); });
           return;
         }
-        BQA.toast(BQA.t('Di iPhone: tekan butang Share ⬆️, kemudian "Add to Home Screen".',
+        BQA.toast(BQA.t('Guna iPhone? Tekan butang Share ⬆️, lepas tu pilih "Add to Home Screen".',
                         'On iPhone: tap the Share button ⬆️, then "Add to Home Screen".'), 6000);
       });
     });
