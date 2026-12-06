@@ -316,7 +316,14 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .ayam-opt:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 .ayam-total{margin:18px 0 10px;font-size:1.05rem}
 .ayam-total b{font:800 1.5rem var(--font-head)}
-.ayam-pay{width:100%;justify-content:center;background:#F5C65C;color:#3A2416;border-color:#F5C65C}
+.ayam-pays{display:grid;grid-template-columns:1.55fr 1fr;gap:10px}
+.ayam-pays[data-solo]{grid-template-columns:1fr}
+.ayam-pays[data-solo] .ayam-intl{display:none}
+.ayam-intl{flex-direction:column;gap:2px;padding:6px 10px;border-color:var(--line);min-width:0}
+.ayam-intl>span{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.ayam-intl small{font-weight:600;font-size:.7rem;color:var(--mute);letter-spacing:0;white-space:nowrap}
+.ayam-intl:hover{border-color:var(--primary)}
+.ayam-pay{min-width:0;padding-inline:12px;justify-content:center;background:#F5C65C;color:#3A2416;border-color:#F5C65C}
 .ayam-pay:hover{background:#FFD36E;color:#3A2416}
 .ayam-pay.is-disabled{opacity:.5;cursor:not-allowed}
 .ayam-note{margin:10px 0 0;font-size:.85rem;color:var(--mute);min-height:1.3em}
@@ -326,6 +333,7 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 @media (prefers-reduced-motion:no-preference){.ayam-steam{animation:ayam-steam 2.4s ease-in-out infinite}}
 @keyframes ayam-steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-1.5px);opacity:.45}}
 @media (max-width:760px){.ayam-grid{grid-template-columns:1fr;gap:20px}.ayam-art{width:min(80%,300px)}.ayam-opts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.ayam-pays{grid-template-columns:1fr}}
 /* About: kad Sokong dan TV pelawat sebaris (sama atas, sama tinggi) */
 .about-grid{align-items:start;grid-template-columns:1fr 1fr;column-gap:40px}
 .about-grid>#sokong,.about-grid>#pelawat{align-self:stretch;margin-top:4px}

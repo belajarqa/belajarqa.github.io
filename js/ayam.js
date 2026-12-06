@@ -116,6 +116,11 @@
   var sets = 1;
   var methods = box.querySelector('.ayam-methods');
   if (methods) methods.hidden = !local;
+  var intl = box.querySelector('[data-intl]');
+  // Tiada pautan tempatan: butang utama dah pun Buy Me a Coffee, jadi sorok butang Antarabangsa
+  if (intl) { if (!local) intl.parentNode.setAttribute('data-solo', ''); else intl.addEventListener('click', function () {
+    if (BQA.track) BQA.track('donate_click', { sets: 'intl', amount: 0, via: 'bmc' });
+  }); }
 
   function fmt(n) { return 'RM' + n; }
   function update() {
