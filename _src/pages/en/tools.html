@@ -1,0 +1,108 @@
+<!--meta {"path":"pages/tools.html","page":"tools","scripts":["pixel-kit.js","certificate.js"],"nav":"learn",
+"title":"QA Tools: Jira, Postman, SQL, DevTools, GitHub | Belajar QA",
+"description":"The QA tools most often asked for in Malaysian job ads: Jira, TestRail/Zephyr, Postman for API testing, SQL, browser DevTools, Git and GitHub."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / <a href="{root}pages/learn.html">Learn</a> / QA Tools</p>
+    <span class="eyebrow">Module 4 · Tools</span>
+    <h1>QA Tools</h1>
+    <p class="lead">The tools that appear most often in QA job ads. You don't need to master them all at once. Start with Jira and DevTools, then move on to Postman and SQL.</p>
+  </div>
+</div>
+<div class="wrap" style="padding-top:36px">
+  <h2 class="sr">Tools summary</h2>
+  <div class="grid">
+    <div class="box"><h3>JIRA</h3><p>For tracking tasks and bugs. It appears most often in QA job ads.</p></div>
+    <div class="box"><h3>TestRail / Zephyr</h3><p>Store and manage test cases and test results.</p></div>
+    <div class="box"><h3>Postman</h3><p>Test APIs without needing a UI. Easy to learn and very useful.</p></div>
+    <div class="box"><h3>SQL</h3><p>Check data in the database. Start with <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>.</p></div>
+    <div class="box"><h3>Browser DevTools</h3><p>Press F12 to see console errors and network requests. A daily QA tool.</p></div>
+    <div class="box"><h3>Git basics</h3><p>Many teams keep their test scripts in Git. Understanding clone, commit and pull is enough.</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px">Playwright and Selenium are explained in <a href="{root}pages/automation.html#playwright">Automation Testing</a>.</p>
+</div>
+<div class="wrap docs">
+{toc}
+<div class="doc-body">
+
+<section class="lesson" id="jira">
+  <h2>Jira</h2>
+  <p>Jira is the most widely used project management tool among software teams. QA uses Jira to report bugs, track their status, and link bugs to user stories.</p>
+  <ul>
+    <li><b>Issue type</b>: Story, Task, Bug, Epic.</li>
+    <li><b>Board</b>: columns To Do → In Progress → In Review → Done.</li>
+    <li><b>JQL</b>: advanced search, for example <code>project = SHOP AND type = Bug AND status != Done</code>.</li>
+  </ul>
+  <div class="box tip"><b>Free practice:</b> sign up for a Jira Free account, create your own project, and report 5 bugs you find on any website.</div>
+</section>
+
+<section class="lesson" id="test-mgmt">
+  <h2>Test management tools</h2>
+  <p>Tools like <b>TestRail</b>, <b>Zephyr</b> (a Jira plugin) and <b>Xray</b> store test cases, organise test runs and record pass/fail results. For small projects, many teams use Google Sheets or Excel.</p>
+  <p>The same concepts apply in every tool: <b>test suite</b> (a group of test cases), <b>test run</b> (one round of execution), and <b>traceability</b> (linking test cases to requirements and bugs).</p>
+  <p><a class="btn soft small" href="{root}pages/practice-lab.html#playground">Try the Test Case Playground (CSV export) →</a></p>
+</section>
+
+<section class="lesson" id="postman">
+  <h2>Postman &amp; API testing</h2>
+  <p>An <b>API</b> is the way one system talks to another system. For example: a mobile app asks the server for a list of products. With Postman, you can test the API directly without a UI.</p>
+  <div class="tw"><table>
+    <tr><th>Method</th><th>Used for</th><th>Common status codes</th></tr>
+    <tr><td>GET</td><td>Fetch data</td><td>200 OK, 404 Not Found</td></tr>
+    <tr><td>POST</td><td>Create new data</td><td>201 Created, 400 Bad Request</td></tr>
+    <tr><td>PUT / PATCH</td><td>Update data</td><td>200 OK</td></tr>
+    <tr><td>DELETE</td><td>Delete data</td><td>204 No Content</td></tr>
+    <tr><td>(all)</td><td>Not logged in / no access</td><td>401 Unauthorized, 403 Forbidden</td></tr>
+  </table></div>
+<pre><code>// Example test in Postman's "Tests" tab
+pm.test("Status 201 when creating an order", () => {
+  pm.response.to.have.status(201);
+});
+pm.test("Response has an order id", () => {
+  pm.expect(pm.response.json()).to.have.property("id");
+});</code></pre>
+</section>
+
+<section class="lesson" id="sql">
+  <h2>SQL for QA</h2>
+  <p>QA uses SQL to check that data is really saved in the database, for example after a user places an order. Understanding <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code> and <code>COUNT</code> is enough to start.</p>
+  <h3>SQL examples that QA often uses</h3>
+<pre>-- Check orders made today
+SELECT id, status, jumlah
+FROM pesanan
+WHERE tarikh = CURRENT_DATE;
+
+-- Make sure every order has a customer
+SELECT p.id
+FROM pesanan p
+LEFT JOIN pelanggan c ON p.pelanggan_id = c.id
+WHERE c.id IS NULL;</pre>
+  <p>The second query finds orders that have <i>no</i> customer. If it returns any results, that is a sign of a data integrity bug.</p>
+</section>
+
+<section class="lesson" id="devtools">
+  <h2>Browser DevTools</h2>
+  <p>Press <kbd>F12</kbd> (or <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac). The tabs QA uses most often:</p>
+  <ul>
+    <li><b>Console</b>: JavaScript errors. Copy these errors into your bug report.</li>
+    <li><b>Network</b>: see API requests, status codes and response times.</li>
+    <li><b>Device toolbar</b>: test the mobile and tablet views.</li>
+    <li><b>Application</b>: see cookies and localStorage.</li>
+  </ul>
+  <div class="box tip"><b>Try it now:</b> open DevTools on this page and go to the Application tab → Local Storage. You will see your learning progress saved there.</div>
+</section>
+
+<section class="lesson" id="github">
+  <h2>Git &amp; GitHub</h2>
+  <p>Many teams keep their test scripts in Git. Understanding clone, commit and pull is enough to start. GitHub is also the best place to put your <b>QA portfolio</b>: test cases, sample bug reports and automation projects.</p>
+<pre><code>git clone https://github.com/your-username/qa-portfolio.git
+git add .
+git commit -m "Add test cases for the login page"
+git push</code></pre>
+  <p>This website itself is hosted for free on GitHub Pages.</p>
+</section>
+
+{cert:tools}
+
+</div>
+</div>

@@ -5,15 +5,15 @@
   var BQA = window.BQA, doc = document;
   var DRAFT = 'bqa-bug-draft';
   var FIELDS = ['title', 'environment', 'preconditions', 'steps', 'expected', 'actual', 'severity', 'priority', 'frequency', 'attachments'];
-  var REQUIRED = { title: 'Tajuk bug', environment: 'Environment', steps: 'Step untuk reproduce', expected: 'Expected result', actual: 'Actual result' };
+  var REQUIRED = { title: BQA.t('Tajuk bug', 'Bug title'), environment: 'Environment', steps: BQA.t('Step untuk reproduce', 'Steps to reproduce'), expected: 'Expected result', actual: 'Actual result' };
   var SAMPLE = {
-    title: 'Butang "Bayar" tak respond kat Safari iPhone',
+    title: BQA.t('Butang "Bayar" tak respond kat Safari iPhone', '"Pay" button does not respond on iPhone Safari'),
     environment: 'iPhone 14, iOS 17, Safari, build v2.3.1 (staging)',
-    preconditions: 'User dah log masuk dan ada sekurang-kurangnya 1 item dalam cart',
-    steps: 'Tambah satu item ke cart\nPergi ke page checkout\nTekan butang "Bayar"',
-    expected: 'Page pengesahan pembayaran dibuka',
-    actual: 'Takde apa jadi, takde mesej error',
-    severity: 'High', priority: 'High', frequency: '5 dari 5 kali cuba',
+    preconditions: BQA.t('User dah log masuk dan ada sekurang-kurangnya 1 item dalam cart', 'User is logged in and has at least 1 item in the cart'),
+    steps: BQA.t('Tambah satu item ke cart\nPergi ke page checkout\nTekan butang "Bayar"', 'Add an item to the cart\nGo to the checkout page\nTap the "Pay" button'),
+    expected: BQA.t('Page pengesahan pembayaran dibuka', 'Payment confirmation page opens'),
+    actual: BQA.t('Takde apa jadi, takde mesej error', 'Nothing happens, no error message'),
+    severity: 'High', priority: 'High', frequency: BQA.t('5 dari 5 kali cuba', '5 out of 5 attempts'),
     attachments: 'screen-recording.mp4, console-log.txt'
   };
 
@@ -29,17 +29,18 @@
 
     function build(v) {
       var steps = v.steps.split(/\n+/).map(function (s) { return s.replace(/^\s*\d+[.)]\s*/, '').trim(); }).filter(Boolean);
-      var pad = function (s) { return (s + '            ').slice(0, 12) + ': '; };
+      var W = BQA.lang === 'en' ? 13 : 12;
+      var pad = function (s) { return (s + '              ').slice(0, W) + ': '; };
       var lines = [];
-      lines.push(pad('Tajuk') + (v.title || '-'));
+      lines.push(pad(BQA.t('Tajuk', 'Title')) + (v.title || '-'));
       lines.push(pad('Environment') + (v.environment || '-'));
-      if (v.preconditions) lines.push(pad('Prasyarat') + v.preconditions);
-      lines.push(pad('Step'));
+      if (v.preconditions) lines.push(pad(BQA.t('Prasyarat', 'Preconditions')) + v.preconditions);
+      lines.push(pad(BQA.t('Step', 'Steps')));
       if (steps.length) steps.forEach(function (s, i) { lines.push('  ' + (i + 1) + '. ' + s); }); else lines.push('  -');
       lines.push(pad('Expected') + (v.expected || '-'));
       lines.push(pad('Actual') + (v.actual || '-'));
-      if (v.frequency) lines.push(pad('Kekerapan') + v.frequency);
-      lines.push(pad('Lampiran') + (v.attachments || 'Tiada (disyorkan: screenshot atau screen recording)'));
+      if (v.frequency) lines.push(pad(BQA.t('Kekerapan', 'Frequency')) + v.frequency);
+      lines.push(pad(BQA.t('Lampiran', 'Attachments')) + (v.attachments || BQA.t('Tiada (disyorkan: screenshot atau screen recording)', 'None (recommended: screenshot or screen recording)')));
       lines.push(pad('Severity') + v.severity + '    Priority: ' + v.priority);
       return lines.join('\n');
     }
@@ -55,16 +56,16 @@
         if (!v[f]) {
           bad.push(f);
           el[f].setAttribute('aria-invalid', 'true');
-          var e = doc.getElementById('err-' + f); if (e) e.textContent = REQUIRED[f] + ' wajib diisi.';
+          var e = doc.getElementById('err-' + f); if (e) e.textContent = BQA.t(REQUIRED[f] + ' wajib diisi.', REQUIRED[f] + ' is required.');
         }
       });
-      if (bad.length) { el[bad[0]].focus(); BQA.toast('Lengkapkan ' + bad.length + ' field wajib dulu.'); }
+      if (bad.length) { el[bad[0]].focus(); BQA.toast(BQA.t('Lengkapkan ' + bad.length + ' field wajib dulu.', 'Fill in ' + bad.length + (bad.length === 1 ? ' required field' : ' required fields') + ' first.')); }
       return bad.length === 0;
     }
 
     function preview(live) {
       var v = values(), empty = !v.title && !v.steps && !v.expected && !v.actual;
-      if (empty) { out.textContent = 'Preview bug report akan keluar di sini bila korang mula isi borang.'; out.classList.add('empty'); }
+      if (empty) { out.textContent = BQA.t('Preview bug report akan keluar di sini bila korang mula isi borang.', 'Your bug report preview will appear here once you start filling in the form.'); out.classList.add('empty'); }
       else { out.textContent = build(v); out.classList.remove('empty'); }
       if (!live) BQA.ls.set(DRAFT, v);
     }
@@ -86,7 +87,7 @@
       BQA.track('bug_report_generate', { severity: el.severity.value, priority: el.priority.value });
       out.focus({ preventScroll: true });
       out.scrollIntoView({ behavior: BQA.reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-      BQA.toast('Bug report siap. Semak preview di sebelah.');
+      BQA.toast(BQA.t('Bug report siap. Semak preview di sebelah.', 'Bug report ready. Check the preview alongside.'));
     });
 
     doc.getElementById('bug-copy').addEventListener('click', function () {
@@ -94,24 +95,24 @@
       var text = build(values());
       out.textContent = text; out.classList.remove('empty');
       BQA.copy(text).then(function () {
-        BQA.toast('Bug report disalin ke clipboard.');
+        BQA.toast(BQA.t('Bug report disalin ke clipboard.', 'Bug report copied to clipboard.'));
         BQA.progress.setPractice('bugreport');
         BQA.track('bug_report_copy', {});
-      }).catch(function () { BQA.toast('Tak dapat salin. Pilih teks preview dan tekan Ctrl/Cmd+C.'); });
+      }).catch(function () { BQA.toast(BQA.t('Tak dapat salin. Pilih teks preview dan tekan Ctrl/Cmd+C.', 'Couldn\'t copy. Select the preview text and press Ctrl/Cmd+C.')); });
     });
 
     doc.getElementById('bug-reset').addEventListener('click', function () {
       var v = values(), has = FIELDS.some(function (f) { return f !== 'severity' && f !== 'priority' && v[f]; });
-      if (has && !window.confirm('Kosongkan borang bug report?')) return;
+      if (has && !window.confirm(BQA.t('Kosongkan borang bug report?', 'Clear the bug report form?'))) return;
       form.reset(); clearErrors(); BQA.ls.del(DRAFT); preview(true);
       el.title.focus();
-      BQA.toast('Borang dikosongkan.');
+      BQA.toast(BQA.t('Borang dikosongkan.', 'Form cleared.'));
     });
 
     doc.getElementById('bug-sample').addEventListener('click', function () {
       FIELDS.forEach(function (f) { el[f].value = SAMPLE[f]; });
       clearErrors(); preview(false);
-      BQA.toast('Contoh dimasukkan. Cuba ubah ikut bug korang sendiri.');
+      BQA.toast(BQA.t('Contoh dimasukkan. Cuba ubah ikut bug korang sendiri.', 'Example filled in. Try changing it to match your own bug.'));
     });
 
     /* Pulihkan draf */

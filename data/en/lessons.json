@@ -1,0 +1,366 @@
+{
+ "modules": [
+  {
+   "id": "start",
+   "title": "Start Here",
+   "icon": "🚀",
+   "page": "pages/start-here",
+   "desc": "Get to know the world of QA before you start learning.",
+   "lessons": [
+    {
+     "id": "apa-qa",
+     "title": "What is QA?"
+    },
+    {
+     "id": "kerja-qa",
+     "title": "What does a QA tester do every day?"
+    },
+    {
+     "id": "coding",
+     "title": "Do you need to know coding?"
+    },
+    {
+     "id": "non-it",
+     "title": "Can non-IT people become QA?"
+    },
+    {
+     "id": "skill",
+     "title": "Skills a newbie should learn"
+    }
+   ]
+  },
+  {
+   "id": "fundamentals",
+   "title": "QA Fundamentals",
+   "icon": "🧠",
+   "page": "pages/fundamentals",
+   "desc": "Core software testing concepts that come up at work and in interviews.",
+   "lessons": [
+    {
+     "id": "asas-testing",
+     "title": "Software testing basics"
+    },
+    {
+     "id": "sdlc",
+     "title": "SDLC"
+    },
+    {
+     "id": "stlc",
+     "title": "STLC"
+    },
+    {
+     "id": "qa-qc",
+     "title": "QA vs QC"
+    },
+    {
+     "id": "verif-valid",
+     "title": "Verification vs Validation"
+    },
+    {
+     "id": "prinsip",
+     "title": "7 testing principles"
+    },
+    {
+     "id": "fn-nfn",
+     "title": "Functional vs Non-functional"
+    },
+    {
+     "id": "pos-neg",
+     "title": "Positive vs Negative testing"
+    },
+    {
+     "id": "reg-smoke-sanity",
+     "title": "Regression, Smoke & Sanity"
+    },
+    {
+     "id": "teknik",
+     "title": "Test design techniques"
+    }
+   ]
+  },
+  {
+   "id": "manual",
+   "title": "Manual Testing",
+   "icon": "📝",
+   "page": "pages/manual-testing",
+   "desc": "Everyday QA skills: plan, write and run tests, and report bugs.",
+   "lessons": [
+    {
+     "id": "test-plan",
+     "title": "Test Plan"
+    },
+    {
+     "id": "test-scenario",
+     "title": "Test Scenario"
+    },
+    {
+     "id": "testcase",
+     "title": "Test Case"
+    },
+    {
+     "id": "test-data",
+     "title": "Test Data"
+    },
+    {
+     "id": "execution",
+     "title": "Test Execution"
+    },
+    {
+     "id": "bug",
+     "title": "Bug Reporting"
+    },
+    {
+     "id": "severity",
+     "title": "Severity vs Priority"
+    },
+    {
+     "id": "lifecycle",
+     "title": "Defect Life Cycle"
+    }
+   ]
+  },
+  {
+   "id": "automation",
+   "title": "Automation Testing",
+   "icon": "🤖",
+   "page": "pages/automation",
+   "desc": "The next step after manual testing: scripts, frameworks, CI/CD and AI.",
+   "lessons": [
+    {
+     "id": "automasi",
+     "title": "Introduction to automation"
+    },
+    {
+     "id": "manual-vs-auto",
+     "title": "Manual vs Automation"
+    },
+    {
+     "id": "prog",
+     "title": "Programming basics for QA"
+    },
+    {
+     "id": "selenium",
+     "title": "Selenium"
+    },
+    {
+     "id": "playwright",
+     "title": "Playwright"
+    },
+    {
+     "id": "framework",
+     "title": "Automation framework"
+    },
+    {
+     "id": "pom",
+     "title": "Page Object Model"
+    },
+    {
+     "id": "cicd",
+     "title": "Introduction to CI/CD"
+    },
+    {
+     "id": "ai",
+     "title": "AI for QA"
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "QA Tools",
+   "icon": "🧰",
+   "page": "pages/tools",
+   "desc": "Tools that often appear in QA job ads in Malaysia.",
+   "lessons": [
+    {
+     "id": "jira",
+     "title": "Jira"
+    },
+    {
+     "id": "test-mgmt",
+     "title": "Test management tools"
+    },
+    {
+     "id": "postman",
+     "title": "Postman & API testing"
+    },
+    {
+     "id": "sql",
+     "title": "SQL for QA"
+    },
+    {
+     "id": "devtools",
+     "title": "Browser DevTools"
+    },
+    {
+     "id": "github",
+     "title": "Git & GitHub"
+    }
+   ]
+  },
+  {
+   "id": "career",
+   "title": "QA Career",
+   "icon": "💼",
+   "page": "pages/career",
+   "desc": "Roadmap, resume, portfolio and interview for your first QA job.",
+   "lessons": [
+    {
+     "id": "laluan",
+     "title": "6-month learning roadmap"
+    },
+    {
+     "id": "peralihan",
+     "title": "Switching from a non-IT field"
+    },
+    {
+     "id": "resume",
+     "title": "Prepare your QA resume"
+    },
+    {
+     "id": "portfolio",
+     "title": "Build a portfolio"
+    },
+    {
+     "id": "interview",
+     "title": "Interview preparation"
+    },
+    {
+     "id": "apply",
+     "title": "Job application guide"
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "item": "quiz:beginner",
+   "title": "Pass the Beginner quiz (60%+)",
+   "href": "pages/practice-lab#kuiz"
+  },
+  {
+   "item": "quiz:intermediate",
+   "title": "Pass the Intermediate quiz (60%+)",
+   "href": "pages/practice-lab#kuiz"
+  },
+  {
+   "item": "quiz:advanced",
+   "title": "Pass the Advanced quiz (60%+)",
+   "href": "pages/practice-lab#kuiz"
+  },
+  {
+   "item": "practice:bugreport",
+   "title": "Generate your first bug report",
+   "href": "pages/practice-lab#bug-generator"
+  },
+  {
+   "item": "practice:testcase",
+   "title": "Write a test case in the Playground",
+   "href": "pages/practice-lab#playground"
+  },
+  {
+   "item": "practice:assessment",
+   "title": "Complete the career assessment",
+   "href": "pages/career#assessment"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Understand QA basics",
+   "desc": "What QA is, SDLC, STLC and testing concepts.",
+   "href": "pages/fundamentals",
+   "items": [
+    "lesson:apa-qa",
+    "lesson:kerja-qa",
+    "lesson:asas-testing",
+    "lesson:sdlc",
+    "lesson:stlc",
+    "lesson:qa-qc",
+    "lesson:verif-valid",
+    "lesson:prinsip",
+    "lesson:fn-nfn",
+    "lesson:pos-neg",
+    "lesson:reg-smoke-sanity",
+    "quiz:beginner"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Learn manual testing",
+   "desc": "Test cases, bug reports and test design techniques.",
+   "href": "pages/manual-testing",
+   "items": [
+    "lesson:teknik",
+    "lesson:test-plan",
+    "lesson:test-scenario",
+    "lesson:testcase",
+    "lesson:test-data",
+    "lesson:execution",
+    "lesson:bug",
+    "lesson:severity",
+    "lesson:lifecycle",
+    "practice:bugreport",
+    "practice:testcase"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Get to know QA tools",
+   "desc": "Jira, test management, DevTools and Git.",
+   "href": "pages/tools",
+   "items": [
+    "lesson:jira",
+    "lesson:test-mgmt",
+    "lesson:devtools",
+    "lesson:github"
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "API & database testing",
+   "desc": "Postman, status codes and basic SQL.",
+   "href": "pages/tools#postman",
+   "items": [
+    "lesson:postman",
+    "lesson:sql",
+    "quiz:intermediate"
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Introduction to automation",
+   "desc": "Selenium, Playwright, POM, CI/CD and AI.",
+   "href": "pages/automation",
+   "items": [
+    "lesson:automasi",
+    "lesson:manual-vs-auto",
+    "lesson:prog",
+    "lesson:selenium",
+    "lesson:playwright",
+    "lesson:framework",
+    "lesson:pom",
+    "lesson:cicd",
+    "lesson:ai",
+    "quiz:advanced"
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Get ready for a QA career",
+   "desc": "Resume, portfolio, interview and job applications.",
+   "href": "pages/career",
+   "items": [
+    "lesson:coding",
+    "lesson:non-it",
+    "lesson:skill",
+    "lesson:laluan",
+    "lesson:peralihan",
+    "lesson:resume",
+    "lesson:portfolio",
+    "lesson:interview",
+    "lesson:apply",
+    "practice:assessment"
+   ]
+  }
+ ]
+}

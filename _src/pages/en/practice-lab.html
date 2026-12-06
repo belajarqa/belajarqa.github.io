@@ -1,0 +1,137 @@
+<!--meta {"path":"pages/practice-lab.html","page":"practice-lab","nav":"lab","scripts":["pixel-kit.js","quiz.js","bugreport.js","playground.js"],
+"title":"Practice Lab: QA quiz, bug report generator, test case playground | Belajar QA",
+"description":"Practise real QA work: a 3-level quiz with answer explanations, a Bug Report Generator and a Test Case Playground with CSV export. Free, beginner-friendly, and also available in Bahasa Melayu."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Practice Lab</p>
+    <span class="eyebrow">Learn. Practise. Become a QA.</span>
+    <h1>Practice Lab</h1>
+    <p class="lead">Reading alone is not enough. Test your understanding with a quiz, write professional bug reports, and practise writing test cases for login, registration and a shopping cart.</p>
+    <div class="btn-row">
+      <a class="btn" href="#kuiz">🧪 QA Quiz</a>
+      <a class="btn ghost" href="#bug-generator">🐞 Bug Report Generator</a>
+      <a class="btn ghost" href="#playground">📋 Test Case Playground</a>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="kuiz">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Exercise 1</span>
+      <h2>QA Quiz</h2>
+      <p class="muted">24 questions in 3 levels. Pick a level, answer, and read the explanation for each answer. Score 60% to mark that level as done in your progress.</p>
+    </div>
+    <div class="quiz" id="kuizkotak" data-quiz data-quiz-src="data/quiz.json" data-quiz-level="beginner" aria-live="polite"><p class="muted">Loading quiz…</p><noscript><div class="box warn">This quiz needs JavaScript.</div></noscript></div>
+    <div data-rate="kuiz" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="section alt" id="bug-generator">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Exercise 2</span>
+      <h2>Bug Report Generator</h2>
+      <p class="muted">Fill in the form, check the preview, and copy a well-organised bug report for Jira or email. Your draft is saved in your browser.</p>
+    </div>
+    <div class="tool-grid">
+      <form class="tool" id="bug-form" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="bug-title">Bug title <span class="req" aria-hidden="true">*</span></label>
+            <input id="bug-title" name="title" type="text" required aria-describedby="err-title hint-title" maxlength="160" placeholder="Example: Pay button does not respond on Safari iPhone">
+            <span class="hint" id="hint-title">Describe the problem and where it happens, in one sentence.</span><span class="err" id="err-title"></span></div>
+          <div class="field full"><label for="bug-env">Environment <span class="req" aria-hidden="true">*</span></label>
+            <input id="bug-env" name="environment" type="text" required aria-describedby="err-environment" placeholder="Device, OS, browser, build version, server (staging/production)">
+            <span class="err" id="err-environment"></span></div>
+          <div class="field full"><label for="bug-pre">Preconditions</label>
+            <input id="bug-pre" name="preconditions" type="text" placeholder="Example: user is logged in, there are items in the cart"></div>
+          <div class="field full"><label for="bug-steps">Steps to reproduce <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-steps" name="steps" required aria-describedby="hint-steps err-steps" placeholder="One step per line"></textarea>
+            <span class="hint" id="hint-steps">One step per line. Numbers are added automatically.</span><span class="err" id="err-steps"></span></div>
+          <div class="field"><label for="bug-exp">Expected result <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-exp" name="expected" required aria-describedby="err-expected" style="min-height:72px"></textarea><span class="err" id="err-expected"></span></div>
+          <div class="field"><label for="bug-act">Actual result <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-act" name="actual" required aria-describedby="err-actual" style="min-height:72px"></textarea><span class="err" id="err-actual"></span></div>
+          <div class="field"><label for="bug-sev">Severity</label>
+            <select id="bug-sev" name="severity"><option>Critical</option><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          <div class="field"><label for="bug-pri">Priority</label>
+            <select id="bug-pri" name="priority"><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          <div class="field"><label for="bug-freq">Frequency</label>
+            <input id="bug-freq" name="frequency" type="text" placeholder="Example: 5 out of 5 attempts"></div>
+          <div class="field"><label for="bug-att">Attachments</label>
+            <input id="bug-att" name="attachments" type="text" aria-describedby="hint-att" placeholder="File name or link">
+            <span class="hint" id="hint-att">Write the file name or a link. Upload the actual file in Jira.</span></div>
+        </div>
+        <p class="hint muted" style="font-size:.84rem"><span class="req">*</span> required. Do not include real customers' personal data.</p>
+        <div class="btn-row btn-grid-2">
+          <button class="btn" type="submit" id="bug-preview">Preview report</button>
+          <button class="btn soft" type="button" id="bug-copy">Copy report</button>
+          <button class="btn ghost" type="button" id="bug-sample">Fill example</button>
+          <button class="btn ghost" type="button" id="bug-reset">Reset</button>
+        </div>
+      </form>
+      <div>
+        <h3 id="bug-out-label">Preview</h3>
+        <pre class="preview empty" id="bug-output" tabindex="-1" aria-labelledby="bug-out-label" aria-live="polite">Your bug report preview will appear here once you start filling in the form.</pre>
+        <details style="margin-top:14px"><summary>Attachment tips that help developers</summary>
+          <ul><li><b>Screenshot</b> with the problem area marked.</li><li><b>Screen recording</b> for bugs that involve several steps.</li><li><b>Console log</b> and <b>network log</b> from DevTools (F12).</li><li>Remove sensitive data (passwords, IC numbers, cards) before uploading.</li></ul></details>
+        <div data-rate="bug-generator" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="playground">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Exercise 3</span>
+      <h2>Test Case Playground</h2>
+      <p class="muted">Pick an exercise, read the requirement, and write your own test cases. Mark Pass/Fail, edit, delete and export to CSV for your portfolio. Your data is saved in your browser.</p>
+    </div>
+    <div class="btn-row" style="margin-bottom:14px" role="group" aria-label="Choose an exercise">
+      <button type="button" class="chip" data-exercise="login" aria-pressed="false">🔐 Login exercise</button>
+      <button type="button" class="chip" data-exercise="register" aria-pressed="false">📝 Registration exercise</button>
+      <button type="button" class="chip" data-exercise="cart" aria-pressed="false">🛒 Shopping cart exercise</button>
+    </div>
+    <div class="exercise" id="tc-exercise" hidden aria-live="polite"></div>
+    <form class="tool" id="tc-form" novalidate>
+      <h3 id="tc-form-title" style="margin-top:0">Add test case</h3>
+      <div class="form-grid">
+        <div class="field"><label for="tc-id">Test Case ID <span class="req" aria-hidden="true">*</span></label>
+          <input id="tc-id" name="id" type="text" required maxlength="20" aria-describedby="tcerr-id"><span class="err" id="tcerr-id"></span></div>
+        <div class="field"><label for="tc-status">Status</label>
+          <select id="tc-status" name="status"><option>Not run</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></div>
+        <div class="field full"><label for="tc-scenario">Test Scenario <span class="req" aria-hidden="true">*</span></label>
+          <input id="tc-scenario" name="scenario" type="text" required aria-describedby="tcerr-scenario" placeholder="Example: Log in with a wrong password"><span class="err" id="tcerr-scenario"></span></div>
+        <div class="field full"><label for="tc-pre">Preconditions</label>
+          <input id="tc-pre" name="pre" type="text" placeholder="Example: account ali@contoh.my exists"></div>
+        <div class="field"><label for="tc-steps">Test Steps <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="tc-steps" name="steps" required aria-describedby="tcerr-steps" placeholder="1. Open the login page&#10;2. …"></textarea><span class="err" id="tcerr-steps"></span></div>
+        <div class="field"><label for="tc-data">Test Data</label>
+          <textarea id="tc-data" name="data" placeholder="Example: ali@contoh.my / salah123"></textarea></div>
+        <div class="field"><label for="tc-expected">Expected Result <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="tc-expected" name="expected" required aria-describedby="tcerr-expected" style="min-height:72px"></textarea><span class="err" id="tcerr-expected"></span></div>
+        <div class="field"><label for="tc-actual">Actual Result</label>
+          <textarea id="tc-actual" name="actual" style="min-height:72px" placeholder="Fill in after running the test"></textarea></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="tc-submit">Add test case</button>
+        <button class="btn ghost" type="button" id="tc-cancel" hidden>Cancel edit</button>
+      </div>
+    </form>
+
+    <div style="margin-top:28px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <h3 style="margin:0">Your test cases</h3>
+        <div class="btn-row"><button type="button" class="btn small soft" id="tc-export">⬇ Export CSV</button><button type="button" class="btn small ghost" id="tc-clear">Delete all</button></div>
+      </div>
+      <div class="counts" id="tc-counts" aria-live="polite"></div>
+      <div class="tw tc-table-wrap"><table class="tc-table">
+        <thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col">Steps &amp; data</th><th scope="col">Expected / actual</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="tc-tbody"></tbody>
+      </table></div>
+      <div class="tc-cards" id="tc-cards"></div>
+      <div data-rate="playground" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>

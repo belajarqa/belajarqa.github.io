@@ -4,7 +4,11 @@
   'use strict';
   var doc = document, root = doc.documentElement;
   var BQA = window.BQA = window.BQA || {};
-  BQA.root = root.getAttribute('data-root') || '';
+  BQA.root = root.getAttribute('data-root') || '';            // akar aset (css/js/data)
+  BQA.lang = root.getAttribute('lang') === 'en' ? 'en' : 'ms';
+  BQA.home = root.getAttribute('data-home') || BQA.root;      // akar link page ikut bahasa (/ atau /en/)
+  /* BQA.t('teks BM', 'English text'): pilih teks ikut bahasa page */
+  BQA.t = function (ms, en) { return BQA.lang === 'en' && en != null ? en : ms; };
 
   /* ---------- Util ---------- */
   BQA.esc = function (s) {
@@ -23,8 +27,8 @@
   var cache = {};
   BQA.loadJSON = function (path) {
     if (!cache[path]) {
-      cache[path] = fetch(BQA.root + path, { cache: 'no-cache' }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status + ' untuk ' + path);
+      cache[path] = fetch(BQA.root + (BQA.lang === 'en' ? path.replace(/^data\//, 'data/en/') : path), { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + path);
         return r.json();
       });
       cache[path].catch(function () { delete cache[path]; });
@@ -33,8 +37,10 @@
   };
   BQA.loadError = function (el, err) {
     if (!el) return;
-    el.innerHTML = '<div class="box warn"><b>Alamak, kandungan tak dapat dimuatkan.</b> Cuba refresh page. ' +
-      'Kalau masih gagal, <a href="' + (BQA.root || './') + '#feedback">bagitahu kami</a>.</div>';
+    el.innerHTML = BQA.t('<div class="box warn"><b>Alamak, kandungan tak dapat dimuatkan.</b> Cuba refresh page. ' +
+      'Kalau masih gagal, <a href="' + (BQA.home || './') + '#feedback">bagitahu kami</a>.</div>',
+      '<div class="box warn"><b>Oops, this content couldn\'t load.</b> Try refreshing the page. ' +
+      'If it still fails, <a href="' + (BQA.home || './') + '#feedback">let us know</a>.</div>');
     if (window.console) console.error('[BelajarQA]', err);
   };
 
@@ -78,7 +84,7 @@
   }
   function setThemeLabel(btn) {
     var dark = currentTheme() === 'dark';
-    btn.setAttribute('aria-label', dark ? 'Tukar ke tema cerah' : 'Tukar ke tema gelap');
+    btn.setAttribute('aria-label', dark ? BQA.t('Tukar ke tema cerah', 'Switch to light theme') : BQA.t('Tukar ke tema gelap', 'Switch to dark theme'));
     btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
   }
   function initTheme() {
@@ -104,7 +110,7 @@
     function set(open) {
       nav.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      btn.setAttribute('aria-label', open ? BQA.t('Tutup menu', 'Close menu') : BQA.t('Buka menu', 'Open menu'));
     }
     btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
@@ -174,7 +180,7 @@
         el.textContent = s.pct + '%';
         var ring = el.parentNode.querySelector('.pill-ring');
         if (ring) ring.style.setProperty('--p', s.pct);
-        el.parentNode.setAttribute('aria-label', 'Progress belajar: ' + s.pct + '% siap');
+        el.parentNode.setAttribute('aria-label', BQA.t('Progress belajar: ' + s.pct + '% siap', 'Learning progress: ' + s.pct + '% done'));
       });
     }).catch(function () {});
   }
@@ -193,8 +199,8 @@
       function paint() {
         var on = P.isLesson(id);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.querySelector('.t').textContent = on ? 'Dah selesai' : 'Tandakan selesai';
-        b.setAttribute('aria-label', (on ? 'Dah selesai: ' : 'Tandakan selesai: ') + title);
+        b.querySelector('.t').textContent = on ? BQA.t('Dah selesai', 'Completed') : BQA.t('Tandakan selesai', 'Mark as done');
+        b.setAttribute('aria-label', (on ? BQA.t('Dah selesai: ', 'Completed: ') : BQA.t('Tandakan selesai: ', 'Mark as done: ')) + title);
         var link = doc.querySelector('.toc a[href="#' + id + '"]');
         if (link) link.classList.toggle('done', on);
       }
@@ -202,7 +208,7 @@
         var on = !P.isLesson(id);
         P.setLesson(id, on);
         paint();
-        if (on) BQA.toast('Bagus! "' + title + '" ditanda selesai.');
+        if (on) BQA.toast(BQA.t('Bagus! "' + title + '" ditanda selesai.', 'Nice! "' + title + '" marked as done.'));
         BQA.track('lesson_complete', { lesson: id, page: page, done: on });
       });
       paint();
@@ -212,12 +218,14 @@
       var r = doc.createElement('div'); r.className = 'rate'; r.setAttribute('aria-live', 'polite');
       function thanks(v) {
         r.innerHTML = v === 'no'
-          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + (BQA.root || './') + '#feedback">Isi borang feedback</a></span>'
-          : '<span>Terima kasih atas feedback!</span>';
+          ? BQA.t('<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + (BQA.home || './') + '#feedback">Isi borang feedback</a></span>',
+              '<span>Thank you! Want to tell us what was missing? <a href="' + (BQA.home || './') + '#feedback">Fill in the feedback form</a></span>')
+          : BQA.t('<span>Terima kasih atas feedback!</span>', '<span>Thanks for the feedback!</span>');
       }
       if (voted[id]) thanks(voted[id]);
       else {
-        r.innerHTML = '<span>Bahagian ni membantu?</span><button type="button" data-v="yes" aria-label="Ya, membantu">👍</button><button type="button" data-v="no" aria-label="Tak membantu">👎</button>';
+        r.innerHTML = BQA.t('<span>Bahagian ni membantu?</span><button type="button" data-v="yes" aria-label="Ya, membantu">👍</button><button type="button" data-v="no" aria-label="Tak membantu">👎</button>',
+          '<span>Was this section helpful?</span><button type="button" data-v="yes" aria-label="Yes, helpful">👍</button><button type="button" data-v="no" aria-label="Not helpful">👎</button>');
         r.addEventListener('click', function (e) {
           var btn = e.target.closest('button'); if (!btn) return;
           BQA.track('section_feedback', { section: id, helpful: btn.dataset.v });
@@ -254,12 +262,14 @@
       var r = doc.createElement('div'); r.className = 'rate'; r.setAttribute('aria-live', 'polite');
       function thanks(v) {
         r.innerHTML = v === 'no'
-          ? '<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + (BQA.root || './') + '#feedback">Isi borang feedback</a></span>'
-          : '<span>Terima kasih atas feedback!</span>';
+          ? BQA.t('<span>Terima kasih! Nak bagitahu apa yang kurang? <a href="' + (BQA.home || './') + '#feedback">Isi borang feedback</a></span>',
+              '<span>Thank you! Want to tell us what was missing? <a href="' + (BQA.home || './') + '#feedback">Fill in the feedback form</a></span>')
+          : BQA.t('<span>Terima kasih atas feedback!</span>', '<span>Thanks for the feedback!</span>');
       }
       if (voted[id]) thanks(voted[id]);
       else {
-        r.innerHTML = '<span>Bahagian ni membantu?</span><button type="button" data-v="yes" aria-label="Ya, membantu">👍</button><button type="button" data-v="no" aria-label="Tak membantu">👎</button>';
+        r.innerHTML = BQA.t('<span>Bahagian ni membantu?</span><button type="button" data-v="yes" aria-label="Ya, membantu">👍</button><button type="button" data-v="no" aria-label="Tak membantu">👎</button>',
+          '<span>Was this section helpful?</span><button type="button" data-v="yes" aria-label="Yes, helpful">👍</button><button type="button" data-v="no" aria-label="Not helpful">👎</button>');
         r.addEventListener('click', function (e) {
           var btn = e.target.closest('button'); if (!btn) return;
           BQA.track('section_feedback', { section: id, helpful: btn.dataset.v });
@@ -305,11 +315,21 @@
       btn.addEventListener('click', function () {
         var el = doc.getElementById(btn.getAttribute('data-copy-target'));
         if (!el) return;
-        BQA.copy(el.innerText).then(function () { BQA.toast('Disalin ke clipboard.'); })
-          .catch(function () { BQA.toast('Tak dapat salin. Pilih teks dan tekan Ctrl/Cmd+C.'); });
+        BQA.copy(el.innerText).then(function () { BQA.toast(BQA.t('Disalin ke clipboard.', 'Copied to clipboard.')); })
+          .catch(function () { BQA.toast(BQA.t('Tak dapat salin. Pilih teks dan tekan Ctrl/Cmd+C.', 'Couldn\'t copy. Select the text and press Ctrl/Cmd+C.')); });
       });
     });
   }
+
+  /* ---------- Tukar bahasa: ingat pilihan, kekal di bahagian sama ---------- */
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-lang-switch]');
+    if (!a) return;
+    var to = a.getAttribute('data-lang-switch');
+    BQA.ls.set('bqa-lang', to);
+    BQA.track('language_switch', { from: BQA.lang, to: to });
+    if (location.hash) { e.preventDefault(); location.href = a.href.split('#')[0] + location.hash; }
+  });
 
   /* ---------- Link luar ---------- */
   doc.addEventListener('click', function (e) {

@@ -1,0 +1,131 @@
+<!--meta {"path":"pages/fundamentals.html","page":"fundamentals","scripts":["pixel-kit.js","certificate.js"],"nav":"learn",
+"title":"QA Fundamentals: SDLC, STLC and testing concepts | Belajar QA",
+"description":"Core software testing concepts in plain English: SDLC, STLC, QA vs QC, verification vs validation, the 7 testing principles, types of testing and test design techniques."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / <a href="{root}pages/learn.html">Learn</a> / QA Fundamentals</p>
+    <span class="eyebrow">Module 1 · Learn QA</span>
+    <h1>QA Fundamentals</h1>
+    <p class="lead">The core concepts that come up in daily work, in the ISTQB exam and in almost every QA interview. Read them in order, and mark each one as done once you understand it.</p>
+  </div>
+</div>
+<div class="wrap docs">
+{toc}
+<div class="doc-body">
+
+<section class="lesson" id="asas-testing">
+  <h2>Software testing basics</h2>
+  <p><b>Software testing</b> is the process of checking whether software does what it should, and does not do what it should not. The goal is not to prove the software is perfect. It is to reduce the risk before real users run into problems.</p>
+  <p>Why does testing matter? A bug found early (during requirements or development) is much cheaper to fix than a bug found by a customer after release.</p>
+  <div class="box tip"><b>Remember:</b> testing shows that bugs exist, not that there are no bugs. If your tests don't find a bug, it means the risk has gone down, not that the software is 100% bug-free.</div>
+</section>
+
+<section class="lesson" id="sdlc">
+  <h2>SDLC: the lifecycle for developing software</h2>
+  <p>Software is built in several stages: <b>requirement → design → development → testing → release → maintenance</b>. Two common models are <b>Waterfall</b> (finish one stage before moving to the next) and <b>Agile/Scrum</b> (work in short cycles called sprints, 1–4 weeks long). Most tech companies in Malaysia use Agile.</p>
+  <div class="grid">
+    <div class="box"><h3>Waterfall</h3><p>A fixed order. Testing happens after development is finished. Suits projects whose requirements rarely change.</p></div>
+    <div class="box"><h3>Agile / Scrum</h3><p>QA is involved from the start of every sprint. Testing happens all the time, not just at the end.</p></div>
+  </div>
+</section>
+
+<section class="lesson" id="stlc">
+  <h2>STLC: the lifecycle for testing</h2>
+  <ol>
+    <li><b>Analyse requirements</b>: understand what needs to be tested.</li>
+    <li><b>Test planning</b>: decide the scope, schedule and tools.</li>
+    <li><b>Design test cases</b>: write the steps and expected results.</li>
+    <li><b>Set up the environment</b>: test server, test data, test accounts.</li>
+    <li><b>Execute tests</b>: run the tests and report bugs.</li>
+    <li><b>Test closure</b>: summarise the results and what you learned.</li>
+  </ol>
+</section>
+
+<section class="lesson" id="qa-qc">
+  <h2>QA vs QC vs Testing</h2>
+  <div class="grid">
+    <div class="box"><h3>QA</h3><p>Makes sure the <b>process</b> of developing software has quality. The focus is on preventing problems.</p></div>
+    <div class="box"><h3>QC</h3><p>Checks whether the <b>product</b> meets the requirements. The focus is on detecting problems.</p></div>
+    <div class="box"><h3>Testing</h3><p>The activity of running tests to find bugs. This is the main part of QC.</p></div>
+  </div>
+  <p>A simple example: QA sets a rule that every feature must have a code review and test cases before release (the process). QC checks that this week's build really meets the requirements (the product).</p>
+</section>
+
+<section class="lesson" id="verif-valid">
+  <h2>Verification vs Validation</h2>
+  <div class="tw"><table>
+    <tr><th></th><th>Verification</th><th>Validation</th></tr>
+    <tr><td><b>Question</b></td><td>Are we building the product <b>right</b>?</td><td>Are we building the <b>right</b> product?</td></tr>
+    <tr><td><b>Focus</b></td><td>Follows the spec, design and standards</td><td>Meets the real needs of the user</td></tr>
+    <tr><td><b>How</b></td><td>Document reviews, walkthroughs, code reviews</td><td>Running tests, UAT</td></tr>
+    <tr><td><b>Example</b></td><td>Check that the login screen matches the Figma design</td><td>Users can log in easily and safely</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="prinsip">
+  <h2>The 7 testing principles</h2>
+  <p>These principles come from the ISTQB Foundation syllabus. They often appear in exams and interviews.</p>
+  <ol>
+    <li><b>Testing shows the presence of defects</b>, it does not prove there are none.</li>
+    <li><b>Exhaustive testing is impossible.</b> You can't test every combination, so choose based on risk.</li>
+    <li><b>Early testing saves time and cost.</b> Involve QA from the requirements stage.</li>
+    <li><b>Defects cluster together.</b> Most bugs usually come from just a few modules.</li>
+    <li><b>Pesticide paradox.</b> If you repeat the same tests for a long time, they stop finding new bugs. Keep updating your test cases.</li>
+    <li><b>Testing depends on context.</b> A banking app and a mobile game are tested in different ways.</li>
+    <li><b>Absence-of-errors fallacy.</b> Even bug-free software is useless if it doesn't meet the user's needs.</li>
+  </ol>
+</section>
+
+<section class="lesson" id="fn-nfn">
+  <h2>Functional vs Non-functional testing</h2>
+  <p><b>Functional</b> testing checks <i>what</i> the system does (features that follow the requirements). <b>Non-functional</b> testing checks <i>how well</i> the system does it (fast, secure, easy to use).</p>
+  <h3>Types of testing you must know</h3>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>What it means</th><th>Example</th></tr>
+    <tr><td>Functional</td><td>Works according to the requirements</td><td>The “Sign up” button can create an account</td></tr>
+    <tr><td>Regression</td><td>Old features still work after a change</td><td>After adding payment, login still works</td></tr>
+    <tr><td>Smoke</td><td>A fast check: is this build ready to be tested?</td><td>The app opens and you can log in</td></tr>
+    <tr><td>Sanity</td><td>A focused check after a small fix</td><td>The password bug is fixed</td></tr>
+    <tr><td>UAT</td><td>The user/client confirms the system really suits them</td><td>Bank staff test the loan approval flow</td></tr>
+    <tr><td>Performance</td><td>Is it fast, and can it handle heavy load?</td><td>1,000 users enter at the same time</td></tr>
+    <tr><td>Usability</td><td>Is it easy to use?</td><td>A new user understands how to pay without help</td></tr>
+    <tr><td>Compatibility</td><td>Works across different browsers/devices</td><td>Chrome, Safari, Android, iPhone</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="pos-neg">
+  <h2>Positive vs Negative testing</h2>
+  <div class="grid">
+    <div class="box"><h3>Positive testing</h3><p>Use valid input and check that the system succeeds.</p><ul class="eg"><li>Log in with the correct email and password → go to the dashboard</li></ul></div>
+    <div class="box"><h3>Negative testing</h3><p>Use wrong or strange input and check that the system handles it well.</p><ul class="eg"><li>Wrong password → a clear error message, no crash</li><li>Empty fields, odd symbols, text that is too long</li></ul></div>
+  </div>
+  <div class="box tip"><b>Tip:</b> beginners often write only positive tests. Most bugs hide in negative tests.</div>
+</section>
+
+<section class="lesson" id="reg-smoke-sanity">
+  <h2>Regression, Smoke &amp; Sanity testing</h2>
+  <div class="tw"><table>
+    <tr><th></th><th>Smoke</th><th>Sanity</th><th>Regression</th></tr>
+    <tr><td><b>When</b></td><td>Every new build</td><td>After a fix or small change</td><td>Before release, after big changes</td></tr>
+    <tr><td><b>Scope</b></td><td>Wide but shallow</td><td>Narrow and focused</td><td>Wide and deep</td></tr>
+    <tr><td><b>Question</b></td><td>Is this build stable enough to test?</td><td>Does this fix really work?</td><td>Is the old stuff still okay?</td></tr>
+    <tr><td><b>Example</b></td><td>The app opens, you can log in, the main menu appears</td><td>The reset password bug is sorted</td><td>Run all the login, cart and payment tests</td></tr>
+  </table></div>
+  <p>Regression is usually the best candidate for automation, because it is repeated every release.</p>
+</section>
+
+<section class="lesson" id="teknik">
+  <h2>Test design techniques</h2>
+  <div class="grid">
+    <div class="box"><h3>Equivalence partitioning</h3><p>Split the inputs into groups that give the same result, then test one representative from each group. Example: a quantity field accepts 1–10. There are 3 groups: 0 and below (invalid), 1–10 (valid), 11 and above (invalid). Test just one from each group, like -1, 5 and 15.</p></div>
+    <div class="box"><h3>Boundary value analysis</h3><p>Test at the edges. If the valid age is 18–60, test 17, 18, 60 and 61.</p></div>
+    <div class="box"><h3>Exploratory testing</h3><p>Explore the app without a script, and note down what you find as you go.</p></div>
+  </div>
+  <div class="box tip"><b>Tip:</b> many bugs show up at the boundaries and in “weird” cases like empty fields, upper/lower case, symbols, long names and double clicks.</div>
+  <p><a class="btn soft small" href="{root}pages/practice-lab.html#kuiz">Test your understanding in the quiz →</a></p>
+</section>
+
+{cert:fundamentals}
+
+</div>
+</div>

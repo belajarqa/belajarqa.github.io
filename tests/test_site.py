@@ -548,3 +548,58 @@ def test_19_seo_and_security_meta(page):
         assert page.evaluate("!!document.querySelector('head meta[http-equiv=\"Content-Security-Policy\"]')")
         assert 'GTM-TMH6JF47' in page.content()
         assert page.locator('h1').count() == 1, f'{p}: mesti ada tepat satu h1'
+
+
+# ---------- 20. English version + language switcher ----------
+EN_PAGES = [p for p in PAGES if p != '404.html']
+BM_WORDS = re.compile(r'\b(korang|kami|anda|dengan|untuk|belajar sekarang|pelajaran|tandakan|soalan|jawapan|seterusnya)\b', re.I)
+
+
+@pytest.mark.parametrize('path', EN_PAGES)
+def test_20_english_pages_render(page, path):
+    page.goto('en/' + path.replace('.html', '').replace('index', ''))
+    expect(page.locator('html')).to_have_attribute('lang', 'en')
+    page.wait_for_load_state('networkidle')
+    main = page.locator('main').inner_text()
+    # Tiada sisa BM dalam kandungan utama (nama brand "Belajar QA" dibenarkan)
+    leftovers = BM_WORDS.findall(main.replace('Belajar QA', ''))
+    assert not leftovers, f'BM words on en/{path}: {sorted(set(leftovers))}'
+    sw = page.locator('a[data-lang-switch="ms"]')
+    expect(sw).to_have_text('BM')
+    # Link page dalam /en/ kekal dalam /en/
+    for a in page.locator('#site-nav a').all():
+        href = urllib.parse.urljoin(page.url, a.get_attribute('href'))
+        assert '/en/' in href, href
+    assert page.errors == []
+
+
+def test_20b_language_switch_remembers_choice(page):
+    page.goto('pages/tools#postman')
+    page.locator('a[data-lang-switch="en"]').click()
+    page.wait_for_url(re.compile(r'/en/pages/tools#postman$'))
+    expect(page.locator('html')).to_have_attribute('lang', 'en')
+    # Pilihan diingat: buka link BM terus → dibawa ke English
+    page.goto('pages/fundamentals')
+    page.wait_for_url(re.compile(r'/en/pages/fundamentals$'))
+    page.goto('?utm_source=wa_group')
+    page.wait_for_url(re.compile(r'/en/\?utm_source=wa_group$'))
+    # Tukar balik ke BM
+    page.locator('a[data-lang-switch="ms"]').click()
+    page.wait_for_url(re.compile(r'/\?utm_source=wa_group$|/$'))
+    expect(page.locator('html')).to_have_attribute('lang', 'ms')
+    page.goto('pages/learn')
+    expect(page.locator('html')).to_have_attribute('lang', 'ms')
+    assert page.errors == []
+
+
+def test_20c_progress_shared_between_languages(page):
+    page.goto('en/pages/start-here')
+    btn = page.locator('section.lesson').first.locator('.done-btn')
+    expect(btn).to_have_text(re.compile('Mark as done'))
+    btn.click()
+    expect(btn).to_have_text(re.compile('Completed'))
+    page.goto('pages/start-here')
+    expect(page.locator('section.lesson').first.locator('.done-btn')).to_have_text(re.compile('Dah selesai'))
+    page.goto('en/pages/glossary')
+    expect(page.locator('main')).not_to_contain_text('Kesilapan dalam software')
+    assert page.errors == []

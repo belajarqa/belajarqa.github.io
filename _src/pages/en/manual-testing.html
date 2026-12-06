@@ -1,0 +1,131 @@
+<!--meta {"path":"pages/manual-testing.html","page":"manual-testing","scripts":["pixel-kit.js","certificate.js"],"nav":"learn",
+"title":"Manual Testing: test case, bug report, severity vs priority | Belajar QA",
+"description":"Learn manual testing in plain English: test plan, test scenario, test case, test data, test execution, bug report, severity vs priority and the defect life cycle."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / <a href="{root}pages/learn.html">Learn</a> / Manual Testing</p>
+    <span class="eyebrow">Module 2 · Practice QA</span>
+    <h1>Manual Testing</h1>
+    <p class="lead">The daily skills of a QA: plan tests, write test cases, run tests and report bugs that developers enjoy reading. After reading, go straight to practising in the <a href="{root}pages/practice-lab.html">Practice Lab</a>.</p>
+  </div>
+</div>
+<div class="wrap docs">
+{toc}
+<div class="doc-body">
+
+<section class="lesson" id="test-plan">
+  <h2>Test Plan</h2>
+  <p>A <b>test plan</b> is a document that explains <i>what</i> will be tested, <i>how</i>, <i>when</i> and <i>by whom</i>. In an Agile team, a test plan is usually short (one Confluence page), not a 50-page document.</p>
+  <div class="tw"><table>
+    <tr><th>Section</th><th>Content</th><th>Example (checkout feature)</th></tr>
+    <tr><td>Scope</td><td>What is in and out</td><td>In: cart, address, card payment. Out: e-wallet (phase 2)</td></tr>
+    <tr><td>Approach</td><td>The types of testing to be done</td><td>Functional, regression, compatibility (Chrome, Safari)</td></tr>
+    <tr><td>Environment</td><td>Servers and devices</td><td>Staging, iPhone 14, Android Samsung A54</td></tr>
+    <tr><td>Schedule</td><td>When it starts and finishes</td><td>Sprint 12, 3–14 March</td></tr>
+    <tr><td>Exit criteria</td><td>When it is ready to release</td><td>No open Critical/High bugs</td></tr>
+    <tr><td>Risks</td><td>What could get in the way</td><td>The payment gateway sandbox is often down</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="test-scenario">
+  <h2>Test Scenario</h2>
+  <p>A <b>test scenario</b> is the big idea of what you want to test, in one sentence. One scenario can break down into several test cases.</p>
+  <div class="grid">
+    <div class="box"><h3>Scenario</h3><p>“Check that a user can log in.”</p></div>
+    <div class="box"><h3>Test cases from it</h3><ul class="eg"><li>Successful login</li><li>Wrong password</li><li>Empty fields</li><li>Account locked after 5 attempts</li></ul></div>
+  </div>
+  <div class="box tip"><b>Tip:</b> start with a list of scenarios first. It helps you see the full picture before you get lost in the details.</div>
+</section>
+
+<section class="lesson" id="testcase">
+  <h2>Write a test case</h2>
+  <p>A test case is a step-by-step instruction for testing one thing, complete with the expected result. Someone else must be able to follow it without having to ask you.</p>
+  <div class="tw"><table>
+    <tr><th>ID</th><th>Title</th><th>Steps</th><th>Data</th><th>Expected result</th></tr>
+    <tr><td>TC-01</td><td>Successful login</td><td>1. Open the login page<br>2. Enter the email and password<br>3. Click “Log in”</td><td>ali@contoh.my / Abc12345</td><td>Goes to the dashboard, the name “Ali” is shown</td></tr>
+    <tr><td>TC-02</td><td>Wrong password</td><td>Same as TC-01 but use the wrong password</td><td>ali@contoh.my / salah</td><td>A clear error message appears, does not go to the dashboard</td></tr>
+    <tr><td>TC-03</td><td>Empty fields</td><td>Click “Log in” without filling in anything</td><td>(empty)</td><td>Required fields are marked, no request is sent</td></tr>
+  </table></div>
+  <div class="box"><b>Checklist for a good test case:</b>
+    <ul><li>One test case tests just one thing.</li><li>The steps are clear and repeatable.</li><li>It has exact test data.</li><li>The expected result can be verified (pass or fail, not an opinion).</li><li>It covers positive <i>and</i> negative cases.</li></ul></div>
+  <p><a class="btn soft small" href="{root}pages/practice-lab.html#playground">Practise in the Test Case Playground →</a></p>
+</section>
+
+<section class="lesson" id="test-data">
+  <h2>Test Data</h2>
+  <p><b>Test data</b> is the input you use while testing. Good data makes your tests repeatable and covers different situations.</p>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Examples for an email field</th></tr>
+    <tr><td>Valid</td><td>siti@contoh.my</td></tr>
+    <tr><td>Invalid</td><td>siti@, siti.contoh.my, @contoh.my</td></tr>
+    <tr><td>Boundary</td><td>Email of 254 characters (the maximum), 255 characters</td></tr>
+    <tr><td>Edge</td><td>SITI@CONTOH.MY, an email with a space at the front, emoji</td></tr>
+  </table></div>
+  <div class="box warn"><b>Don't use real customer data</b> in the test environment. Use fake data in the correct format. This is a privacy (PDPA) and security issue.</div>
+</section>
+
+<section class="lesson" id="execution">
+  <h2>Test Execution</h2>
+  <p>Execution is when you run the test cases and record the results. Each test case gets one status:</p>
+  <div class="grid">
+    <div class="box"><h3><span class="tag ok">Pass</span></h3><p>The actual result matches the expected result.</p></div>
+    <div class="box"><h3><span class="tag bad">Fail</span></h3><p>The actual result is different. Report a bug and link it to the test case.</p></div>
+    <div class="box"><h3><span class="tag warn">Blocked</span></h3><p>You can't test because something is in the way, for example the server is down or there is another bug.</p></div>
+    <div class="box"><h3><span class="tag neutral">Not run</span></h3><p>Not run yet.</p></div>
+  </div>
+  <p>At the end of execution, prepare a summary: how many passed, failed and were blocked, and which bugs are still open. This helps the team make the release decision.</p>
+</section>
+
+<section class="lesson" id="bug">
+  <h2>Report a bug</h2>
+  <p>A good bug report saves developers time. This is the skill people appreciate most in daily QA work.</p>
+<pre id="contoh-bug">Title       : "Pay" button does not respond on Safari iPhone
+Environment : iPhone 14, iOS 17, Safari, build v2.3.1 (staging)
+Steps       :
+  1. Add one item to the cart
+  2. Go to the checkout page
+  3. Tap the "Pay" button
+Expected    : The payment confirmation page opens
+Actual      : Nothing happens, no error message
+Frequency   : 5 out of 5 attempts
+Attachments : screen recording, console log
+Severity    : High    Priority: High</pre>
+  <p class="btn-row"><button class="btn small soft" type="button" data-copy-target="contoh-bug">Copy example</button><a class="btn small ghost" href="{root}pages/practice-lab.html#bug-generator">Try the Bug Report Generator →</a></p>
+  <details><summary>Tips for writing a great report</summary><ul><li>One bug, one report.</li><li>The title explains the problem and where it happens.</li><li>Try to reproduce it once more before you report.</li><li>Attach a screenshot or screen recording.</li><li>Stick to the facts, don't blame the developer.</li></ul></details>
+</section>
+
+<section class="lesson" id="severity">
+  <h2>Severity vs priority</h2>
+  <div class="grid">
+    <div class="box"><h3>Severity</h3><p>How bad the technical impact of the bug is.</p><ul class="eg"><li>App crashes → <b>high</b></li><li>Typo on the help page → <b>low</b></li></ul></div>
+    <div class="box"><h3>Priority</h3><p>How quickly it must be fixed. Usually the business decides.</p><ul class="eg"><li>Wrong logo on the homepage → severity <b>low</b>, but priority can be <b>high</b></li></ul></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Severity level</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>Critical</td><td>The system can't be used at all, data is lost</td><td>No user can log in</td></tr>
+    <tr><td>High</td><td>A main feature is broken, with no other way around it</td><td>The “Pay” button doesn't work</td></tr>
+    <tr><td>Medium</td><td>A feature is broken but there is another way around it</td><td>The price filter is wrong, but search still works</td></tr>
+    <tr><td>Low</td><td>Cosmetic or minor</td><td>A typo, a button colour that doesn't match the design</td></tr>
+  </table></div>
+</section>
+
+<section class="lesson" id="lifecycle">
+  <h2>Defect Life Cycle</h2>
+  <p>New → Assigned → In progress → Ready for retest → Closed. If the retest still fails: Reopened. A bug can also be marked “Not a bug”, “Cannot reproduce” or “Deferred”.</p>
+  <div class="tw"><table>
+    <tr><th>Status</th><th>Who</th><th>What happens</th></tr>
+    <tr><td>New</td><td>QA</td><td>A new bug is reported</td></tr>
+    <tr><td>Assigned</td><td>Lead / PM</td><td>The bug is given to a developer</td></tr>
+    <tr><td>In progress</td><td>Developer</td><td>Being fixed</td></tr>
+    <tr><td>Ready for retest</td><td>Developer</td><td>The fix is in the test build</td></tr>
+    <tr><td>Closed</td><td>QA</td><td>The retest passed</td></tr>
+    <tr><td>Reopened</td><td>QA</td><td>The retest still fails, back to the developer</td></tr>
+  </table></div>
+  <details><summary>What do “Not a bug”, “Cannot reproduce” and “Deferred” mean?</summary>
+    <ul><li><b>Not a bug</b>: the system is supposed to behave that way according to the requirements.</li><li><b>Cannot reproduce</b>: the developer can't repeat the problem. Add more details about the environment and steps.</li><li><b>Deferred</b>: the bug is valid, but it will be fixed in a future release.</li></ul></details>
+</section>
+
+{cert:manual}
+
+</div>
+</div>

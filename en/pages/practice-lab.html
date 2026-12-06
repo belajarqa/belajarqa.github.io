@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-home="../" data-alt="../../pages/practice-lab">
+<head>
+<meta charset="utf-8">
+<!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}catch(e){}
+/* Bahasa: kalau pengguna pernah pilih bahasa lain, bawa ke page yang sama dalam bahasa tu */
+try{var l=JSON.parse(localStorage.getItem('bqa-lang')||'null'),a=d.getAttribute('data-alt');if(l&&a&&l!==d.lang&&!/[?&]lang=/.test(location.search))location.replace(a+location.search+location.hash)}catch(e){}})();</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TMH6JF47');</script>
+<!-- End Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};window.track=function(n,o){try{gtag("event",n,o||{})}catch(e){}};</script>
+<title>Practice Lab: QA quiz, bug report generator, test case playground | Belajar QA</title>
+<meta name="description" content="Practise real QA work: a 3-level quiz with answer explanations, a Bug Report Generator and a Test Case Playground with CSV export. Free, beginner-friendly, and also available in Bahasa Melayu.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Belajar QA">
+<meta name="theme-color" content="#7954DB">
+<link rel="canonical" href="https://belajarqa.github.io/en/pages/practice-lab">
+<link rel="alternate" hreflang="ms-MY" href="https://belajarqa.github.io/pages/practice-lab">
+<link rel="alternate" hreflang="en" href="https://belajarqa.github.io/en/pages/practice-lab">
+<link rel="alternate" hreflang="x-default" href="https://belajarqa.github.io/pages/practice-lab">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237954DB'/%3E%3Cpath d='M28 52l15 15 30-34' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Belajar QA">
+<meta property="og:title" content="Practice Lab: QA quiz, bug report generator, test case playground | Belajar QA">
+<meta property="og:description" content="Practise real QA work: a 3-level quiz with answer explanations, a Bug Report Generator and a Test Case Playground with CSV export. Free, beginner-friendly, and also available in Bahasa Melayu.">
+<meta property="og:url" content="https://belajarqa.github.io/en/pages/practice-lab">
+<meta property="og:image" content="https://belajarqa.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Practice Lab: QA quiz, bug report generator, test case playground | Belajar QA">
+<meta name="twitter:description" content="Practise real QA work: a 3-level quiz with answer explanations, a Bug Report Generator and a Test Case Playground with CSV export. Free, beginner-friendly, and also available in Bahasa Melayu.">
+<meta name="twitter:image" content="https://belajarqa.github.io/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../../css/style.css?v=eb21b7b7">
+<link rel="stylesheet" href="../../css/components.css?v=43c146a3">
+</head>
+<body data-page="practice-lab">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMH6JF47"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#kandungan">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Belajar QA, home page"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <ul><li><a href="../">Home</a></li><li><a href="../pages/start-here">Start Here</a></li><li><a href="../pages/learn">Learn</a></li><li><a href="../pages/practice-lab" aria-current="page">Practice Lab</a></li><li><a href="../pages/career">QA Career</a></li><li><a href="../pages/glossary">Glossary</a></li></ul>
+    </nav>
+    <div class="header-actions">
+      <a class="progress-pill" href="../pages/progress"><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
+      <a class="lang-switch" href="../../pages/practice-lab" hreflang="ms" lang="ms" data-lang-switch="ms" aria-label="Baca page ni dalam Bahasa Melayu" title="Baca page ni dalam Bahasa Melayu">BM</a><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="kandungan">
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../">Home</a> / Practice Lab</p>
+    <span class="eyebrow">Learn. Practise. Become a QA.</span>
+    <h1>Practice Lab</h1>
+    <p class="lead">Reading alone is not enough. Test your understanding with a quiz, write professional bug reports, and practise writing test cases for login, registration and a shopping cart.</p>
+    <div class="btn-row">
+      <a class="btn" href="#kuiz">🧪 QA Quiz</a>
+      <a class="btn ghost" href="#bug-generator">🐞 Bug Report Generator</a>
+      <a class="btn ghost" href="#playground">📋 Test Case Playground</a>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="kuiz">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Exercise 1</span>
+      <h2>QA Quiz</h2>
+      <p class="muted">24 questions in 3 levels. Pick a level, answer, and read the explanation for each answer. Score 60% to mark that level as done in your progress.</p>
+    </div>
+    <div class="quiz" id="kuizkotak" data-quiz data-quiz-src="data/quiz.json" data-quiz-level="beginner" aria-live="polite"><p class="muted">Loading quiz…</p><noscript><div class="box warn">This quiz needs JavaScript.</div></noscript></div>
+    <div data-rate="kuiz" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="section alt" id="bug-generator">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Exercise 2</span>
+      <h2>Bug Report Generator</h2>
+      <p class="muted">Fill in the form, check the preview, and copy a well-organised bug report for Jira or email. Your draft is saved in your browser.</p>
+    </div>
+    <div class="tool-grid">
+      <form class="tool" id="bug-form" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="bug-title">Bug title <span class="req" aria-hidden="true">*</span></label>
+            <input id="bug-title" name="title" type="text" required aria-describedby="err-title hint-title" maxlength="160" placeholder="Example: Pay button does not respond on Safari iPhone">
+            <span class="hint" id="hint-title">Describe the problem and where it happens, in one sentence.</span><span class="err" id="err-title"></span></div>
+          <div class="field full"><label for="bug-env">Environment <span class="req" aria-hidden="true">*</span></label>
+            <input id="bug-env" name="environment" type="text" required aria-describedby="err-environment" placeholder="Device, OS, browser, build version, server (staging/production)">
+            <span class="err" id="err-environment"></span></div>
+          <div class="field full"><label for="bug-pre">Preconditions</label>
+            <input id="bug-pre" name="preconditions" type="text" placeholder="Example: user is logged in, there are items in the cart"></div>
+          <div class="field full"><label for="bug-steps">Steps to reproduce <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-steps" name="steps" required aria-describedby="hint-steps err-steps" placeholder="One step per line"></textarea>
+            <span class="hint" id="hint-steps">One step per line. Numbers are added automatically.</span><span class="err" id="err-steps"></span></div>
+          <div class="field"><label for="bug-exp">Expected result <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-exp" name="expected" required aria-describedby="err-expected" style="min-height:72px"></textarea><span class="err" id="err-expected"></span></div>
+          <div class="field"><label for="bug-act">Actual result <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="bug-act" name="actual" required aria-describedby="err-actual" style="min-height:72px"></textarea><span class="err" id="err-actual"></span></div>
+          <div class="field"><label for="bug-sev">Severity</label>
+            <select id="bug-sev" name="severity"><option>Critical</option><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          <div class="field"><label for="bug-pri">Priority</label>
+            <select id="bug-pri" name="priority"><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          <div class="field"><label for="bug-freq">Frequency</label>
+            <input id="bug-freq" name="frequency" type="text" placeholder="Example: 5 out of 5 attempts"></div>
+          <div class="field"><label for="bug-att">Attachments</label>
+            <input id="bug-att" name="attachments" type="text" aria-describedby="hint-att" placeholder="File name or link">
+            <span class="hint" id="hint-att">Write the file name or a link. Upload the actual file in Jira.</span></div>
+        </div>
+        <p class="hint muted" style="font-size:.84rem"><span class="req">*</span> required. Do not include real customers' personal data.</p>
+        <div class="btn-row btn-grid-2">
+          <button class="btn" type="submit" id="bug-preview">Preview report</button>
+          <button class="btn soft" type="button" id="bug-copy">Copy report</button>
+          <button class="btn ghost" type="button" id="bug-sample">Fill example</button>
+          <button class="btn ghost" type="button" id="bug-reset">Reset</button>
+        </div>
+      </form>
+      <div>
+        <h3 id="bug-out-label">Preview</h3>
+        <pre class="preview empty" id="bug-output" tabindex="-1" aria-labelledby="bug-out-label" aria-live="polite">Your bug report preview will appear here once you start filling in the form.</pre>
+        <details style="margin-top:14px"><summary>Attachment tips that help developers</summary>
+          <ul><li><b>Screenshot</b> with the problem area marked.</li><li><b>Screen recording</b> for bugs that involve several steps.</li><li><b>Console log</b> and <b>network log</b> from DevTools (F12).</li><li>Remove sensitive data (passwords, IC numbers, cards) before uploading.</li></ul></details>
+        <div data-rate="bug-generator" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="playground">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Exercise 3</span>
+      <h2>Test Case Playground</h2>
+      <p class="muted">Pick an exercise, read the requirement, and write your own test cases. Mark Pass/Fail, edit, delete and export to CSV for your portfolio. Your data is saved in your browser.</p>
+    </div>
+    <div class="btn-row" style="margin-bottom:14px" role="group" aria-label="Choose an exercise">
+      <button type="button" class="chip" data-exercise="login" aria-pressed="false">🔐 Login exercise</button>
+      <button type="button" class="chip" data-exercise="register" aria-pressed="false">📝 Registration exercise</button>
+      <button type="button" class="chip" data-exercise="cart" aria-pressed="false">🛒 Shopping cart exercise</button>
+    </div>
+    <div class="exercise" id="tc-exercise" hidden aria-live="polite"></div>
+    <form class="tool" id="tc-form" novalidate>
+      <h3 id="tc-form-title" style="margin-top:0">Add test case</h3>
+      <div class="form-grid">
+        <div class="field"><label for="tc-id">Test Case ID <span class="req" aria-hidden="true">*</span></label>
+          <input id="tc-id" name="id" type="text" required maxlength="20" aria-describedby="tcerr-id"><span class="err" id="tcerr-id"></span></div>
+        <div class="field"><label for="tc-status">Status</label>
+          <select id="tc-status" name="status"><option>Not run</option><option>Pass</option><option>Fail</option><option>Blocked</option></select></div>
+        <div class="field full"><label for="tc-scenario">Test Scenario <span class="req" aria-hidden="true">*</span></label>
+          <input id="tc-scenario" name="scenario" type="text" required aria-describedby="tcerr-scenario" placeholder="Example: Log in with a wrong password"><span class="err" id="tcerr-scenario"></span></div>
+        <div class="field full"><label for="tc-pre">Preconditions</label>
+          <input id="tc-pre" name="pre" type="text" placeholder="Example: account ali@contoh.my exists"></div>
+        <div class="field"><label for="tc-steps">Test Steps <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="tc-steps" name="steps" required aria-describedby="tcerr-steps" placeholder="1. Open the login page&#10;2. …"></textarea><span class="err" id="tcerr-steps"></span></div>
+        <div class="field"><label for="tc-data">Test Data</label>
+          <textarea id="tc-data" name="data" placeholder="Example: ali@contoh.my / salah123"></textarea></div>
+        <div class="field"><label for="tc-expected">Expected Result <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="tc-expected" name="expected" required aria-describedby="tcerr-expected" style="min-height:72px"></textarea><span class="err" id="tcerr-expected"></span></div>
+        <div class="field"><label for="tc-actual">Actual Result</label>
+          <textarea id="tc-actual" name="actual" style="min-height:72px" placeholder="Fill in after running the test"></textarea></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="tc-submit">Add test case</button>
+        <button class="btn ghost" type="button" id="tc-cancel" hidden>Cancel edit</button>
+      </div>
+    </form>
+
+    <div style="margin-top:28px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <h3 style="margin:0">Your test cases</h3>
+        <div class="btn-row"><button type="button" class="btn small soft" id="tc-export">⬇ Export CSV</button><button type="button" class="btn small ghost" id="tc-clear">Delete all</button></div>
+      </div>
+      <div class="counts" id="tc-counts" aria-live="polite"></div>
+      <div class="tw tc-table-wrap"><table class="tc-table">
+        <thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col">Steps &amp; data</th><th scope="col">Expected / actual</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="tc-tbody"></tbody>
+      </table></div>
+      <div class="tc-cards" id="tc-cards"></div>
+      <div data-rate="playground" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+        <p style="margin-top:14px;max-width:340px">Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.</p>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../pages/start-here">Start Here</a></li>
+          <li><a href="../pages/fundamentals">QA Fundamentals</a></li>
+          <li><a href="../pages/manual-testing">Manual Testing</a></li>
+          <li><a href="../pages/automation">Automation Testing</a></li>
+          <li><a href="../pages/tools">QA Tools</a></li>
+          <li><a href="../pages/glossary">Glossary</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Practice &amp; career</h2>
+        <ul>
+          <li><a href="../pages/practice-lab">Practice Lab</a></li>
+          <li><a href="../pages/career">QA Career</a></li>
+          <li><a href="../pages/progress">My progress</a></li>
+          <li><a href="../pages/career#sumber">External resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About &amp; contact</h2>
+        <ul>
+          <li><a href="../#about">About Belajar QA</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Give feedback</a></li>
+          <li><a href="https://t.me/belajarqa" target="_blank" rel="noopener noreferrer">Telegram channel</a></li>
+          <li><a href="https://buymeacoffee.com/belajarqa" target="_blank" rel="noopener noreferrer">Buy us a coffee ☕</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© <span data-year>2026</span> Belajar QA. This content is general guidance only, not a job guarantee.</span>
+      <span>Your progress is saved in your browser only.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../js/main.js?v=56197ade" defer></script>
+<script src="../../js/pixel-kit.js?v=fb84ae61" defer></script>
+<script src="../../js/quiz.js?v=cf465cdd" defer></script>
+<script src="../../js/bugreport.js?v=029c7bc5" defer></script>
+<script src="../../js/playground.js?v=43187323" defer></script>
+</body>
+</html>

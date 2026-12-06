@@ -117,6 +117,8 @@ hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
 .icon-btn:hover{border-color:var(--primary)}
 .icon-btn:active{transform:scale(.95)}
 .icon-btn svg{width:20px;height:20px}
+.lang-switch{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-decoration:none;transition:border-color .15s,color .15s}
+.lang-switch:hover{border-color:var(--primary);color:var(--primary)}
 .theme-toggle .i-sun{display:none}
 :root[data-theme="dark"] .theme-toggle .i-sun{display:block}
 :root[data-theme="dark"] .theme-toggle .i-moon{display:none}
@@ -218,3 +220,6 @@ main{display:block;min-height:60vh}
   .site-header,.site-footer,.toc,.lesson-foot,.rate,.toast{display:none!important}
   .docs{display:block}
 }
+@media (max-width:400px){.header-actions{gap:6px}.lang-switch{min-width:38px;padding:0 8px}}
+@media (max-width:380px){.header-actions{gap:5px}.icon-btn{width:36px;height:36px}.lang-switch{height:36px;min-width:34px;padding:0 6px}.progress-pill{padding:6px 9px;gap:6px}}
+@media (max-width:340px){.site-header .brand>span:not(.brand-mark){display:none}}

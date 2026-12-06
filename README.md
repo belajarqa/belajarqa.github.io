@@ -23,6 +23,8 @@ js/playground.js        Test Case Playground (CSV export)
 js/glossary.js          Searchable glossary (data/glossary.json)
 js/assessment.js        Career path self-assessment
 data/                   lessons.json, quiz.json, cert-quiz.json, glossary.json
+data/en/                English copies of the data files
+en/                     English site (generated, same pages under /en/)
 assets/og-image.png     Social share image
 _src/                   Page sources + build script (not published)
 tests/                  Playwright test suite
@@ -41,6 +43,10 @@ Folders starting with `_` are not published by GitHub Pages, so `_src/` stays pr
 **Always rebuild after editing `css/` or `js/`.** The build adds `?v=<hash>` to every CSS/JS link so browsers load the new files instead of a cached copy.
 
 Quiz questions, glossary terms and the lesson list live in `data/*.json`.
+
+## English version
+
+Every BM partial in `_src/pages/<name>.html` has an English twin in `_src/pages/en/<name>.html` (no English 404). The build writes them to `en/` with `lang="en"`, hreflang links and a header switch (EN/BM). Keep ids, classes and lesson ids identical in both languages: progress and certificates are shared. Text inside scripts uses `BQA.t('BM', 'English')`; page links in scripts use `BQA.home`, and `BQA.loadJSON('data/x.json')` reads `data/en/x.json` on English pages. The switch remembers the reader's choice (`bqa-lang` in localStorage) and redirects to the same page in that language next time.
 
 ## Running the tests
 

@@ -30,6 +30,32 @@ FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2R
 
 ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
 ICON_SUN = '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+# Teks layout ikut bahasa. Page English dibina dari _src/pages/en/*.html ke folder en/.
+STR = {
+    'ms': dict(html='ms', og='ms_MY', skip='Langkau ke kandungan', home_label='Belajar QA, laman utama', menu='Menu utama',
+               theme='Tukar tema', open_menu='Buka menu', switch='EN', switch_lang='en', switch_label='Read this page in English',
+               tagline='Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.',
+               f_learn='Belajar', f_practice='Praktis &amp; kerjaya', f_about='Tentang &amp; hubungi', my_progress='Progress saya',
+               resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja kopi ☕',
+               note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja.', note2='Progress disimpan dalam browser korang sahaja.',
+               lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
+               toc_label='Isi kandungan page', toc_h='Dalam page ni'),
+    'en': dict(html='en', og='en_US', skip='Skip to content', home_label='Belajar QA, home page', menu='Main menu',
+               theme='Switch theme', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
+               tagline='Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.',
+               f_learn='Learn', f_practice='Practice &amp; career', f_about='About &amp; contact', my_progress='My progress',
+               resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Buy us a coffee ☕',
+               note1='This content is general guidance only, not a job guarantee.', note2='Your progress is saved in your browser only.',
+               lessons='lessons', open_module='Open module', cert_h='Module certificate', loading='Loading…', cert_js='Certificates need JavaScript.',
+               toc_label='Page contents', toc_h='On this page'),
+}
+
+
+def page_url(path, lang):
+    p = '' if path == 'index.html' else path.removesuffix('.html')
+    return BASE + ('en/' if lang == 'en' else '') + p
+
+
 ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
 
@@ -41,22 +67,31 @@ def asset_hash(rel):
     return _HASH[rel]
 
 
-def head(meta, root):
+def head(meta, root, lang='ms', home='', alt=None):
+    L = STR[lang]
     title = meta['title']
     desc = meta['description']
-    url = BASE + ('' if meta['path'] == 'index.html' else meta['path'].removesuffix('.html'))
+    url = page_url(meta['path'], lang)
     ld = meta.get('jsonld')
     ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots = meta.get('robots', 'index, follow, max-image-preview:large')
+    if alt:
+        ms_url, en_url = page_url(meta['path'], 'ms'), page_url(meta['path'], 'en')
+        alternates = (f'<link rel="alternate" hreflang="ms-MY" href="{ms_url}">\n<link rel="alternate" hreflang="en" href="{en_url}">\n'
+                      f'<link rel="alternate" hreflang="x-default" href="{ms_url}">')
+    else:
+        alternates = f'<link rel="alternate" hreflang="ms-MY" href="{url}">'
     return f'''<!DOCTYPE html>
-<html lang="ms" data-root="{root}">
+<html lang="{L['html']}" data-root="{root}" data-home="{home}"{f' data-alt="{alt}"' if alt else ''}>
 <head>
 <meta charset="utf-8">
 <!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){{var d=document.documentElement;d.className+=' js';try{{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}}catch(e){{}}}})();</script>
+<script>(function(){{var d=document.documentElement;d.className+=' js';try{{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}}catch(e){{}}
+/* Bahasa: kalau pengguna pernah pilih bahasa lain, bawa ke page yang sama dalam bahasa tu */
+try{{var l=JSON.parse(localStorage.getItem('bqa-lang')||'null'),a=d.getAttribute('data-alt');if(l&&a&&l!==d.lang&&!/[?&]lang=/.test(location.search))location.replace(a+location.search+location.hash)}}catch(e){{}}}})();</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
 new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
@@ -71,10 +106,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="author" content="Belajar QA">
 <meta name="theme-color" content="#7954DB">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="ms-MY" href="{url}">
+{alternates}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237954DB'/%3E%3Cpath d='M28 52l15 15 30-34' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ms_MY">
+<meta property="og:locale" content="{L['og']}">
 <meta property="og:site_name" content="Belajar QA">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -93,77 +128,81 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 '''
 
 
-def header(meta, root):
+def header(meta, root, lang='ms', home='', alt=None):
+    L = STR[lang]
     active = meta.get('nav', '')
     items = []
     for key, label, href in NAV:
         cur = ' aria-current="page"' if key == active else ''
-        items.append(f'<li><a href="{root}{href}"{cur}>{label}</a></li>')
+        items.append(f'<li><a href="{home}{href}"{cur}>{label}</a></li>')
     pcur = ' aria-current="page"' if active == 'progress' else ''
+    switch = (f'<a class="lang-switch" href="{alt}" hreflang="{L["switch_lang"]}" lang="{L["switch_lang"]}" data-lang-switch="{L["switch_lang"]}" '
+              f'aria-label="{L["switch_label"]}" title="{L["switch_label"]}">{L["switch"]}</a>') if alt else ''
     return f'''<body data-page="{meta['page']}">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMH6JF47"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<a class="skip" href="#kandungan">{L['skip']}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{root}index.html" aria-label="Belajar QA, laman utama"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
-    <nav id="site-nav" class="site-nav" aria-label="Menu utama">
+    <a class="brand" href="{home}index.html" aria-label="{L['home_label']}"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+    <nav id="site-nav" class="site-nav" aria-label="{L['menu']}">
       <ul>{''.join(items)}</ul>
     </nav>
     <div class="header-actions">
-      <a class="progress-pill" href="{root}pages/progress.html"{pcur}><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Tukar tema">{ICON_MOON}{ICON_SUN}</button>
-      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Buka menu">{ICON_MENU}</button>
+      <a class="progress-pill" href="{home}pages/progress.html"{pcur}><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
+      {switch}<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="{L['theme']}">{ICON_MOON}{ICON_SUN}</button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{L['open_menu']}">{ICON_MENU}</button>
     </div>
   </div>
 </header>
 '''
 
 
-def footer(meta, root):
+def footer(meta, root, lang='ms', home=''):
+    L = STR[lang]
     scripts = ''.join(f'\n<script src="{root}js/{s}" defer></script>' for s in meta.get('scripts', []))
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="{root}index.html"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
-        <p style="margin-top:14px;max-width:340px">Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.</p>
+        <a class="brand" href="{home}index.html"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
+        <p style="margin-top:14px;max-width:340px">{L['tagline']}</p>
       </div>
       <div>
-        <h2>Belajar</h2>
+        <h2>{L['f_learn']}</h2>
         <ul>
-          <li><a href="{root}pages/start-here.html">Start Here</a></li>
-          <li><a href="{root}pages/fundamentals.html">QA Fundamentals</a></li>
-          <li><a href="{root}pages/manual-testing.html">Manual Testing</a></li>
-          <li><a href="{root}pages/automation.html">Automation Testing</a></li>
-          <li><a href="{root}pages/tools.html">QA Tools</a></li>
-          <li><a href="{root}pages/glossary.html">Glossary</a></li>
+          <li><a href="{home}pages/start-here.html">Start Here</a></li>
+          <li><a href="{home}pages/fundamentals.html">QA Fundamentals</a></li>
+          <li><a href="{home}pages/manual-testing.html">Manual Testing</a></li>
+          <li><a href="{home}pages/automation.html">Automation Testing</a></li>
+          <li><a href="{home}pages/tools.html">QA Tools</a></li>
+          <li><a href="{home}pages/glossary.html">Glossary</a></li>
         </ul>
       </div>
       <div>
-        <h2>Praktis &amp; kerjaya</h2>
+        <h2>{L['f_practice']}</h2>
         <ul>
-          <li><a href="{root}pages/practice-lab.html">Practice Lab</a></li>
-          <li><a href="{root}pages/career.html">QA Career</a></li>
-          <li><a href="{root}pages/progress.html">Progress saya</a></li>
-          <li><a href="{root}pages/career.html#sumber">Resources luar</a></li>
+          <li><a href="{home}pages/practice-lab.html">Practice Lab</a></li>
+          <li><a href="{home}pages/career.html">QA Career</a></li>
+          <li><a href="{home}pages/progress.html">{L['my_progress']}</a></li>
+          <li><a href="{home}pages/career.html#sumber">{L['resources']}</a></li>
         </ul>
       </div>
       <div>
-        <h2>Tentang &amp; hubungi</h2>
+        <h2>{L['f_about']}</h2>
         <ul>
-          <li><a href="{root}index.html#about">Tentang Belajar QA</a></li>
-          <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">Bagi feedback</a></li>
-          <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">Channel Telegram</a></li>
-          <li><a href="{COFFEE}" target="_blank" rel="noopener noreferrer">Belanja kopi ☕</a></li>
+          <li><a href="{home}index.html#about">{L['about']}</a></li>
+          <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{L['feedback']}</a></li>
+          <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">{L['telegram']}</a></li>
+          <li><a href="{COFFEE}" target="_blank" rel="noopener noreferrer">{L['coffee']}</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-note">
-      <span>© <span data-year>2026</span> Belajar QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja.</span>
-      <span>Progress disimpan dalam browser korang sahaja.</span>
+      <span>© <span data-year>2026</span> Belajar QA. {L['note1']}</span>
+      <span>{L['note2']}</span>
     </div>
   </div>
 </footer>
@@ -173,56 +212,72 @@ def footer(meta, root):
 '''
 
 
+def build_page(src, lang):
+    L = STR[lang]
+    text = src.read_text(encoding='utf-8')
+    m = re.match(r'\s*<!--meta\s*(\{.*?\})\s*-->\s*', text, re.S)
+    if not m:
+        raise SystemExit(f'{src}: missing <!--meta {{...}} --> block')
+    meta = json.loads(m.group(1))
+    body = text[m.end():]
+    deep = meta['path'].startswith('pages/')
+    # root = akar aset (css/js/data, sentiasa di akar repo); home = akar link page ikut bahasa
+    if lang == 'en':
+        root, home = ('../../' if deep else '../'), ('../' if deep else '')
+        has_pair = (HERE / 'pages' / src.name).exists()
+        alt = ('../../' + meta['path'] if deep else '../') if has_pair else None
+    else:
+        root = home = meta.get('root', '../' if deep else '')
+        has_pair = (HERE / 'pages' / 'en' / src.name).exists()
+        alt = ((('../en/' if deep else 'en/') + (meta['path'] if deep else '')) if has_pair else None)
+    if '{modules}' in body:
+        meta_l = json.loads((SITE / 'data' / ('en/' if lang == 'en' else '') / 'lessons.json').read_text(encoding='utf-8'))
+        cards = []
+        for m in meta_l['modules']:
+            lis = ''.join(f'<li><a href="{home}{m["page"]}#{l["id"]}">{html.escape(l["title"])}</a></li>' for l in m['lessons'])
+            cards.append(f'<div class="card mod-card reveal"><div class="icon" aria-hidden="true">{m["icon"]}</div>'
+                         f'<h2 style="font-size:1.25rem"><a href="{home}{m["page"]}" style="color:inherit;text-decoration:none">{html.escape(m["title"])}</a></h2>'
+                         f'<p>{html.escape(m["desc"])}</p><p class="muted" style="font-size:.86rem;margin:0 0 6px" data-module-progress="{m["id"]}">{len(m["lessons"])} {L["lessons"]}</p>'
+                         f'<ol style="margin:0 0 14px;padding-left:1.2em;font-size:.95rem">{lis}</ol>'
+                         f'<a class="btn small soft" href="{home}{m["page"]}">{L["open_module"]} <span class="arr" aria-hidden="true">→</span></a></div>')
+        body = body.replace('{modules}', '\n'.join(cards))
+    for mid in re.findall(r'\{cert:([a-z]+)\}', body):
+        body = body.replace('{cert:' + mid + '}',
+            f'<section class="cert-box" id="sijil" data-cert="{mid}" aria-labelledby="sijil-h">'
+            f'<h2 id="sijil-h"><span aria-hidden="true">🎓</span> {L["cert_h"]}</h2>'
+            f'<div data-cert-body><p class="muted">{L["loading"]}</p>'
+            f'<noscript><div class="box warn">{L["cert_js"]}</div></noscript></div></section>')
+    if '{toc}' in body:
+        items = re.findall(r'<section class="lesson[^"]*" id="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>', body, re.S)
+        lis = ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}<span class="tick" aria-hidden="true">✓</span></a></li>' for i, t in items)
+        toc = f'<nav class="toc" aria-label="{L["toc_label"]}"><h2>{L["toc_h"]}</h2><ol>{lis}</ol></nav>'
+        body = body.replace('{toc}', toc)
+    page = (head(meta, root, lang, home, alt) + header(meta, root, lang, home, alt) + '<main id="kandungan">\n'
+            + body.replace('{root}', home) + '</main>\n' + footer(meta, root, lang, home))
+    # Link Home ke folder (bukan index.html) supaya URL bersih: belajarqa.github.io/ atau /en/
+    page = page.replace(f'href="{home}index.html', f'href="{home or "./"}')
+    # Cache-busting: ?v=<hash isi fail> supaya browser ambil CSS/JS baru lepas setiap update
+    page = re.sub(r'((?:href|src)="[^"]*?((?:css|js)/[a-z0-9-]+\.(?:css|js)))"',
+                  lambda m: f'{m.group(1)}?v={asset_hash(m.group(2))}"', page)
+    # URL bersih tanpa .html: GitHub Pages serve pages/learn.html untuk /pages/learn
+    page = re.sub(r'(pages/[a-z0-9-]+)\.html', r'\1', page)
+    rel = ('en/' if lang == 'en' else '') + meta['path']
+    dest = SITE / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(page, encoding='utf-8')
+    return rel
+
+
 def build():
-    out = []
-    for src in sorted((HERE / 'pages').glob('*.html')):
-        text = src.read_text(encoding='utf-8')
-        m = re.match(r'\s*<!--meta\s*(\{.*?\})\s*-->\s*', text, re.S)
-        if not m:
-            raise SystemExit(f'{src.name}: missing <!--meta {{...}} --> block')
-        meta = json.loads(m.group(1))
-        body = text[m.end():]
-        root = meta.get('root', '../' if meta['path'].startswith('pages/') else '')
-        if '{modules}' in body:
-            meta_l = json.loads((SITE / 'data' / 'lessons.json').read_text(encoding='utf-8'))
-            cards = []
-            for m in meta_l['modules']:
-                lis = ''.join(f'<li><a href="{root}{m["page"]}#{l["id"]}">{html.escape(l["title"])}</a></li>' for l in m['lessons'])
-                cards.append(f'<div class="card mod-card reveal"><div class="icon" aria-hidden="true">{m["icon"]}</div>'
-                             f'<h2 style="font-size:1.25rem"><a href="{root}{m["page"]}" style="color:inherit;text-decoration:none">{html.escape(m["title"])}</a></h2>'
-                             f'<p>{html.escape(m["desc"])}</p><p class="muted" style="font-size:.86rem;margin:0 0 6px" data-module-progress="{m["id"]}">{len(m["lessons"])} pelajaran</p>'
-                             f'<ol style="margin:0 0 14px;padding-left:1.2em;font-size:.95rem">{lis}</ol>'
-                             f'<a class="btn small soft" href="{root}{m["page"]}">Buka modul <span class="arr" aria-hidden="true">→</span></a></div>')
-            body = body.replace('{modules}', '\n'.join(cards))
-        for mid in re.findall(r'\{cert:([a-z]+)\}', body):
-            body = body.replace('{cert:' + mid + '}',
-                f'<section class="cert-box" id="sijil" data-cert="{mid}" aria-labelledby="sijil-h">'
-                f'<h2 id="sijil-h"><span aria-hidden="true">🎓</span> Sijil modul</h2>'
-                f'<div data-cert-body><p class="muted">Memuatkan…</p>'
-                f'<noscript><div class="box warn">Sijil perlukan JavaScript.</div></noscript></div></section>')
-        if '{toc}' in body:
-            items = re.findall(r'<section class="lesson[^"]*" id="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>', body, re.S)
-            lis = ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}<span class="tick" aria-hidden="true">✓</span></a></li>' for i, t in items)
-            toc = f'<nav class="toc" aria-label="Isi kandungan page"><h2>Dalam page ni</h2><ol>{lis}</ol></nav>'
-            body = body.replace('{toc}', toc)
-        page = head(meta, root) + header(meta, root) + '<main id="kandungan">\n' + body.replace('{root}', root) + '</main>\n' + footer(meta, root)
-        # Link Home ke root folder (bukan index.html) supaya URL bersih: belajarqa.github.io/
-        page = page.replace(f'href="{root}index.html', f'href="{root or "./"}')
-        # Cache-busting: ?v=<hash isi fail> supaya browser ambil CSS/JS baru lepas setiap update
-        page = re.sub(r'((?:href|src)="[^"]*?((?:css|js)/[a-z0-9-]+\.(?:css|js)))"',
-                      lambda m: f'{m.group(1)}?v={asset_hash(m.group(2))}"', page)
-        # URL bersih tanpa .html: GitHub Pages serve pages/learn.html untuk /pages/learn
-        page = re.sub(r'(pages/[a-z0-9-]+)\.html', r'\1', page)
-        dest = SITE / meta['path']
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(page, encoding='utf-8')
-        out.append(meta['path'])
+    out = [build_page(src, 'ms') for src in sorted((HERE / 'pages').glob('*.html'))]
+    out += [build_page(src, 'en') for src in sorted((HERE / 'pages' / 'en').glob('*.html'))]
     # sitemap
-    urls = [p for p in out if p != '404.html']
+    urls = [p for p in out if not p.endswith('404.html')]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for p in sorted(urls, key=lambda x: (x != 'index.html', x)):
-        loc = BASE + ('' if p == 'index.html' else p.removesuffix('.html'))
-        pr = '1.0' if p == 'index.html' else '0.8'
+    for p in sorted(urls, key=lambda x: (x.startswith('en/'), x != 'index.html', x)):
+        lang = 'en' if p.startswith('en/') else 'ms'
+        loc = page_url(p[3:] if lang == 'en' else p, lang)
+        pr = '1.0' if p in ('index.html', 'en/index.html') else '0.8'
         sm.append(f'  <url><loc>{loc}</loc><changefreq>monthly</changefreq><priority>{pr}</priority></url>')
     sm.append('</urlset>')
     (SITE / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')

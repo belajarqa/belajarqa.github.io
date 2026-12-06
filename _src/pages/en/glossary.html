@@ -1,0 +1,28 @@
+<!--meta {"path":"pages/glossary.html","page":"glossary","nav":"glossary","scripts":["glossary.js"],
+"title":"QA Glossary: software testing terms explained | Belajar QA",
+"description":"A dictionary of QA and software testing terms with practical examples. Search by keyword, A–Z letter or category."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Glossary</p>
+    <span class="eyebrow">QA dictionary</span>
+    <h1>QA Glossary</h1>
+    <p class="lead">The terms you will hear at work, in class and in QA interviews, explained in plain language with real examples.</p>
+  </div>
+</div>
+<section class="section tight" id="glosari">
+  <div class="wrap">
+    <div class="tool">
+      <label for="cari" class="label">Search terms</label>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <input id="cari" type="search" placeholder="Search a term, e.g. regression" autocomplete="off" aria-describedby="gl-count">
+        <button type="button" class="btn ghost small" id="gl-clear">Reset</button>
+      </div>
+      <div class="az" id="gl-az" role="group" aria-label="Filter by letter"></div>
+      <div class="chips" id="gl-cats" role="group" aria-label="Filter by category"></div>
+      <p class="gl-count" id="gl-count" aria-live="polite"></p>
+    </div>
+    <div class="gl-list" id="gl"><p class="muted">Loading glossary…</p></div>
+    <p id="kosong" hidden>No matching term found. Try a different keyword.</p>
+    <div data-rate="glosari" style="margin-top:24px"></div>
+  </div>
+</section>

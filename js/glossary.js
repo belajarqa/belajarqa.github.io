@@ -13,14 +13,14 @@
     var state = { q: '', letter: '', cat: '' }, terms = [], tTrack;
 
     BQA.loadJSON('data/glossary.json').then(function (data) {
-      terms = data.terms.slice().sort(function (a, b) { return a.term.localeCompare(b.term, 'ms'); });
+      terms = data.terms.slice().sort(function (a, b) { return a.term.localeCompare(b.term, BQA.lang); });
       var letters = {};
       terms.forEach(function (t) { letters[letterOf(t.term)] = true; });
-      azBox.innerHTML = '<button type="button" data-letter="" aria-pressed="true">Semua</button>' +
+      azBox.innerHTML = '<button type="button" data-letter="" aria-pressed="true">' + BQA.t('Semua', 'All') + '</button>' +
         'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (L) {
-          return '<button type="button" data-letter="' + L + '" aria-pressed="false"' + (letters[L] ? '' : ' disabled') + ' aria-label="Istilah bermula ' + L + '">' + L + '</button>';
+          return '<button type="button" data-letter="' + L + '" aria-pressed="false"' + (letters[L] ? '' : ' disabled') + ' aria-label="' + BQA.t('Istilah bermula ' + L, 'Terms starting with ' + L) + '">' + L + '</button>';
         }).join('');
-      catBox.innerHTML = '<button type="button" class="chip" data-cat="" aria-pressed="true">Semua kategori</button>' +
+      catBox.innerHTML = '<button type="button" class="chip" data-cat="" aria-pressed="true">' + BQA.t('Semua kategori', 'All categories') + '</button>' +
         data.categories.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '</button>'; }).join('');
       var params = new URLSearchParams(location.search);
       if (params.get('q')) { input.value = params.get('q'); state.q = params.get('q'); }
@@ -37,10 +37,10 @@
       });
       list.innerHTML = shown.map(function (t) {
         return '<article class="gl-item"><h3><span>' + esc(t.term) + '</span><span class="tag">' + esc(t.cat) + '</span></h3>' +
-          '<p>' + esc(t.def) + '</p>' + (t.ex ? '<p class="ex"><b>Contoh:</b> ' + esc(t.ex) + '</p>' : '') + '</article>';
+          '<p>' + esc(t.def) + '</p>' + (t.ex ? '<p class="ex"><b>' + BQA.t('Contoh:', 'Example:') + '</b> ' + esc(t.ex) + '</p>' : '') + '</article>';
       }).join('');
       empty.hidden = shown.length > 0;
-      count.textContent = shown.length === terms.length ? terms.length + ' istilah' : shown.length + ' daripada ' + terms.length + ' istilah';
+      count.textContent = shown.length === terms.length ? BQA.t(terms.length + ' istilah', terms.length + ' terms') : BQA.t(shown.length + ' daripada ' + terms.length + ' istilah', shown.length + ' of ' + terms.length + ' terms');
       azBox.querySelectorAll('[data-letter]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-letter') === state.letter ? 'true' : 'false'); });
       catBox.querySelectorAll('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === state.cat ? 'true' : 'false'); });
     }
