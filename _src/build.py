@@ -25,7 +25,7 @@ NAV = [
     ('glossary', 'Glossary', 'pages/glossary.html'),
 ]
 COFFEE = 'https://buymeacoffee.com/belajarqa'
-TELEGRAM = 'https://t.me/PrinceQASharing'
+TELEGRAM = 'https://t.me/belajarqa'
 FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform'
 
 ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
