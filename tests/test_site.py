@@ -368,7 +368,7 @@ def test_12c_module_certificate_flow(page, data):
     # LinkedIn share: panel with post text; "Buka LinkedIn" downloads, copies and opens the post box
     page.locator('#sijil [data-cert-share]').click()
     post = page.locator('#sijil [data-cert-post]')
-    expect(post).to_have_value(re.compile(r'modul QA Tools di Belajar QA.*Skor kuiz sijil: 100%.*https://belajarqa.github.io', re.S))
+    expect(post).to_have_value(re.compile(r'modul QA Tools di Belajar QA.*Skor kuiz sijil: 100%.*https://belajarqa.github.io/\?utm_source=linkedin_cert', re.S))
     # post language can be switched on its own
     page.locator('#sijil [data-post-lang="en"]').click()
     expect(post).to_have_value(re.compile(r'^I just completed the QA Tools module on Belajar QA.*Certificate quiz score: 100%', re.S))

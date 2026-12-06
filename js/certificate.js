@@ -24,7 +24,7 @@
       post: function (title, sc, all) {
         return (all ? 'Alhamdulillah, saya dah lengkapkan semua modul program ' + title + ' 🎓'
                     : 'Saya baru siapkan modul ' + title + ' di Belajar QA 🎓') +
-          '\n\nSkor kuiz sijil: ' + sc + '%.\n\nBelajar software testing dari kosong dalam Bahasa Melayu, percuma: https://belajarqa.github.io' +
+          '\n\nSkor kuiz sijil: ' + sc + '%.\n\nBelajar software testing dari kosong dalam Bahasa Melayu, percuma: https://belajarqa.github.io/?utm_source=linkedin_cert' +
           '\n\n#QA #SoftwareTesting #BelajarQA #QATester';
       }
     },
@@ -39,7 +39,7 @@
       post: function (title, sc, all) {
         return (all ? 'I have completed all modules of the ' + title + ' program 🎓'
                     : 'I just completed the ' + title + ' module on Belajar QA 🎓') +
-          '\n\nCertificate quiz score: ' + sc + '%.\n\nLearn software testing from zero in Bahasa Melayu, for free: https://belajarqa.github.io' +
+          '\n\nCertificate quiz score: ' + sc + '%.\n\nLearn software testing from zero in Bahasa Melayu, for free: https://belajarqa.github.io/?utm_source=linkedin_cert' +
           '\n\n#QA #SoftwareTesting #BelajarQA #QATester';
       }
     }
@@ -288,7 +288,7 @@
         out.querySelector('[data-cert-li]').href = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME' +
           '&name=' + encodeURIComponent(title) + '&organizationName=' + encodeURIComponent('Belajar QA') +
           '&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
-          '&certUrl=' + encodeURIComponent('https://belajarqa.github.io/') + '&certId=' + encodeURIComponent(code);
+          '&certUrl=' + encodeURIComponent('https://belajarqa.github.io/?utm_source=linkedin_profile') + '&certId=' + encodeURIComponent(code);
         out.querySelector('[data-cert-print]').onclick = function () { printImage(url); BQA.track('cert_print', { module: self.id }); };
         self.bindShare(out, { url: url, file: dl.download, lang: lang, text: function (pl) {
           var t = self.id === 'all' ? T[pl].final : title;
