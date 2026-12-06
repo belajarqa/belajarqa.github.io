@@ -610,6 +610,7 @@ def test_20d_mobile_menu_language_choice(browser, base_url):
     pg = ctx.new_page()
     pg.goto('pages/learn')
     expect(pg.locator('.lang-seg a[data-lang-switch="en"]')).to_be_visible()
+    expect(pg.locator('.lang-seg .is-cur')).to_be_visible()   # BM | EN kekal penuh di telefon
     pg.locator('.nav-toggle').click()
     row = pg.locator('.nav-lang')
     expect(row).to_be_visible()
