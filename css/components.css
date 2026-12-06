@@ -152,7 +152,7 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 
 /* Roadmap timeline */
 .timeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;counter-reset:stage}
-.timeline li{margin:0;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px 16px;box-shadow:var(--shadow-sm)}
+.timeline li{margin:0;position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px 16px;box-shadow:var(--shadow-sm)}
 .timeline li::before{counter-increment:stage;content:counter(stage);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--primary);font:800 .95rem var(--font-head);margin-bottom:12px}
 .timeline li.done::before{content:"✓";background:var(--ok);color:#fff}
 .timeline li.doing::before{background:var(--primary);color:var(--on-primary)}
