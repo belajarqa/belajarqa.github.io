@@ -620,3 +620,20 @@ def test_20d_mobile_menu_language_choice(browser, base_url):
     pg.locator('.nav-toggle').click()
     expect(pg.locator('.nav-lang .is-cur')).to_have_text('English')
     ctx.close()
+
+
+# ---------- 21. Short promo links ----------
+@pytest.mark.parametrize('slug,src', [('threads', 'threads'), ('fb', 'fb_page'), ('fbgroup', 'fb_group'), ('wa', 'wa_group'), ('ig', 'ig_story'), ('li', 'linkedin')])
+def test_21_short_links_redirect_with_utm(page, slug, src):
+    page.goto(slug)
+    page.wait_for_url(re.compile(r'/\?utm_source=' + src + '$'))
+    expect(page.locator('html')).to_have_attribute('lang', 'ms')
+    assert page.errors == []
+
+
+def test_21b_short_link_respects_english_choice(page):
+    page.goto('en/')
+    page.evaluate("localStorage.setItem('bqa-lang', JSON.stringify('en'))")
+    page.goto('threads')
+    page.wait_for_url(re.compile(r'/en/\?utm_source=threads$'))
+    assert page.errors == []

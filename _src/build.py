@@ -282,6 +282,40 @@ def build_page(src, lang):
     return rel
 
 
+# Link pendek untuk promosi: belajarqa.github.io/threads → /?utm_source=threads (Google Analytics nampak sumbernya)
+SHORT = {'threads': 'threads', 'fb': 'fb_page', 'fbgroup': 'fb_group', 'wa': 'wa_group', 'ig': 'ig_story', 'li': 'linkedin'}
+
+
+def build_short_links():
+    title = 'Belajar QA: Dari Zero ke QA Hero'
+    desc = 'Belajar software testing percuma: latihan test case, bug report, kuiz dan sijil setiap modul.'
+    for slug, src in SHORT.items():
+        to = f'/?utm_source={src}'
+        page = f'''<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<link rel="canonical" href="{BASE}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Belajar QA">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{BASE}">
+<meta property="og:image" content="{BASE}assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0;url={to}">
+<script>location.replace('{to}' + location.hash);</script>
+</head>
+<body><p><a href="{to}">Belajar QA</a></p></body>
+</html>
+'''
+        d = SITE / slug
+        d.mkdir(exist_ok=True)
+        (d / 'index.html').write_text(page, encoding='utf-8')
+
+
 def build():
     out = [build_page(src, 'ms') for src in sorted((HERE / 'pages').glob('*.html'))]
     out += [build_page(src, 'en') for src in sorted((HERE / 'pages' / 'en').glob('*.html'))]
@@ -295,7 +329,8 @@ def build():
         sm.append(f'  <url><loc>{loc}</loc><changefreq>monthly</changefreq><priority>{pr}</priority></url>')
     sm.append('</urlset>')
     (SITE / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
-    print('built:', ', '.join(out))
+    build_short_links()
+    print('built:', ', '.join(out), '+ short links:', ', '.join('/' + k for k in SHORT))
 
 
 if __name__ == '__main__':
