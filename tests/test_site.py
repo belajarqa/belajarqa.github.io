@@ -3,10 +3,10 @@
 Run:  pip install playwright pytest && python -m pytest tests -v
 (Uses installed Google Chrome; BQA_BROWSER=chromium for bundled Chromium after `playwright install chromium`.)
 """
-import csv, io, re, urllib.parse
+import csv, html, io, json, re, urllib.parse
 import pytest
 from playwright.sync_api import expect
-from conftest import PAGES, make_context
+from conftest import PAGES, SITE, make_context
 
 
 # ---------- 1. Homepage rendering ----------
@@ -789,3 +789,63 @@ def test_25c_counter_down_shows_no_signal(page):
     expect(tv).to_have_class(re.compile(r'is-off'))
     expect(tv.locator('.tv-count')).to_contain_text('Kaunter tengah rehat')
     assert page.evaluate('localStorage.getItem("bqa-visit")') is None   # cuba kira lagi lawatan depan
+
+
+# ---------- 26. Belanja Ayam Gepuk ----------
+@pytest.mark.parametrize('path', ['pages/sokong.html', 'en/pages/sokong.html'])
+def test_26_ayam_gepuk_page_picker(page, path):
+    page.goto(path)
+    expect(page.locator('.ayam-art svg')).to_be_visible()
+    card = page.locator('[data-ayam]')
+    pay = card.locator('[data-pay]')
+    # Pautan toyyibPay sebenar (AYAM dalam _src/build.py)
+    expect(pay).to_have_attribute('href', 'https://toyyibpay.com/belajarqa-1set')
+    expect(card.locator('.ayam-methods')).to_be_visible()
+    card.locator('[data-sets="5"]').click()
+    expect(card.locator('[data-total]')).to_have_text('RM50')
+    expect(pay).to_have_attribute('href', 'https://toyyibpay.com/belajarqa-5set')
+    expect(card.locator('[data-sets="5"]')).to_have_attribute('aria-pressed', 'true')
+    expect(card.locator('[data-sets="1"]')).to_have_attribute('aria-pressed', 'false')
+    card.locator('[data-sets="custom"]').click()
+    expect(pay).to_have_attribute('href', 'https://toyyibpay.com/belajarqa-ayamgepuk')
+    assert page.errors == []
+
+
+def test_26b_ayam_gepuk_local_links_and_tracking(page):
+    page.goto('pages/sokong.html')
+    # Ganti config dengan pautan ujian (termasuk satu pilihan kosong) (ayam.js baca config masa load)
+    cfg = '{"price": 10, "links": {"1": "https://pay.example.test/1", "2": "", "5": "https://pay.example.test/5", "custom": "https://pay.example.test/any"}}'
+    page.route('**/pages/sokong.html', lambda r: r.fulfill(
+        body=open(SITE / 'pages/sokong.html', encoding='utf-8').read().replace(
+            re.search(r'data-ayam="([^"]*)"', open(SITE / 'pages/sokong.html', encoding='utf-8').read()).group(1), html.escape(cfg, quote=True)),
+        content_type='text/html'))
+    page.reload()
+    page.evaluate("window.__ev = []; window.track = (n, p) => window.__ev.push([n, p])")
+    card = page.locator('[data-ayam]')
+    pay = card.locator('[data-pay]')
+    expect(card.locator('.ayam-methods')).to_be_visible()
+    expect(pay).to_have_attribute('href', 'https://pay.example.test/1')
+    expect(pay).to_contain_text('RM10')
+    card.locator('[data-sets="2"]').click()          # pautan 2 set belum ada
+    expect(pay).to_have_attribute('aria-disabled', 'true')
+    card.locator('[data-sets="custom"]').click()
+    expect(pay).to_have_attribute('href', 'https://pay.example.test/any')
+    card.locator('[data-sets="5"]').click()
+    expect(pay).to_have_attribute('href', 'https://pay.example.test/5')
+    page.context.route('https://pay.example.test/**', lambda r: r.fulfill(body='ok'))
+    with page.context.expect_page() as newp:
+        pay.click()
+    newp.value.close()
+    ev = [e for e in page.evaluate('window.__ev') if e[0] == 'donate_click']
+    assert ev == [['donate_click', {'sets': '5', 'amount': 50, 'via': 'local'}]]
+
+
+def test_26c_ayam_gepuk_thank_you_and_home_card(page):
+    page.goto('pages/sokong.html?terima=1')
+    expect(page.locator('[data-ayam-thanks]')).to_be_visible()
+    page.goto('index.html')
+    card = page.locator('#sokong')
+    expect(card.locator('.ayam-mini svg')).to_be_attached()
+    card.locator('a.btn').click()
+    page.wait_for_url(re.compile(r'/pages/sokong'))
+    assert page.errors == []

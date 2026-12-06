@@ -25,6 +25,10 @@ NAV = [
     ('glossary', 'Glossary', 'pages/glossary.html'),
 ]
 COFFEE = 'https://buymeacoffee.com/belajarqa'
+# Belanja Ayam Gepuk (pages/sokong). Tampal pautan bayaran dari toyyibPay di 'links':
+#   '1', '2', '5' = pautan jumlah tetap (1, 2, 5 set); 'custom' = pautan jumlah terbuka.
+# Selagi semua kosong, butang guna Buy Me a Coffee (COFFEE).
+AYAM = {'price': 10, 'links': {'1': 'https://toyyibpay.com/belajarqa-1set', '2': 'https://toyyibpay.com/belajarqa-2set', '5': 'https://toyyibpay.com/belajarqa-5set', 'custom': 'https://toyyibpay.com/belajarqa-ayamgepuk'}}
 TELEGRAM = 'https://t.me/belajarqa'
 FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform'
 
@@ -36,7 +40,7 @@ STR = {
                theme='Tukar tema', open_menu='Buka menu', switch='EN', switch_lang='en', switch_label='Read this page in English',
                tagline='Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.',
                f_learn='Belajar', f_practice='Praktis &amp; kerjaya', f_about='Tentang &amp; hubungi', my_progress='Progress saya',
-               resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja kopi ☕',
+               resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja Ayam Gepuk 🍗',
                note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja.', note2='Progress disimpan dalam browser korang sahaja.',
                privacy='<b>Privasi:</b> Website ni guna Google Analytics (termasuk Google signals) untuk tahu berapa ramai pelawat, dari mana mereka datang dan anggaran umur, jantina dan minat secara kasar. Kaunter pelawat di homepage guna Abacus (abacus.jasoncameron.dev), yang kira sekali bagi setiap browser. Kami tak kumpul nama, email atau maklumat peribadi korang. <a href="https://policies.google.com/technologies/partner-sites?hl=ms" target="_blank" rel="noopener noreferrer">Cara Google guna data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=ms" target="_blank" rel="noopener noreferrer">Tak nak dijejak</a>',
                lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
@@ -45,7 +49,7 @@ STR = {
                theme='Switch theme', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
                tagline='Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.',
                f_learn='Learn', f_practice='Practice &amp; career', f_about='About &amp; contact', my_progress='My progress',
-               resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Buy us a coffee ☕',
+               resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Treat us to Ayam Gepuk 🍗',
                note1='This content is general guidance only, not a job guarantee.', note2='Your progress is saved in your browser only.',
                privacy='<b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. We do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a>',
                lessons='lessons', open_module='Open module', cert_h='Module certificate', loading='Loading…', cert_js='Certificates need JavaScript.',
@@ -219,7 +223,7 @@ def footer(meta, root, lang='ms', home=''):
           <li><a href="{home}index.html#ebook">{L['ebook']}</a></li>
           <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{L['feedback']}</a></li>
           <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">{L['telegram']}</a></li>
-          <li><a href="{COFFEE}" target="_blank" rel="noopener noreferrer">{L['coffee']}</a></li>
+          <li><a href="{home}pages/sokong.html">{L['coffee']}</a></li>
           <li><button type="button" class="linklike" data-install hidden><span aria-hidden="true">📲</span> {L['install']}</button></li>
         </ul>
       </div>
@@ -277,6 +281,10 @@ def build_page(src, lang):
         lis = ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}<span class="tick" aria-hidden="true">✓</span></a></li>' for i, t in items)
         toc = f'<nav class="toc" aria-label="{L["toc_label"]}"><h2>{L["toc_h"]}</h2><ol>{lis}</ol></nav>'
         body = body.replace('{toc}', toc)
+    if '{ayam' in body:
+        p = AYAM['price']
+        body = (body.replace('{ayam}', html.escape(json.dumps(AYAM), quote=True))
+                .replace('{ayam:price1}', str(p)).replace('{ayam:price2}', str(p * 2)).replace('{ayam:price5}', str(p * 5)))
     page = (head(meta, root, lang, home, alt) + header(meta, root, lang, home, alt) + '<main id="kandungan">\n'
             + body.replace('{root}', home).replace('{asset}', root) + '</main>\n' + footer(meta, root, lang, home))
     # Link Home ke folder (bukan index.html) supaya URL bersih: belajarqa.github.io/ atau /en/

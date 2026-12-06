@@ -1,0 +1,38 @@
+<!--meta {"path":"pages/sokong.html","page":"sokong","nav":"","scripts":["pixel-kit.js","ayam.js"],
+"title":"Treat us to Ayam Gepuk | Support Belajar QA",
+"description":"Belajar QA is free for everyone. If it helps you, treat us to a set of ayam gepuk. Voluntary, never required."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Support</p>
+    <span class="eyebrow">Support Belajar QA</span>
+    <h1>Treat us to Ayam Gepuk 🍗</h1>
+    <p class="lead">Belajar QA stays free for everyone. If it helps you, treat us to a set of ayam gepuk (Malaysian smashed fried chicken). Voluntary, never required.</p>
+  </div>
+</div>
+<section class="section tight">
+  <div class="wrap">
+    <div class="box tip ayam-thanks" data-ayam-thanks hidden role="status">
+      <h2>Thank you! 🍗🎉</h2>
+      <p>The ayam gepuk has arrived. Your support helps us write new lessons, update the ebook and add more practice. Happy learning!</p>
+    </div>
+  </div>
+  <div class="wrap ayam-grid">
+    <div class="ayam-plate">
+      <div class="ayam-art" data-ayam-art></div>
+      <p class="ayam-menu"><b>1 set</b> = rice, smashed fried chicken, sambal, cucumber and tempeh</p>
+    </div>
+    <div class="card ayam-card" data-ayam="{ayam}" data-fallback="https://buymeacoffee.com/belajarqa">
+      <h2>How many sets?</h2>
+      <div class="ayam-opts" role="group" aria-label="Number of sets">
+        <button type="button" class="ayam-opt" data-sets="1" aria-pressed="true"><span aria-hidden="true">🍗</span><b>1 set</b><small>RM{ayam:price1}</small></button>
+        <button type="button" class="ayam-opt" data-sets="2" aria-pressed="false"><span aria-hidden="true">🍗🍗</span><b>2 sets</b><small>RM{ayam:price2}</small></button>
+        <button type="button" class="ayam-opt" data-sets="5" aria-pressed="false"><span aria-hidden="true">🍗🍗🍗</span><b>5 sets</b><small>RM{ayam:price5}</small></button>
+        <button type="button" class="ayam-opt" data-sets="custom" aria-pressed="false"><span aria-hidden="true">✍️</span><b>Other</b><small>Your choice</small></button>
+      </div>
+      <p class="ayam-total">Total: <b data-total>RM{ayam:price1}</b></p>
+      <a class="btn ayam-pay" data-pay href="#" target="_blank" rel="noopener noreferrer"><span data-pay-label>Treat us RM{ayam:price1}</span> <span class="arr" aria-hidden="true">→</span></a>
+      <p class="ayam-note" data-pay-note aria-live="polite"></p>
+      <p class="ayam-methods" aria-label="Payment methods">FPX (online banking) · DuitNow QR (Touch 'n Go, GrabPay, ShopeePay, bank apps)</p>
+    </div>
+  </div>
+</section>
