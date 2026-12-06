@@ -46,7 +46,7 @@
 
   /* ---------- Toast ---------- */
   var toastEl, toastT;
-  BQA.toast = function (msg) {
+  BQA.toast = function (msg, ms) {
     if (!toastEl) {
       toastEl = doc.createElement('div');
       toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
@@ -55,7 +55,7 @@
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastT);
-    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 2400);
   };
 
   /* ---------- Salin ke clipboard (dengan fallback) ---------- */
@@ -331,6 +331,35 @@
     if (location.hash) { e.preventDefault(); location.href = a.href.split('#')[0] + location.hash; }
   });
 
+  /* ---------- App (PWA): offline + butang "Pasang app" ---------- */
+  function initApp() {
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register(BQA.root + 'sw.js').catch(function (e) { if (window.console) console.warn('[BelajarQA] SW', e); });
+    }
+    if (standalone) return;                       // dah dipasang: tak perlu butang
+    var btns = doc.querySelectorAll('[data-install]'), deferred = null;
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    function show() { btns.forEach(function (b) { b.hidden = false; }); }
+    function hide() { btns.forEach(function (b) { b.hidden = true; }); }
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; show(); });
+    window.addEventListener('appinstalled', function () { hide(); deferred = null; BQA.track('pwa_installed', {}); BQA.toast(BQA.t('App Belajar QA dah dipasang 🎉', 'Belajar QA app installed 🎉')); });
+    if (ios) show();                              // Safari iPhone tiada prompt: tunjuk cara manual
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        BQA.track('pwa_install_click', { platform: deferred ? 'prompt' : (ios ? 'ios' : 'other') });
+        if (deferred) {
+          deferred.prompt();
+          deferred.userChoice.then(function (r) { BQA.track('pwa_install_choice', { outcome: r.outcome }); deferred = null; if (r.outcome === 'accepted') hide(); });
+          return;
+        }
+        BQA.toast(BQA.t('Di iPhone: tekan butang Share ⬆️, kemudian "Add to Home Screen".',
+                        'On iPhone: tap the Share button ⬆️, then "Add to Home Screen".'), 6000);
+      });
+    });
+  }
+
   /* ---------- Link luar ---------- */
   doc.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[target=_blank]');
@@ -340,6 +369,7 @@
   function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
     initTheme(); initNav(); initLessons(); initRateBlocks(); initReveal(); initHeaderScroll(); initCopyButtons();
+    initApp();
     updatePill(); P.on(updatePill);
     var y = doc.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
   });

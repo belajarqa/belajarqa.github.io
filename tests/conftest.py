@@ -57,6 +57,7 @@ def _block_analytics(route):
 
 
 def make_context(browser, base_url, **kw):
+    kw.setdefault('service_workers', 'block')   # app offline diuji berasingan (test_22)
     ctx = browser.new_context(base_url=base_url, **kw)
     ctx.route('**/*', _block_analytics)
     return ctx

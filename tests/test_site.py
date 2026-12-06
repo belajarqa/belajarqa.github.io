@@ -637,3 +637,39 @@ def test_21b_short_link_respects_english_choice(page):
     page.goto('threads')
     page.wait_for_url(re.compile(r'/en/\?utm_source=threads$'))
     assert page.errors == []
+
+
+# ---------- 22. Installable app (PWA) + offline ----------
+def test_22_manifest_and_icons(page, base_url):
+    page.goto('index.html')
+    href = page.locator('link[rel=manifest]').get_attribute('href')
+    m = page.request.get(urllib.parse.urljoin(page.url, href)).json()
+    assert m['display'] == 'standalone' and m['start_url'] == '/?utm_source=pwa'
+    for icon in m['icons']:
+        r = page.request.get(urllib.parse.urljoin(base_url, icon['src'].lstrip('/')))
+        assert r.ok and r.headers['content-type'] == 'image/png', icon['src']
+    assert page.locator('link[rel=apple-touch-icon]').count() == 1
+    # Butang pasang tersembunyi sampai browser kata boleh pasang
+    expect(page.locator('footer [data-install]')).to_be_hidden()
+    assert page.errors == []
+
+
+def test_22b_works_offline_after_first_visit(browser, base_url):
+    ctx = make_context(browser, base_url, service_workers='allow')
+    pg = ctx.new_page()
+    errors = []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.goto('index.html')
+    pg.evaluate("navigator.serviceWorker.ready.then(() => true)")
+    pg.wait_for_function("caches.keys().then(k => k.some(n => n.startsWith('bqa-') && n !== 'bqa-fonts'))", timeout=20000)
+    pg.wait_for_timeout(1500)
+    ctx.set_offline(True)
+    for path, text in [('pages/tools', 'QA Tools'), ('pages/practice-lab', 'Practice Lab'), ('en/pages/glossary', 'QA Glossary')]:
+        pg.goto(path)
+        expect(pg.locator('h1')).to_contain_text(text)
+    # Data (glosari English) dimuat dari simpanan offline
+    expect(pg.locator('main')).to_contain_text('Bug / Defect')
+    expect(pg.locator('main')).not_to_contain_text('Kesilapan dalam software')
+    ctx.set_offline(False)
+    assert errors == []
+    ctx.close()

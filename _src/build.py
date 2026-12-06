@@ -39,7 +39,7 @@ STR = {
                resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja kopi ☕',
                note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja.', note2='Progress disimpan dalam browser korang sahaja.',
                lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
-               toc_label='Isi kandungan page', toc_h='Dalam page ni'),
+               toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Pasang app'),
     'en': dict(html='en', og='en_US', skip='Skip to content', home_label='Belajar QA, home page', menu='Main menu',
                theme='Switch theme', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
                tagline='Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.',
@@ -47,7 +47,7 @@ STR = {
                resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Buy us a coffee ☕',
                note1='This content is general guidance only, not a job guarantee.', note2='Your progress is saved in your browser only.',
                lessons='lessons', open_module='Open module', cert_h='Module certificate', loading='Loading…', cert_js='Certificates need JavaScript.',
-               toc_label='Page contents', toc_h='On this page'),
+               toc_label='Page contents', toc_h='On this page', install='Install app'),
 }
 
 
@@ -120,6 +120,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{BASE}assets/og-image.png">
+<link rel="manifest" href="{root}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{root}assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Belajar QA">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 {ld_html}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
@@ -162,7 +168,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap header-inner">
     <a class="brand" href="{home}index.html" aria-label="{L['home_label']}"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
     <nav id="site-nav" class="site-nav" aria-label="{L['menu']}">
-      <ul>{''.join(items)}</ul>{nav_lang}
+      <ul>{''.join(items)}</ul>{nav_lang}<button type="button" class="nav-install" data-install hidden><span aria-hidden="true">📲</span> {L['install']}</button>
     </nav>
     <div class="header-actions">
       <a class="progress-pill" href="{home}pages/progress.html"{pcur}><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
@@ -211,6 +217,7 @@ def footer(meta, root, lang='ms', home=''):
           <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{L['feedback']}</a></li>
           <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">{L['telegram']}</a></li>
           <li><a href="{COFFEE}" target="_blank" rel="noopener noreferrer">{L['coffee']}</a></li>
+          <li><button type="button" class="linklike" data-install hidden><span aria-hidden="true">📲</span> {L['install']}</button></li>
         </ul>
       </div>
     </div>
@@ -316,6 +323,47 @@ def build_short_links():
         (d / 'index.html').write_text(page, encoding='utf-8')
 
 
+MANIFEST = {
+    'id': '/', 'name': 'Belajar QA', 'short_name': 'Belajar QA', 'lang': 'ms', 'dir': 'ltr',
+    'description': 'Belajar software testing percuma: pelajaran, latihan test case dan bug report, kuiz dan sijil.',
+    'start_url': '/?utm_source=pwa', 'scope': '/', 'display': 'standalone', 'orientation': 'any',
+    'background_color': '#F6F3FC', 'theme_color': '#7954DB', 'categories': ['education'],
+    'icons': [
+        {'src': '/assets/icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+        {'src': '/assets/icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+        {'src': '/assets/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+    ],
+    'shortcuts': [
+        {'name': 'Practice Lab', 'url': '/pages/practice-lab?utm_source=pwa', 'icons': [{'src': '/assets/icons/icon-192.png', 'sizes': '192x192'}]},
+        {'name': 'Progress', 'url': '/pages/progress?utm_source=pwa', 'icons': [{'src': '/assets/icons/icon-192.png', 'sizes': '192x192'}]},
+        {'name': 'Glossary', 'url': '/pages/glossary?utm_source=pwa', 'icons': [{'src': '/assets/icons/icon-192.png', 'sizes': '192x192'}]},
+    ],
+}
+
+SW_TEMPLATE = (HERE / 'sw.template.js')
+
+
+def build_pwa(pages):
+    """manifest.webmanifest + sw.js (senarai fail untuk guna offline, versi ikut hash kandungan)."""
+    (SITE / 'manifest.webmanifest').write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    urls = []
+    for p in pages:
+        if p.endswith('404.html'):
+            continue
+        u = '/' + p.removesuffix('.html')
+        urls.append(u[:-5] if u.endswith('index') else u)
+    for f in sorted(list((SITE / 'css').glob('*.css')) + list((SITE / 'js').glob('*.js'))):
+        rel = f.relative_to(SITE).as_posix()
+        urls.append(f'/{rel}?v={asset_hash(rel)}')
+    for f in sorted(list((SITE / 'data').glob('*.json')) + list((SITE / 'data' / 'en').glob('*.json'))):
+        urls.append('/' + f.relative_to(SITE).as_posix())
+    urls += ['/manifest.webmanifest', '/assets/icons/icon-192.png', '/assets/icons/apple-touch-icon.png']
+    ver = hashlib.sha1(''.join(urls).encode() + b''.join((SITE / u.split('?')[0].lstrip('/')).read_bytes()
+                       for u in urls if (SITE / u.split('?')[0].lstrip('/')).is_file())).hexdigest()[:10]
+    sw = SW_TEMPLATE.read_text(encoding='utf-8').replace('__VERSION__', ver).replace('__PRECACHE__', json.dumps(urls, indent=1))
+    (SITE / 'sw.js').write_text(sw, encoding='utf-8')
+
+
 def build():
     out = [build_page(src, 'ms') for src in sorted((HERE / 'pages').glob('*.html'))]
     out += [build_page(src, 'en') for src in sorted((HERE / 'pages' / 'en').glob('*.html'))]
@@ -330,6 +378,7 @@ def build():
     sm.append('</urlset>')
     (SITE / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
     build_short_links()
+    build_pwa(out)
     print('built:', ', '.join(out), '+ short links:', ', '.join('/' + k for k in SHORT))
 
 
