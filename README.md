@@ -36,6 +36,8 @@ python3 _src/build.py
 
 Folders starting with `_` are not published by GitHub Pages, so `_src/` stays private to the repo.
 
+**Always rebuild after editing `css/` or `js/`.** The build adds `?v=<hash>` to every CSS/JS link so browsers load the new files instead of a cached copy.
+
 Quiz questions, glossary terms and the lesson list live in `data/*.json`.
 
 ## Running the tests

@@ -33,6 +33,14 @@ ICON_SUN = '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentCo
 ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
 
+import hashlib
+_HASH = {}
+def asset_hash(rel):
+    if rel not in _HASH:
+        _HASH[rel] = hashlib.sha1((SITE / rel).read_bytes()).hexdigest()[:8]
+    return _HASH[rel]
+
+
 def head(meta, root):
     title = meta['title']
     desc = meta['description']
@@ -194,6 +202,9 @@ def build():
         page = head(meta, root) + header(meta, root) + '<main id="kandungan">\n' + body.replace('{root}', root) + '</main>\n' + footer(meta, root)
         # Link Home ke root folder (bukan index.html) supaya URL bersih: belajarqa.github.io/
         page = page.replace(f'href="{root}index.html', f'href="{root or "./"}')
+        # Cache-busting: ?v=<hash isi fail> supaya browser ambil CSS/JS baru lepas setiap update
+        page = re.sub(r'((?:href|src)="[^"]*?((?:css|js)/[a-z0-9-]+\.(?:css|js)))"',
+                      lambda m: f'{m.group(1)}?v={asset_hash(m.group(2))}"', page)
         # URL bersih tanpa .html: GitHub Pages serve pages/learn.html untuk /pages/learn
         page = re.sub(r'(pages/[a-z0-9-]+)\.html', r'\1', page)
         dest = SITE / meta['path']
