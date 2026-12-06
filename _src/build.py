@@ -56,6 +56,7 @@ def page_url(path, lang):
     return BASE + ('en/' if lang == 'en' else '') + p
 
 
+ICON_GLOBE = '<svg class="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
 
@@ -136,8 +137,21 @@ def header(meta, root, lang='ms', home='', alt=None):
         cur = ' aria-current="page"' if key == active else ''
         items.append(f'<li><a href="{home}{href}"{cur}>{label}</a></li>')
     pcur = ' aria-current="page"' if active == 'progress' else ''
-    switch = (f'<a class="lang-switch" href="{alt}" hreflang="{L["switch_lang"]}" lang="{L["switch_lang"]}" data-lang-switch="{L["switch_lang"]}" '
-              f'aria-label="{L["switch_label"]}" title="{L["switch_label"]}">{L["switch"]}</a>') if alt else ''
+    switch = nav_lang = ''
+    if alt:
+        # Pilihan bahasa: BM dulu, kemudian EN. Yang aktif ditanda; yang lain ialah link ke page sama.
+        opts = [('ms', 'BM', 'Bahasa Melayu'), ('en', 'EN', 'English')]
+        seg, row = [], []
+        for code, short, full in opts:
+            if code == lang:
+                seg.append(f'<span class="lang-opt is-cur" aria-current="true" lang="{code}" title="{full}"><span class="sr-only">{full}, </span>{short}</span>')
+                row.append(f'<span class="lang-opt is-cur" aria-current="true" lang="{code}">{full}</span>')
+            else:
+                seg.append(f'<a class="lang-opt" href="{alt}" hreflang="{code}" lang="{code}" data-lang-switch="{code}" title="{full}" aria-label="{full}">{short}</a>')
+                row.append(f'<a class="lang-opt" href="{alt}" hreflang="{code}" lang="{code}" data-lang-switch="{code}">{full}</a>')
+        switch = f'<div class="lang-seg" role="group" aria-label="Bahasa / Language">{ICON_GLOBE}{"".join(seg)}</div>'
+        nav_lang = (f'<div class="nav-lang" role="group" aria-label="Bahasa / Language"><span class="nav-lang-h">{ICON_GLOBE}Bahasa / Language</span>'
+                    f'<div class="nav-lang-opts">{"".join(row)}</div></div>')
     return f'''<body data-page="{meta['page']}">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMH6JF47"
@@ -148,7 +162,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap header-inner">
     <a class="brand" href="{home}index.html" aria-label="{L['home_label']}"><span class="brand-mark" aria-hidden="true">✓</span><span>Belajar <b>QA</b></span></a>
     <nav id="site-nav" class="site-nav" aria-label="{L['menu']}">
-      <ul>{''.join(items)}</ul>
+      <ul>{''.join(items)}</ul>{nav_lang}
     </nav>
     <div class="header-actions">
       <a class="progress-pill" href="{home}pages/progress.html"{pcur}><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>

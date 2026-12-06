@@ -564,10 +564,10 @@ def test_20_english_pages_render(page, path):
     # Tiada sisa BM dalam kandungan utama (nama brand "Belajar QA" dibenarkan)
     leftovers = BM_WORDS.findall(main.replace('Belajar QA', ''))
     assert not leftovers, f'BM words on en/{path}: {sorted(set(leftovers))}'
-    sw = page.locator('a[data-lang-switch="ms"]')
-    expect(sw).to_have_text('BM')
+    expect(page.locator('.lang-seg .is-cur')).to_contain_text('EN')
+    expect(page.locator('.lang-seg a[data-lang-switch="ms"]')).to_have_text('BM')
     # Link page dalam /en/ kekal dalam /en/
-    for a in page.locator('#site-nav a').all():
+    for a in page.locator('#site-nav ul a').all():
         href = urllib.parse.urljoin(page.url, a.get_attribute('href'))
         assert '/en/' in href, href
     assert page.errors == []
@@ -575,7 +575,7 @@ def test_20_english_pages_render(page, path):
 
 def test_20b_language_switch_remembers_choice(page):
     page.goto('pages/tools#postman')
-    page.locator('a[data-lang-switch="en"]').click()
+    page.locator('.lang-seg a[data-lang-switch="en"]').click()
     page.wait_for_url(re.compile(r'/en/pages/tools#postman$'))
     expect(page.locator('html')).to_have_attribute('lang', 'en')
     # Pilihan diingat: buka link BM terus → dibawa ke English
@@ -584,7 +584,7 @@ def test_20b_language_switch_remembers_choice(page):
     page.goto('?utm_source=wa_group')
     page.wait_for_url(re.compile(r'/en/\?utm_source=wa_group$'))
     # Tukar balik ke BM
-    page.locator('a[data-lang-switch="ms"]').click()
+    page.locator('.lang-seg a[data-lang-switch="ms"]').click()
     page.wait_for_url(re.compile(r'/\?utm_source=wa_group$|/$'))
     expect(page.locator('html')).to_have_attribute('lang', 'ms')
     page.goto('pages/learn')
@@ -603,3 +603,19 @@ def test_20c_progress_shared_between_languages(page):
     page.goto('en/pages/glossary')
     expect(page.locator('main')).not_to_contain_text('Kesilapan dalam software')
     assert page.errors == []
+
+
+def test_20d_mobile_menu_language_choice(browser, base_url):
+    ctx = make_context(browser, base_url, viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True)
+    pg = ctx.new_page()
+    pg.goto('pages/learn')
+    expect(pg.locator('.lang-seg a[data-lang-switch="en"]')).to_be_visible()
+    pg.locator('.nav-toggle').click()
+    row = pg.locator('.nav-lang')
+    expect(row).to_be_visible()
+    expect(row.locator('.is-cur')).to_have_text('Bahasa Melayu')
+    row.get_by_role('link', name='English').click()
+    pg.wait_for_url(re.compile(r'/en/pages/learn$'))
+    pg.locator('.nav-toggle').click()
+    expect(pg.locator('.nav-lang .is-cur')).to_have_text('English')
+    ctx.close()

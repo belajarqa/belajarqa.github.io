@@ -117,8 +117,6 @@ hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
 .icon-btn:hover{border-color:var(--primary)}
 .icon-btn:active{transform:scale(.95)}
 .icon-btn svg{width:20px;height:20px}
-.lang-switch{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-decoration:none;transition:border-color .15s,color .15s}
-.lang-switch:hover{border-color:var(--primary);color:var(--primary)}
 .theme-toggle .i-sun{display:none}
 :root[data-theme="dark"] .theme-toggle .i-sun{display:block}
 :root[data-theme="dark"] .theme-toggle .i-moon{display:none}
@@ -181,6 +179,26 @@ main{display:block;min-height:60vh}
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
+/* Pilihan bahasa: segmen BM | EN di header, baris penuh dalam menu mobile */
+.lang-seg{display:inline-flex;align-items:center;height:40px;padding:3px;gap:2px;border-radius:12px;border:1px solid var(--line);background:var(--surface);transition:border-color .15s}
+.lang-seg:hover{border-color:var(--primary)}
+.lang-seg .i-globe{width:16px;height:16px;margin:0 4px 0 6px;color:var(--mute)}
+.lang-opt{display:inline-grid;place-items:center;height:100%;min-width:34px;padding:0 9px;border-radius:9px;font:700 .8rem/1 var(--font-head);letter-spacing:.04em;color:var(--mute);text-decoration:none;transition:background .15s,color .15s}
+a.lang-opt:hover{color:var(--primary);background:var(--tint)}
+.lang-opt.is-cur{background:var(--primary);color:var(--on-primary)}
+.nav-lang{display:none}
+@media (max-width:980px){
+  /* Header: tunjuk butang bahasa satu lagi sahaja (jimat ruang); pilihan penuh ada dalam menu */
+  .lang-seg{padding:0;border:1px solid var(--line)}
+  .lang-seg .i-globe,.lang-seg .is-cur{display:none}
+  .lang-seg .lang-opt{min-width:40px;color:var(--ink)}
+  .nav-lang{display:block;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+  .nav-lang-h{display:flex;align-items:center;gap:8px;font:600 .82rem/1.2 var(--font-head);color:var(--mute);margin:0 4px 10px}
+  .nav-lang-h .i-globe{width:16px;height:16px}
+  .nav-lang-opts{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .nav-lang .lang-opt{height:44px;font-size:.95rem;letter-spacing:0;font-weight:600}
+}
+
 /* Responsive */
 @media (max-width:1080px){
   .site-nav a{padding:8px 9px;font-size:.9rem}
@@ -220,6 +238,6 @@ main{display:block;min-height:60vh}
   .site-header,.site-footer,.toc,.lesson-foot,.rate,.toast{display:none!important}
   .docs{display:block}
 }
-@media (max-width:400px){.header-actions{gap:6px}.lang-switch{min-width:38px;padding:0 8px}}
-@media (max-width:380px){.header-actions{gap:5px}.icon-btn{width:36px;height:36px}.lang-switch{height:36px;min-width:34px;padding:0 6px}.progress-pill{padding:6px 9px;gap:6px}}
+@media (max-width:400px){.header-actions{gap:6px}.lang-seg .lang-opt{padding:0 8px}}
+@media (max-width:380px){.header-actions{gap:5px}.icon-btn{width:36px;height:36px}.lang-seg{height:36px}.progress-pill{padding:6px 9px;gap:6px}}
 @media (max-width:340px){.site-header .brand>span:not(.brand-mark){display:none}}
