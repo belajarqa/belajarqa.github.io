@@ -295,11 +295,11 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .support-card h3{margin:0 0 .35em}
 .support-card p{margin:0 0 14px}
 /* About: kad Sokong dan TV pelawat sebaris (sama atas, sama tinggi) */
-.about-grid{align-items:start}
+.about-grid{align-items:start;grid-template-columns:1fr 1fr;column-gap:40px}
 .about-grid>#sokong,.about-grid>#pelawat{align-self:stretch;margin-top:4px}
 .about-grid>#pelawat{display:flex}
 .about-grid>#pelawat .tv{margin:0;flex:1}
-@media (max-width:760px){.about-grid>#sokong{order:1}.about-grid>#feedback{order:2}.about-grid>#pelawat{order:3}}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}.about-grid>#sokong{order:1}.about-grid>#feedback{order:2}.about-grid>#pelawat{order:3}}
 .btn.coffee{background:#FFDD00;color:#21143F;border-color:#FFDD00;box-shadow:none}
 .btn.coffee:hover{background:#FFE740;border-color:#FFE740;color:#21143F}
 
