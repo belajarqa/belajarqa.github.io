@@ -169,6 +169,8 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 @media (max-width:640px){.timeline{grid-template-columns:1fr}}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+/* Ebook ikut terus selepas career-prep (dua section biasa berturut): elak jarak dua kali ganda */
+.section+#ebook{padding-top:8px}
 .ebook-cover{display:flex;justify-content:center}
 .ebook-cover img{width:100%;max-width:300px;height:auto;border-radius:6px 14px 14px 6px;box-shadow:0 18px 40px rgba(40,20,90,.28),-4px 0 0 rgba(0,0,0,.12) inset;transform:rotate(-2deg)}
 @media (max-width:600px){.ebook-cover img{max-width:190px}}
