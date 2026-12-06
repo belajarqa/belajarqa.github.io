@@ -38,6 +38,7 @@ STR = {
                f_learn='Belajar', f_practice='Praktis &amp; kerjaya', f_about='Tentang &amp; hubungi', my_progress='Progress saya',
                resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja kopi ☕',
                note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja.', note2='Progress disimpan dalam browser korang sahaja.',
+               privacy='<b>Privasi:</b> Website ni guna Google Analytics (termasuk Google signals) untuk tahu berapa ramai pelawat, dari mana mereka datang dan anggaran umur, jantina dan minat secara kasar. Kami tak kumpul nama, email atau maklumat peribadi korang. <a href="https://policies.google.com/technologies/partner-sites?hl=ms" target="_blank" rel="noopener noreferrer">Cara Google guna data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=ms" target="_blank" rel="noopener noreferrer">Tak nak dijejak</a>',
                lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
                toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Dapatkan app', ebook='Ebook percuma 📘'),
     'en': dict(html='en', og='en_US', skip='Skip to content', home_label='Belajar QA, home page', menu='Main menu',
@@ -46,6 +47,7 @@ STR = {
                f_learn='Learn', f_practice='Practice &amp; career', f_about='About &amp; contact', my_progress='My progress',
                resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Buy us a coffee ☕',
                note1='This content is general guidance only, not a job guarantee.', note2='Your progress is saved in your browser only.',
+               privacy='<b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. We do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a>',
                lessons='lessons', open_module='Open module', cert_h='Module certificate', loading='Loading…', cert_js='Certificates need JavaScript.',
                toc_label='Page contents', toc_h='On this page', install='Install app', ebook='Free ebook 📘'),
 }
@@ -226,6 +228,7 @@ def footer(meta, root, lang='ms', home=''):
       <span>© <span data-year>2026</span> Belajar QA. {L['note1']}</span>
       <span>{L['note2']}</span>
     </div>
+    <p class="footer-privacy" id="privasi">{L['privacy']}</p>
   </div>
 </footer>
 <script src="{root}js/main.js" defer></script>{scripts}

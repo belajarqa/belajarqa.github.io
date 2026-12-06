@@ -736,3 +736,15 @@ def test_23c_ebook_short_link_opens_section(page):
     page.wait_for_url(re.compile(r'/\?utm_source=ebook_link#ebook$'))
     expect(page.locator('#ebook')).to_be_in_viewport()
     assert page.errors == []
+
+
+# ---------- 24. Nota privasi ----------
+@pytest.mark.parametrize('path,word', [('index.html', 'Privasi'), ('en/pages/tools.html', 'Privacy')])
+def test_24_footer_privacy_note(page, path, word):
+    page.goto(path)
+    note = page.locator('footer .footer-privacy')
+    expect(note).to_contain_text(word)
+    expect(note).to_contain_text('Google Analytics')
+    links = note.locator('a[target=_blank][rel~=noopener]')
+    assert links.count() == 2
+    assert all(links.nth(i).get_attribute('href').startswith('https://') for i in range(2))
