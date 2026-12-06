@@ -17,6 +17,11 @@
 .btn .arr{transition:transform .15s}
 .btn:hover .arr{transform:translateX(3px)}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-row.btn-grid-2{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+@media (max-width:560px){
+  .btn-row>.btn,.btn-row>.chip{flex:1 1 100%}
+  .btn-row.btn-grid-2{grid-template-columns:1fr}
+}
 
 /* Cards */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);color:var(--ink)}
@@ -275,3 +280,7 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .support-card p{margin:0 0 14px}
 .btn.coffee{background:#FFDD00;color:#21143F;border-color:#FFDD00;box-shadow:none}
 .btn.coffee:hover{background:#FFE740;border-color:#FFE740;color:#21143F}
+
+/* Kad modul (Learn): butang "Buka modul" sentiasa di bawah kad */
+.mod-card{display:flex;flex-direction:column}
+.mod-card>.btn:last-child{margin-top:auto;align-self:flex-start}

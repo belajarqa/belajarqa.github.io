@@ -180,7 +180,7 @@ def build():
             cards = []
             for m in meta_l['modules']:
                 lis = ''.join(f'<li><a href="{root}{m["page"]}#{l["id"]}">{html.escape(l["title"])}</a></li>' for l in m['lessons'])
-                cards.append(f'<div class="card reveal"><div class="icon" aria-hidden="true">{m["icon"]}</div>'
+                cards.append(f'<div class="card mod-card reveal"><div class="icon" aria-hidden="true">{m["icon"]}</div>'
                              f'<h2 style="font-size:1.25rem"><a href="{root}{m["page"]}" style="color:inherit;text-decoration:none">{html.escape(m["title"])}</a></h2>'
                              f'<p>{html.escape(m["desc"])}</p><p class="muted" style="font-size:.86rem;margin:0 0 6px" data-module-progress="{m["id"]}">{len(m["lessons"])} pelajaran</p>'
                              f'<ol style="margin:0 0 14px;padding-left:1.2em;font-size:.95rem">{lis}</ol>'
