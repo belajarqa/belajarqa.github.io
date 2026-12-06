@@ -697,3 +697,42 @@ def test_22c_iphone_install_tip_opens_under_button(browser, base_url):
         expect(tip).to_have_count(0)
         expect(pg.locator('.toast.show')).to_have_count(0)
     ctx.close()
+
+
+# ---------- 23. Ebook percuma ----------
+@pytest.mark.parametrize('path,first,cover', [('index.html', 'ms', 'cover-ms.jpg'), ('en/index.html', 'en', 'cover-en.jpg')])
+def test_23_ebook_download_section(page, path, first, cover):
+    page.goto(path)
+    sec = page.locator('#ebook')
+    sec.scroll_into_view_if_needed()
+    expect(sec.locator('img')).to_be_visible()
+    assert sec.locator('img').evaluate('i => i.decode().then(() => i.naturalWidth)') > 0
+    assert sec.locator('img').get_attribute('src').endswith(cover)
+    links = sec.locator('a[data-ebook]')
+    assert links.count() == 2 and links.first.get_attribute('data-ebook') == first
+    for i in range(2):
+        a = links.nth(i)
+        assert a.get_attribute('download') is not None
+        r = page.request.get(urllib.parse.urljoin(page.url, a.get_attribute('href')))
+        assert r.ok and r.headers['content-type'] == 'application/pdf' and r.body()[:5] == b'%PDF-'
+    # Footer pun ada pautan ke bahagian ebook
+    page.locator('footer a[href$="#ebook"]').click()
+    expect(page.locator('#ebook')).to_be_in_viewport()
+    assert page.errors == []
+
+
+def test_23b_ebook_download_is_tracked(page):
+    page.goto('index.html')
+    page.evaluate("window.__ev = []; window.track = (n, p) => window.__ev.push([n, p])")
+    with page.expect_download() as dl:
+        page.locator('#ebook a[data-ebook="ms"]').click()
+    assert dl.value.suggested_filename == 'belajar-qa-ebook-bm.pdf'
+    ev = [e for e in page.evaluate('window.__ev') if e[0] == 'ebook_download']
+    assert ev == [['ebook_download', {'ebook_lang': 'ms', 'page_lang': 'ms'}]]
+
+
+def test_23c_ebook_short_link_opens_section(page):
+    page.goto('ebook')
+    page.wait_for_url(re.compile(r'/\?utm_source=ebook_link#ebook$'))
+    expect(page.locator('#ebook')).to_be_in_viewport()
+    assert page.errors == []

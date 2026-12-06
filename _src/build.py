@@ -39,7 +39,7 @@ STR = {
                resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja kopi ☕',
                note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja.', note2='Progress disimpan dalam browser korang sahaja.',
                lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
-               toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Dapatkan app'),
+               toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Dapatkan app', ebook='Ebook percuma 📘'),
     'en': dict(html='en', og='en_US', skip='Skip to content', home_label='Belajar QA, home page', menu='Main menu',
                theme='Switch theme', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
                tagline='Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.',
@@ -47,7 +47,7 @@ STR = {
                resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Buy us a coffee ☕',
                note1='This content is general guidance only, not a job guarantee.', note2='Your progress is saved in your browser only.',
                lessons='lessons', open_module='Open module', cert_h='Module certificate', loading='Loading…', cert_js='Certificates need JavaScript.',
-               toc_label='Page contents', toc_h='On this page', install='Install app'),
+               toc_label='Page contents', toc_h='On this page', install='Install app', ebook='Free ebook 📘'),
 }
 
 
@@ -214,6 +214,7 @@ def footer(meta, root, lang='ms', home=''):
         <h2>{L['f_about']}</h2>
         <ul>
           <li><a href="{home}index.html#about">{L['about']}</a></li>
+          <li><a href="{home}index.html#ebook">{L['ebook']}</a></li>
           <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{L['feedback']}</a></li>
           <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">{L['telegram']}</a></li>
           <li><a href="{COFFEE}" target="_blank" rel="noopener noreferrer">{L['coffee']}</a></li>
@@ -274,7 +275,7 @@ def build_page(src, lang):
         toc = f'<nav class="toc" aria-label="{L["toc_label"]}"><h2>{L["toc_h"]}</h2><ol>{lis}</ol></nav>'
         body = body.replace('{toc}', toc)
     page = (head(meta, root, lang, home, alt) + header(meta, root, lang, home, alt) + '<main id="kandungan">\n'
-            + body.replace('{root}', home) + '</main>\n' + footer(meta, root, lang, home))
+            + body.replace('{root}', home).replace('{asset}', root) + '</main>\n' + footer(meta, root, lang, home))
     # Link Home ke folder (bukan index.html) supaya URL bersih: belajarqa.github.io/ atau /en/
     page = page.replace(f'href="{home}index.html', f'href="{home or "./"}')
     # Cache-busting: ?v=<hash isi fail> supaya browser ambil CSS/JS baru lepas setiap update
@@ -290,14 +291,20 @@ def build_page(src, lang):
 
 
 # Link pendek untuk promosi: belajarqa.github.io/threads → /?utm_source=threads (Google Analytics nampak sumbernya)
-SHORT = {'threads': 'threads', 'fb': 'fb_page', 'fbgroup': 'fb_group', 'wa': 'wa_group', 'ig': 'ig_story', 'li': 'linkedin'}
+SHORT = {'threads': 'threads', 'fb': 'fb_page', 'fbgroup': 'fb_group', 'wa': 'wa_group', 'ig': 'ig_story', 'li': 'linkedin',
+         'ebook': 'ebook_link#ebook'}
+# Tajuk/penerangan khas untuk preview link (Threads, WhatsApp, FB)
+SHORT_META = {'ebook': ('Ebook percuma: Dari Zero ke QA Hero',
+                        'Semua pelajaran Belajar QA dalam satu PDF percuma. Ada versi Bahasa Melayu dan English.')}
 
 
 def build_short_links():
-    title = 'Belajar QA: Dari Zero ke QA Hero'
-    desc = 'Belajar software testing percuma: latihan test case, bug report, kuiz dan sijil setiap modul.'
+    title0 = 'Belajar QA: Dari Zero ke QA Hero'
+    desc0 = 'Belajar software testing percuma: latihan test case, bug report, kuiz dan sijil setiap modul.'
     for slug, src in SHORT.items():
-        to = f'/?utm_source={src}'
+        src, _, frag = src.partition('#')
+        to = f'/?utm_source={src}' + (f'#{frag}' if frag else '')
+        title, desc = SHORT_META.get(slug, (title0, desc0))
         page = f'''<!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -313,7 +320,7 @@ def build_short_links():
 <meta property="og:image" content="{BASE}assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="refresh" content="0;url={to}">
-<script>location.replace('{to}' + location.hash);</script>
+<script>location.replace(location.hash ? '{to}'.split('#')[0] + location.hash : '{to}');</script>
 </head>
 <body><p><a href="{to}">Belajar QA</a></p></body>
 </html>

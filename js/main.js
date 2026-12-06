@@ -383,6 +383,8 @@
   doc.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[target=_blank]');
     if (a) BQA.track('outbound_click', { url: a.href });
+    var eb = e.target.closest && e.target.closest('a[data-ebook]');
+    if (eb) BQA.track('ebook_download', { ebook_lang: eb.getAttribute('data-ebook'), page_lang: BQA.lang });
   });
 
   function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }
