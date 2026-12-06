@@ -24,6 +24,7 @@ NAV = [
     ('career', 'QA Career', 'pages/career.html'),
     ('glossary', 'Glossary', 'pages/glossary.html'),
 ]
+COFFEE = 'https://buymeacoffee.com/belajarqa'
 TELEGRAM = 'https://t.me/PrinceQASharing'
 FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform'
 
@@ -148,6 +149,7 @@ def footer(meta, root):
           <li><a href="{root}index.html#about">Tentang Belajar QA</a></li>
           <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">Bagi feedback</a></li>
           <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">Channel Telegram</a></li>
+          <li><a href="{COFFEE}" target="_blank" rel="noopener noreferrer">Belanja kopi ☕</a></li>
         </ul>
       </div>
     </div>

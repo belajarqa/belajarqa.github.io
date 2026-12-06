@@ -268,3 +268,10 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
   .tc-table-wrap{display:none}
   .tc-cards{display:grid;gap:10px}
 }
+
+/* ---------- Sokong (Buy Me a Coffee) ---------- */
+.support-card{margin-top:22px;padding:20px 22px;border-radius:var(--radius);background:var(--tint);border:1px solid color-mix(in srgb,var(--primary) 25%,var(--line))}
+.support-card h3{margin:0 0 .35em}
+.support-card p{margin:0 0 14px}
+.btn.coffee{background:#FFDD00;color:#21143F;border-color:#FFDD00;box-shadow:none}
+.btn.coffee:hover{background:#FFE740;border-color:#FFE740;color:#21143F}
