@@ -748,3 +748,44 @@ def test_24_footer_privacy_note(page, path, word):
     links = note.locator('a[target=_blank][rel~=noopener]')
     assert links.count() == 2
     assert all(links.nth(i).get_attribute('href').startswith('https://') for i in range(2))
+
+
+# ---------- 25. Kaunter pelawat (TV pixel) ----------
+@pytest.mark.parametrize('path,word', [('index.html', 'singgah'), ('en/index.html', 'visited')])
+def test_25_visitor_counter_shows_count(page, path, word):
+    calls = []
+    page.on('request', lambda r: calls.append(r.url) if 'abacus' in r.url else None)
+    page.goto(path)
+    tv = page.locator('#pelawat .tv')
+    tv.scroll_into_view_if_needed()
+    expect(tv.locator('svg')).to_be_visible()
+    expect(tv.locator('.tv-count')).to_have_text(re.compile(r'^1[,.]234$'))
+    expect(tv).to_contain_text(word)
+    expect(tv).to_have_attribute('data-count', '1234')
+    assert len(calls) == 1 and '/hit/belajarqa/visitors-dev' in calls[0]
+    # Lawatan kedua dari browser sama: baca sahaja, tak tambah
+    calls.clear()
+    page.reload()
+    expect(tv.locator('.tv-count')).to_have_text(re.compile(r'^1[,.]234$'))
+    assert len(calls) == 1 and '/get/belajarqa/visitors-dev' in calls[0]
+    assert page.errors == []
+
+
+def test_25b_new_visitor_counted_from_any_page(page):
+    calls = []
+    page.on('request', lambda r: calls.append(r.url) if 'abacus' in r.url else None)
+    page.goto('pages/tools.html')
+    page.wait_for_function('() => !!localStorage.getItem("bqa-visit")')
+    assert len(calls) == 1 and '/hit/' in calls[0]
+    page.goto('pages/glossary.html')
+    page.wait_for_timeout(300)
+    assert len(calls) == 1   # tak dikira lagi
+
+
+def test_25c_counter_down_shows_no_signal(page):
+    page.route('https://abacus.jasoncameron.dev/**', lambda r: r.fulfill(status=503, body='down'))
+    page.goto('index.html')
+    tv = page.locator('#pelawat .tv')
+    expect(tv).to_have_class(re.compile(r'is-off'))
+    expect(tv.locator('.tv-count')).to_contain_text('Kaunter tengah rehat')
+    assert page.evaluate('localStorage.getItem("bqa-visit")') is None   # cuba kira lagi lawatan depan

@@ -172,6 +172,17 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 /* Ebook ikut terus selepas career-prep (dua section biasa berturut): elak jarak dua kali ganda */
 .section+#ebook{padding-top:8px}
 .ebook-cover{display:flex;justify-content:center}
+/* Kaunter pelawat: TV pixel */
+.tv{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin:22px 0;padding:18px 20px;background:var(--bg);border:1px dashed var(--line);border-radius:var(--radius)}
+.tv-art{width:200px;flex:none}
+.tv-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px rgba(40,20,90,.22))}
+.tv figcaption{flex:1 1 170px;min-width:0}
+.tv-count{display:block;font:800 2.2rem/1.05 var(--font-head);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tv figcaption span{display:block;margin-top:4px;font-weight:600;color:var(--ink)}
+.tv small{display:block;margin-top:8px;color:var(--mute);font-size:.8rem}
+.tv.is-off .tv-count{font-size:1.05rem;line-height:1.4;font-family:var(--font-body)}
+.tv.is-off figcaption span{display:none}
+@media (max-width:600px){.tv{flex-direction:column;text-align:center;gap:14px;padding:18px}.tv-art{width:190px}}
 .ebook-cover img{width:100%;max-width:300px;height:auto;border-radius:6px 14px 14px 6px;box-shadow:0 18px 40px rgba(40,20,90,.28),-4px 0 0 rgba(0,0,0,.12) inset;transform:rotate(-2deg)}
 @media (max-width:600px){.ebook-cover img{max-width:190px}}
 .cta-band{background:var(--deep);color:#EDE8F8;border-radius:var(--radius-lg);padding:40px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;position:relative;overflow:hidden}
@@ -283,6 +294,12 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .support-card{margin-top:22px;padding:20px 22px;border-radius:var(--radius);background:var(--tint);border:1px solid color-mix(in srgb,var(--primary) 25%,var(--line))}
 .support-card h3{margin:0 0 .35em}
 .support-card p{margin:0 0 14px}
+/* About: kad Sokong dan TV pelawat sebaris (sama atas, sama tinggi) */
+.about-grid{align-items:start}
+.about-grid>#sokong,.about-grid>#pelawat{align-self:stretch;margin-top:4px}
+.about-grid>#pelawat{display:flex}
+.about-grid>#pelawat .tv{margin:0;flex:1}
+@media (max-width:760px){.about-grid>#sokong{order:1}.about-grid>#feedback{order:2}.about-grid>#pelawat{order:3}}
 .btn.coffee{background:#FFDD00;color:#21143F;border-color:#FFDD00;box-shadow:none}
 .btn.coffee:hover{background:#FFE740;border-color:#FFE740;color:#21143F}
 

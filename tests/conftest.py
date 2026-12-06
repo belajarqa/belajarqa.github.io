@@ -50,6 +50,10 @@ def browser():
 
 
 def _block_analytics(route):
+    # Kaunter pelawat: jangan sentuh kaunter sebenar masa test
+    if 'abacus.jasoncameron.dev' in route.request.url:
+        return route.fulfill(status=200, body='{"value": 1234}', content_type='application/json',
+                             headers={'access-control-allow-origin': '*'})
     if any(h in route.request.url for h in ANALYTICS):
         ctype = 'application/javascript' if route.request.resource_type == 'script' else 'text/plain'
         return route.fulfill(status=204 if ctype == 'text/plain' else 200, body='', content_type=ctype)

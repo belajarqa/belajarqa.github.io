@@ -387,10 +387,30 @@
     if (eb) BQA.track('ebook_download', { ebook_lang: eb.getAttribute('data-ebook'), page_lang: BQA.lang });
   });
 
+  /* ---------- Kaunter pelawat (Abacus): kira sekali bagi setiap browser ---------- */
+  var COUNTER = 'https://abacus.jasoncameron.dev/';
+  function counted() { try { return !!localStorage.getItem('bqa-visit'); } catch (e) { return true; } }
+  BQA.visitors = function () {
+    if (BQA._visitors) return BQA._visitors;
+    var first = !counted();
+    /* Salinan local (preview/test) guna kaunter berasingan supaya kiraan sebenar tak terusik */
+    var key = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'visitors-dev' : 'visitors';
+    BQA._visitors = fetch(COUNTER + (first ? 'hit' : 'get') + '/belajarqa/' + key, { cache: 'no-store', credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error('counter ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (typeof d.value !== 'number' || d.value < 0) throw new Error('counter value');
+        if (first) { try { localStorage.setItem('bqa-visit', String(Date.now())); } catch (e) {} }
+        return d.value;
+      });
+    return BQA._visitors;
+  };
+
   function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
     initTheme(); initNav(); initLessons(); initRateBlocks(); initReveal(); initHeaderScroll(); initCopyButtons();
     initApp();
+    /* Pelawat baru dikira walaupun mula dari page lain (homepage baca kiraan dalam tv-counter.js) */
+    if (!counted() && !doc.querySelector('[data-visitors]')) BQA.visitors().catch(function () {});
     updatePill(); P.on(updatePill);
     var y = doc.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
   });

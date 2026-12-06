@@ -1,4 +1,4 @@
-<!--meta {"path":"index.html","page":"home","nav":"home","scripts":["progress.js","pixel-kit.js","pixel.js"],
+<!--meta {"path":"index.html","page":"home","nav":"home","scripts":["progress.js","pixel-kit.js","pixel.js","tv-counter.js"],
 "title":"Belajar QA: From Zero to QA Hero | Learn software testing for free",
 "description":"A free, beginner-friendly QA course for non-IT newbies in Malaysia, also available in Bahasa Melayu. Learn software testing step by step, practise test cases and bug reports, and get ready for your first QA job.",
 "jsonld":{"@context":"https://schema.org","@graph":[
@@ -169,17 +169,12 @@ var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
 </section>
 
 <section class="section alt" id="about">
-  <div class="wrap grid-2">
+  <div class="wrap grid-2 about-grid">
     <div>
       <span class="eyebrow">About</span>
       <h2>About Belajar QA</h2>
       <p>Belajar QA is a free project to help Malaysians, especially those with no IT background, get into software testing. The content is written in friendly, plain English (it is also available in casual Bahasa Melayu), and technical terms stay in English so they are easy to use at work.</p>
       <p class="muted">No account, no payment. Your learning progress is saved in your browser only.</p>
-      <div class="support-card" id="sokong">
-        <h3>Support Belajar QA ☕</h3>
-        <p>All content stays free. If Belajar QA helps you, you can buy us a coffee to support the time and cost of adding new lessons. It is voluntary, never required.</p>
-        <a class="btn coffee" href="https://buymeacoffee.com/belajarqa" target="_blank" rel="noopener noreferrer">☕ Buy us a coffee</a>
-      </div>
     </div>
     <div id="feedback">
       <span class="eyebrow">Feedback</span>
@@ -187,6 +182,21 @@ var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
       <p>Have a suggestion, found a mistake, or want a new topic? Tell us. It takes less than 1 minute.</p>
       <p class="btn-row"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Fill in the feedback form</a>
         <a class="btn ghost" href="https://t.me/belajarqa" target="_blank" rel="noopener noreferrer">Join the Telegram channel</a></p>
+    </div>
+    <div class="support-card" id="sokong">
+      <h3>Support Belajar QA ☕</h3>
+      <p>All content stays free. If Belajar QA helps you, you can buy us a coffee to support the time and cost of adding new lessons. It is voluntary, never required.</p>
+      <a class="btn coffee" href="https://buymeacoffee.com/belajarqa" target="_blank" rel="noopener noreferrer">☕ Buy us a coffee</a>
+    </div>
+    <div id="pelawat">
+    <figure class="tv" data-visitors data-off="The counter is taking a break. Try again later 📺">
+      <div class="tv-art"></div>
+      <figcaption>
+        <b class="tv-count" aria-live="polite">…</b>
+        <span>people have visited Belajar QA</span>
+        <small>Counted since December 2026, once per browser.</small>
+      </figcaption>
+    </figure>
     </div>
   </div>
 </section>

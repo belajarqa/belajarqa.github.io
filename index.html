@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://abacus.jasoncameron.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}catch(e){}
@@ -49,7 +49,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css?v=968d4e1d">
-<link rel="stylesheet" href="css/components.css?v=635d1b71">
+<link rel="stylesheet" href="css/components.css?v=15da2882">
 </head>
 <body data-page="home">
 <!-- Google Tag Manager (noscript) -->
@@ -236,17 +236,12 @@ var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
 </section>
 
 <section class="section alt" id="about">
-  <div class="wrap grid-2">
+  <div class="wrap grid-2 about-grid">
     <div>
       <span class="eyebrow">Tentang</span>
       <h2>Tentang Belajar QA</h2>
       <p>Belajar QA ialah projek percuma untuk bantu rakyat Malaysia, terutamanya yang tiada latar belakang IT, masuk ke bidang software testing. Kandungan ditulis dalam Bahasa Melayu santai, dengan istilah teknikal kekal dalam Bahasa Inggeris supaya senang guna di tempat kerja.</p>
       <p class="muted">Tiada akaun, tiada bayaran. Progress belajar disimpan dalam browser korang sahaja.</p>
-      <div class="support-card" id="sokong">
-        <h3>Sokong Belajar QA ☕</h3>
-        <p>Semua kandungan kekal percuma. Kalau Belajar QA membantu, korang boleh belanja kopi untuk sokong masa dan kos tambah pelajaran baru. Sukarela, tak wajib.</p>
-        <a class="btn coffee" href="https://buymeacoffee.com/belajarqa" target="_blank" rel="noopener noreferrer">☕ Belanja kopi</a>
-      </div>
     </div>
     <div id="feedback">
       <span class="eyebrow">Feedback</span>
@@ -254,6 +249,21 @@ var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
       <p>Ada cadangan, jumpa kesilapan, atau nak topik baru? Bagitahu kami. Ambil masa kurang dari 1 minit.</p>
       <p class="btn-row"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Isi borang feedback</a>
         <a class="btn ghost" href="https://t.me/belajarqa" target="_blank" rel="noopener noreferrer">Join channel Telegram</a></p>
+    </div>
+    <div class="support-card" id="sokong">
+      <h3>Sokong Belajar QA ☕</h3>
+      <p>Semua kandungan kekal percuma. Kalau Belajar QA membantu, korang boleh belanja kopi untuk sokong masa dan kos tambah pelajaran baru. Sukarela, tak wajib.</p>
+      <a class="btn coffee" href="https://buymeacoffee.com/belajarqa" target="_blank" rel="noopener noreferrer">☕ Belanja kopi</a>
+    </div>
+    <div id="pelawat">
+    <figure class="tv" data-visitors data-off="Kaunter tengah rehat. Cuba lagi nanti 📺">
+      <div class="tv-art"></div>
+      <figcaption>
+        <b class="tv-count" aria-live="polite">…</b>
+        <span>orang dah singgah Belajar QA</span>
+        <small>Dikira sejak Disember 2026, sekali bagi setiap browser.</small>
+      </figcaption>
+    </figure>
     </div>
   </div>
 </section>
@@ -301,12 +311,13 @@ var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
       <span>© <span data-year>2026</span> Belajar QA. Kandungan ni panduan umum je, bukan jaminan dapat kerja.</span>
       <span>Progress disimpan dalam browser korang sahaja.</span>
     </div>
-    <p class="footer-privacy" id="privasi"><b>Privasi:</b> Website ni guna Google Analytics (termasuk Google signals) untuk tahu berapa ramai pelawat, dari mana mereka datang dan anggaran umur, jantina dan minat secara kasar. Kami tak kumpul nama, email atau maklumat peribadi korang. <a href="https://policies.google.com/technologies/partner-sites?hl=ms" target="_blank" rel="noopener noreferrer">Cara Google guna data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=ms" target="_blank" rel="noopener noreferrer">Tak nak dijejak</a></p>
+    <p class="footer-privacy" id="privasi"><b>Privasi:</b> Website ni guna Google Analytics (termasuk Google signals) untuk tahu berapa ramai pelawat, dari mana mereka datang dan anggaran umur, jantina dan minat secara kasar. Kaunter pelawat di homepage guna Abacus (abacus.jasoncameron.dev), yang kira sekali bagi setiap browser. Kami tak kumpul nama, email atau maklumat peribadi korang. <a href="https://policies.google.com/technologies/partner-sites?hl=ms" target="_blank" rel="noopener noreferrer">Cara Google guna data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=ms" target="_blank" rel="noopener noreferrer">Tak nak dijejak</a></p>
   </div>
 </footer>
-<script src="js/main.js?v=bb9ddbc4" defer></script>
+<script src="js/main.js?v=c1a495dd" defer></script>
 <script src="js/progress.js?v=44c8bcb7" defer></script>
 <script src="js/pixel-kit.js?v=fb84ae61" defer></script>
 <script src="js/pixel.js?v=98de7d1c" defer></script>
+<script src="js/tv-counter.js?v=b414dd1c" defer></script>
 </body>
 </html>
