@@ -10,10 +10,16 @@ HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent
 BASE = 'https://belajarqa.github.io/'
 
+# Akaun (log masuk Google + segerak progress) melalui Supabase. Kosong = tak aktif (progress dalam browser je).
+# Isi dari Supabase: Project Settings > API: 'url' = Project URL, 'key' = publishable/anon key (memang awam, selamat di sini).
+# JANGAN letak service_role / secret key. Cara setup penuh: _src/supabase/README.md
+AUTH = {'url': '', 'key': ''}
+AUTH_ON = bool(AUTH['url'] and AUTH['key'])
+
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; "
-       "connect-src 'self' https://abacus.jasoncameron.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; "
+       "connect-src 'self' https://abacus.jasoncameron.dev" + (f" {AUTH['url'].rstrip('/')}" if AUTH_ON else '') + " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; "
        "frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
 
 NAV = [
@@ -33,11 +39,12 @@ TELEGRAM = 'https://t.me/belajarqa'
 FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform'
 
 ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+ICON_HEART = '<svg class="i-heart" viewBox="0 0 9 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h3v1H0zM4 2h5v1H4zM0 3h4v1H0zM5 3h4v1H5zM1 4h2v1H1zM4 4h4v1H4zM2 5h2v1H2zM5 5h2v1H5zM3 6h1v1H3zM5 6h1v1H5zM4 7h1v1H4z"/></svg>'
 ICON_SUN = '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 # Teks layout ikut bahasa. Page English dibina dari _src/pages/en/*.html ke folder en/.
 STR = {
     'ms': dict(html='ms', og='ms_MY', skip='Langkau ke kandungan', home_label='Belajar QA, laman utama', menu='Menu utama',
-               theme='Tukar tema', open_menu='Buka menu', switch='EN', switch_lang='en', switch_label='Read this page in English',
+               theme='Pilih tema', t_light='Cerah', t_dark='Gelap', t_parade='Parade Hitam', t_parade_d='Pancaragam hitam &amp; perak', open_menu='Buka menu', switch='EN', switch_lang='en', switch_label='Read this page in English',
                tagline='Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.',
                f_learn='Belajar', f_practice='Praktis &amp; kerjaya', f_about='Tentang &amp; hubungi', my_progress='Progress saya',
                resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja Ayam Gepuk 🍗',
@@ -46,7 +53,7 @@ STR = {
                lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
                toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Dapatkan app', ebook='Ebook percuma 📘'),
     'en': dict(html='en', og='en_US', skip='Skip to content', home_label='Belajar QA, home page', menu='Main menu',
-               theme='Switch theme', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
+               theme='Choose theme', t_light='Light', t_dark='Dark', t_parade='Black Parade', t_parade_d='Black &amp; silver marching band', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
                tagline='Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.',
                f_learn='Learn', f_practice='Practice &amp; career', f_about='About &amp; contact', my_progress='My progress',
                resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Treat us to Ayam Gepuk 🍗',
@@ -55,6 +62,28 @@ STR = {
                lessons='lessons', open_module='Open module', cert_h='Module certificate', loading='Loading…', cert_js='Certificates need JavaScript.',
                toc_label='Page contents', toc_h='On this page', install='Install app', ebook='Free ebook 📘'),
 }
+
+
+# Teks bila akaun (AUTH) aktif
+STR['ms'].update(
+    note2_sync='Progress disimpan dalam browser korang, dan dalam akaun kalau korang log masuk.',
+    privacy_sync=STR['ms']['privacy'].replace(
+        'Kami tak kumpul nama, email atau maklumat peribadi korang.',
+        'Kalau korang log masuk (pilihan), kami simpan nama dan emel akaun Google korang serta progress belajar dalam Supabase, '
+        'hanya untuk segerak progress antara device. Kami tak kongsi atau jual data ni, dan korang boleh padam akaun bila-bila masa di page Progress saya. '
+        'Tanpa log masuk, kami tak kumpul nama, emel atau maklumat peribadi korang.'),
+    store_note='<b>Di mana progress disimpan?</b> Dalam <b>localStorage browser ni</b> sahaja. Ia tak dihantar ke server dan <b>tak diselaraskan antara device atau browser</b>. Kalau korang guna mod incognito, kosongkan data browser, atau tukar telefon, progress akan bermula semula.',
+    store_note_sync='<b>Di mana progress disimpan?</b> Sentiasa dalam <b>browser ni</b> dulu, jadi ia jalan walaupun offline. Kalau korang log masuk, ia juga disimpan dalam akaun dan diselaraskan dengan device lain. Tanpa log masuk, progress hilang kalau korang guna mod incognito, kosongkan data browser atau tukar telefon.')
+STR['en'].update(
+    note2_sync='Your progress is saved in your browser, and in your account if you sign in.',
+    privacy_sync=STR['en']['privacy'].replace(
+        'We do not collect your name, email or other personal details.',
+        'If you sign in (optional), we store your Google account name and email and your learning progress in Supabase, '
+        'only to sync your progress between devices. We never share or sell this data, and you can delete your account at any time on the My progress page. '
+        'Without signing in, we do not collect your name, email or other personal details.'),
+    store_note='<b>Where is your progress saved?</b> Only in <b>this browser\'s localStorage</b>. It is not sent to a server and <b>is not synced between devices or browsers</b>. If you use incognito mode, clear your browser data, or change phones, your progress will start over.',
+    store_note_sync='<b>Where is your progress saved?</b> Always in <b>this browser</b> first, so it works offline. If you sign in, it is also saved to your account and synced with your other devices. Without signing in, progress is lost if you use incognito mode, clear your browser data or change phones.')
+assert STR['ms']['privacy_sync'] != STR['ms']['privacy'] and STR['en']['privacy_sync'] != STR['en']['privacy']
 
 
 def page_url(path, lang):
@@ -82,6 +111,7 @@ def head(meta, root, lang='ms', home='', alt=None):
     ld = meta.get('jsonld')
     ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
     robots = meta.get('robots', 'index, follow, max-image-preview:large')
+    auth_attr = f' data-auth="{html.escape(json.dumps(AUTH), quote=True)}"' if AUTH_ON else ''
     if alt:
         ms_url, en_url = page_url(meta['path'], 'ms'), page_url(meta['path'], 'en')
         alternates = (f'<link rel="alternate" hreflang="ms-MY" href="{ms_url}">\n<link rel="alternate" hreflang="en" href="{en_url}">\n'
@@ -89,15 +119,17 @@ def head(meta, root, lang='ms', home='', alt=None):
     else:
         alternates = f'<link rel="alternate" hreflang="ms-MY" href="{url}">'
     return f'''<!DOCTYPE html>
-<html lang="{L['html']}" data-root="{root}" data-home="{home}"{f' data-alt="{alt}"' if alt else ''}>
+<html lang="{L['html']}" data-root="{root}" data-home="{home}"{f' data-alt="{alt}"' if alt else ''}{auth_attr}>
 <head>
 <meta charset="utf-8">
 <!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){{var d=document.documentElement;d.className+=' js';try{{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}}catch(e){{}}
+<script>(function(){{var d=document.documentElement;d.className+=' js';try{{var t=JSON.parse(localStorage.getItem('bqa-theme')||'null');if(t==='parade'){{d.setAttribute('data-theme','light');d.setAttribute('data-skin','parade');var f=document.createElement('link');f.rel='stylesheet';f.id='parade-font';f.href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap';document.head.appendChild(f)}}else if(t)d.setAttribute('data-theme',t)}}catch(e){{}}
 /* Bahasa: kalau pengguna pernah pilih bahasa lain, bawa ke page yang sama dalam bahasa tu */
+/* Balik dari log masuk Google: pindah ?code= ke sessionStorage & buang dari URL sebelum Analytics dimuat (js/sync.js sambung) */
+try{{if(/[?&](code|error)=/.test(location.search)&&localStorage.getItem('bqa-pkce')){{var u=new URLSearchParams(location.search);sessionStorage.setItem('bqa-auth-ret',JSON.stringify({{code:u.get('code'),error:u.get('error_description')||u.get('error')}}));['code','error','error_code','error_description','state'].forEach(function(k){{u.delete(k)}});var q=u.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}}}catch(e){{}}
 try{{var l=JSON.parse(localStorage.getItem('bqa-lang')||'null'),a=d.getAttribute('data-alt');if(l&&a&&l!==d.lang&&!/[?&]lang=/.test(location.search))location.replace(a+location.search+location.hash)}}catch(e){{}}}})();</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
@@ -178,7 +210,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </nav>
     <div class="header-actions">
       <a class="progress-pill" href="{home}pages/progress.html"{pcur}><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
-      {switch}<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="{L['theme']}">{ICON_MOON}{ICON_SUN}</button>
+      {switch}<div class="theme-wrap"><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="{L['theme']}" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">{ICON_MOON}{ICON_SUN}{ICON_HEART}</button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="{L['theme']}" hidden>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-pick="light"><span class="sw sw-light" aria-hidden="true"></span>{L['t_light']}</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-pick="dark"><span class="sw sw-dark" aria-hidden="true"></span>{L['t_dark']}</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-pick="parade"><span class="sw sw-parade" aria-hidden="true"></span><span>{L['t_parade']}<small>{L['t_parade_d']}</small></span></button>
+        </div></div>
       <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{L['open_menu']}">{ICON_MENU}</button>
     </div>
   </div>
@@ -230,12 +267,14 @@ def footer(meta, root, lang='ms', home=''):
     </div>
     <div class="footer-note">
       <span>© <span data-year>2026</span> Belajar QA. {L['note1']}</span>
-      <span>{L['note2']}</span>
+      <span>{L['note2_sync'] if AUTH_ON else L['note2']}</span>
     </div>
-    <p class="footer-privacy" id="privasi">{L['privacy']}</p>
+    <p class="footer-privacy" id="privasi">{L['privacy_sync'] if AUTH_ON else L['privacy']}</p>
   </div>
 </footer>
-<script src="{root}js/main.js" defer></script>{scripts}
+<script src="{root}js/main.js" defer></script>
+<script src="{root}js/sync.js" defer></script>
+<script src="{root}js/parade.js" defer></script>{scripts}
 </body>
 </html>
 '''
@@ -281,6 +320,10 @@ def build_page(src, lang):
         lis = ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}<span class="tick" aria-hidden="true">✓</span></a></li>' for i, t in items)
         toc = f'<nav class="toc" aria-label="{L["toc_label"]}"><h2>{L["toc_h"]}</h2><ol>{lis}</ol></nav>'
         body = body.replace('{toc}', toc)
+    if '{account}' in body:
+        # Kad akaun (diisi oleh js/sync.js) + nota simpanan
+        body = body.replace('{account}', '<section class="card acct-card" data-account hidden aria-live="polite"></section>\n'
+                            f'    <div class="box note" style="margin-top:32px">{L["store_note_sync" if AUTH_ON else "store_note"]}</div>')
     if '{ayam' in body:
         p = AYAM['price']
         body = (body.replace('{ayam}', html.escape(json.dumps(AYAM), quote=True))

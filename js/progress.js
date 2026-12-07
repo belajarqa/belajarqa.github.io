@@ -160,7 +160,9 @@
     var btn = doc.getElementById('reset-progress');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      if (!window.confirm(BQA.t('Reset semua progress? Pelajaran siap, keputusan kuiz, latihan, sijil dan checklist roadmap akan dipadam dari browser ni. Tindakan ni tak boleh dibatalkan.', 'Reset all progress? Completed lessons, quiz results, practice, certificates and the roadmap checklist will be deleted from this browser. This cannot be undone.'))) return;
+      var acct = BQA.account && BQA.account.signedIn && BQA.account.signedIn();
+      var where = acct ? BQA.t('dari browser ni dan dari akaun korang (semua device)', 'from this browser and from your account (all devices)') : BQA.t('dari browser ni', 'from this browser');
+      if (!window.confirm(BQA.t('Reset semua progress? Pelajaran siap, keputusan kuiz, latihan, sijil dan checklist roadmap akan dipadam ' + where + '. Tindakan ni tak boleh dibatalkan.', 'Reset all progress? Completed lessons, quiz results, practice, certificates and the roadmap checklist will be deleted ' + where + '. This cannot be undone.'))) return;
       P.reset();
       BQA.toast(BQA.t('Progress dah direset.', 'Progress has been reset.'));
       BQA.track('progress_reset', {});

@@ -425,3 +425,22 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .cert-share-note{font-size:.85rem;margin:6px 0 0}
 .cert-native-tip{font-size:.9rem;margin:10px 0 0}
 .post-lang{margin:0 0 14px}
+
+/* ---------- Akaun (log masuk + segerak, js/sync.js) ---------- */
+.acct-card{margin:32px 0 0;padding:24px 28px;border:2px solid var(--lavender);border-radius:var(--radius-lg);background:var(--surface)}
+.acct-card h2{margin:0 0 8px;font-size:1.3rem}
+.acct-card p{margin:0 0 14px}
+.acct-card .acct-small{margin:10px 0 0;font-size:.86rem}
+.google-btn{background:#fff;color:#1F1F1F;border:1px solid #DADCE0;box-shadow:none;gap:10px}
+.google-btn:hover{background:#F8F9FA;border-color:#C6C8CC}
+:root[data-theme="dark"] .google-btn{background:#131314;color:#E3E3E3;border-color:#8E918F}
+.acct-who{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.acct-who>span:last-child{display:flex;flex-direction:column;min-width:0}
+.acct-who b,.acct-who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-who small{color:var(--mute);font-size:.86rem}
+.acct-ava{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700}
+.acct-status{font-size:.92rem;color:var(--mute)}
+.acct-status[data-state="ok"]{color:var(--ok)}
+.acct-status[data-state="error"],.acct-status[data-state="offline"]{color:var(--ink)}
+.acct-card .btn-row{align-items:center}
+.acct-del{color:var(--bad);font-size:.9rem;margin-left:auto}

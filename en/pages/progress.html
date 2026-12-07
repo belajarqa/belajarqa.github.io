@@ -6,8 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://abacus.jasoncameron.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('bqa-theme');if(t)d.setAttribute('data-theme',JSON.parse(t))}catch(e){}
+<script>(function(){var d=document.documentElement;d.className+=' js';try{var t=JSON.parse(localStorage.getItem('bqa-theme')||'null');if(t==='parade'){d.setAttribute('data-theme','light');d.setAttribute('data-skin','parade');var f=document.createElement('link');f.rel='stylesheet';f.id='parade-font';f.href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap';document.head.appendChild(f)}else if(t)d.setAttribute('data-theme',t)}catch(e){}
 /* Bahasa: kalau pengguna pernah pilih bahasa lain, bawa ke page yang sama dalam bahasa tu */
+/* Balik dari log masuk Google: pindah ?code= ke sessionStorage & buang dari URL sebelum Analytics dimuat (js/sync.js sambung) */
+try{if(/[?&](code|error)=/.test(location.search)&&localStorage.getItem('bqa-pkce')){var u=new URLSearchParams(location.search);sessionStorage.setItem('bqa-auth-ret',JSON.stringify({code:u.get('code'),error:u.get('error_description')||u.get('error')}));['code','error','error_code','error_description','state'].forEach(function(k){u.delete(k)});var q=u.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}
 try{var l=JSON.parse(localStorage.getItem('bqa-lang')||'null'),a=d.getAttribute('data-alt');if(l&&a&&l!==d.lang&&!/[?&]lang=/.test(location.search))location.replace(a+location.search+location.hash)}catch(e){}})();</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -47,8 +49,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="../../css/style.css?v=968d4e1d">
-<link rel="stylesheet" href="../../css/components.css?v=feaaada2">
+<link rel="stylesheet" href="../../css/style.css?v=8200d135">
+<link rel="stylesheet" href="../../css/components.css?v=0ebbd373">
 </head>
 <body data-page="progress">
 <!-- Google Tag Manager (noscript) -->
@@ -64,7 +66,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </nav>
     <div class="header-actions">
       <a class="progress-pill" href="../pages/progress" aria-current="page"><span class="pill-ring" aria-hidden="true"></span><span data-progress-pct>0%</span><span class="pill-label">Progress</span></a>
-      <div class="lang-seg" role="group" aria-label="Bahasa / Language"><svg class="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a class="lang-opt" href="../../pages/progress" hreflang="ms" lang="ms" data-lang-switch="ms" title="Bahasa Melayu" aria-label="Bahasa Melayu">BM</a><span class="lang-opt is-cur" aria-current="true" lang="en" title="English"><span class="sr-only">English, </span>EN</span></div><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <div class="lang-seg" role="group" aria-label="Bahasa / Language"><svg class="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a class="lang-opt" href="../../pages/progress" hreflang="ms" lang="ms" data-lang-switch="ms" title="Bahasa Melayu" aria-label="Bahasa Melayu">BM</a><span class="lang-opt is-cur" aria-current="true" lang="en" title="English"><span class="sr-only">English, </span>EN</span></div><div class="theme-wrap"><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Choose theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-heart" viewBox="0 0 9 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h3v1H0zM4 2h5v1H4zM0 3h4v1H0zM5 3h4v1H5zM1 4h2v1H1zM4 4h4v1H4zM2 5h2v1H2zM5 5h2v1H5zM3 6h1v1H3zM5 6h1v1H5zM4 7h1v1H4z"/></svg></button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Choose theme" hidden>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-pick="light"><span class="sw sw-light" aria-hidden="true"></span>Light</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-pick="dark"><span class="sw sw-dark" aria-hidden="true"></span>Dark</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-pick="parade"><span class="sw sw-parade" aria-hidden="true"></span><span>Black Parade<small>Black &amp; silver marching band</small></span></button>
+        </div></div>
       <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -85,9 +92,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 id="sijil-h"><span aria-hidden="true">🎓</span> My certificate</h2>
       <div data-cert-body><p class="muted">Loading certificate…</p></div>
     </section>
-    <div class="box note" style="margin-top:32px">
-      <b>Where is your progress saved?</b> Only in <b>this browser's localStorage</b>. It is not sent to a server and <b>is not synced between devices or browsers</b>. If you use incognito mode, clear your browser data, or change phones, your progress will start over.
-    </div>
+    <section class="card acct-card" data-account hidden aria-live="polite"></section>
+    <div class="box note" style="margin-top:32px"><b>Where is your progress saved?</b> Only in <b>this browser's localStorage</b>. It is not sent to a server and <b>is not synced between devices or browsers</b>. If you use incognito mode, clear your browser data, or change phones, your progress will start over.</div>
     <div class="btn-row" style="margin-top:8px">
       <button type="button" class="btn danger" id="reset-progress">Reset all progress</button>
       <a class="btn ghost" href="../pages/learn">Keep learning</a>
@@ -141,9 +147,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="footer-privacy" id="privasi"><b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. We do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a></p>
   </div>
 </footer>
-<script src="../../js/main.js?v=c1a495dd" defer></script>
-<script src="../../js/pixel-kit.js?v=fb84ae61" defer></script>
-<script src="../../js/progress.js?v=44c8bcb7" defer></script>
+<script src="../../js/main.js?v=40a83fa8" defer></script>
+<script src="../../js/sync.js?v=d8c3e69a" defer></script>
+<script src="../../js/parade.js?v=f904dd55" defer></script>
+<script src="../../js/pixel-kit.js?v=3897df07" defer></script>
+<script src="../../js/progress.js?v=51ed82e5" defer></script>
 <script src="../../js/certificate.js?v=b39ec544" defer></script>
 </body>
 </html>

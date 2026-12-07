@@ -409,18 +409,25 @@ def test_12b_old_roadmap_progress_is_preserved(page):
 
 
 # ---------- 13. Theme switching ----------
+def pick_theme(page, name):
+    page.locator('[data-theme-toggle]').click()
+    expect(page.locator('#theme-menu')).to_be_visible()
+    page.get_by_role('menuitemradio', name=re.compile(name)).click()
+    expect(page.locator('#theme-menu')).to_be_hidden()
+
+
 def test_13_theme_switch_persists(page):
     page.emulate_media(color_scheme='light')
     page.goto('index.html')
     html = page.locator('html')
     expect(html).to_have_attribute('data-theme', 'light')
-    page.locator('[data-theme-toggle]').click()
+    pick_theme(page, 'Gelap')
     expect(html).to_have_attribute('data-theme', 'dark')
     bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
     assert bg == 'rgb(20, 16, 31)'
     page.goto('pages/glossary.html')
     expect(page.locator('html')).to_have_attribute('data-theme', 'dark')
-    page.locator('[data-theme-toggle]').click()
+    pick_theme(page, 'Cerah')
     expect(page.locator('html')).to_have_attribute('data-theme', 'light')
     page.reload()
     expect(page.locator('html')).to_have_attribute('data-theme', 'light')
@@ -853,3 +860,102 @@ def test_26c_ayam_gepuk_thank_you_and_home_card(page):
     card.locator('a.btn').click()
     page.wait_for_url(re.compile(r'/pages/sokong'))
     assert page.errors == []
+
+
+# ---------- 27. Tema Parade Hitam ----------
+def test_27_parade_theme_menu_and_persist(page):
+    page.emulate_media(color_scheme='light')
+    page.goto('pages/fundamentals.html')
+    html = page.locator('html')
+    btn = page.locator('[data-theme-toggle]')
+    expect(btn).to_have_attribute('aria-expanded', 'false')
+    btn.click()
+    expect(btn).to_have_attribute('aria-expanded', 'true')
+    items = page.get_by_role('menuitemradio')
+    expect(items).to_have_count(3)
+    expect(page.get_by_role('menuitemradio', name=re.compile('Cerah'))).to_have_attribute('aria-checked', 'true')
+    expect(page.get_by_role('menuitemradio', name=re.compile('Cerah'))).to_be_focused()
+    page.keyboard.press('ArrowDown'); page.keyboard.press('ArrowDown')
+    expect(page.get_by_role('menuitemradio', name=re.compile('Parade Hitam'))).to_be_focused()
+    page.keyboard.press('Enter')
+    expect(btn).to_be_focused()
+    expect(html).to_have_attribute('data-skin', 'parade')
+    expect(html).to_have_attribute('data-theme', 'light')
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(214, 211, 206)'
+    assert page.evaluate("getComputedStyle(document.querySelector('.site-header')).backgroundColor") == 'rgb(18, 16, 17)'
+    expect(page.locator('.page-hero canvas.parade-strip')).to_have_count(1)
+    expect(page.locator('#parade-font')).to_have_attribute('href', re.compile('Oswald'))
+    expect(page.locator('meta[name=theme-color]')).to_have_attribute('content', '#121011')
+    # Tanda selesai jadi butang perak uniform
+    page.locator('#sdlc .done-btn').click()
+    assert 'radial-gradient' in page.evaluate("getComputedStyle(document.querySelector('#sdlc .done-btn .ck'), '::before').backgroundImage")
+    # Kekal selepas reload & di page lain, dan dipakai sebelum page dilukis (tiada kelip tema lain)
+    page.goto('pages/learn.html')
+    expect(html).to_have_attribute('data-skin', 'parade')
+    assert page.evaluate("JSON.parse(localStorage.getItem('bqa-theme'))") == 'parade'
+    # Escape tutup menu; klik luar tutup menu
+    btn.click(); page.keyboard.press('Escape')
+    expect(page.locator('#theme-menu')).to_be_hidden()
+    btn.click(); page.locator('main').click(position={'x': 5, 'y': 300})
+    expect(page.locator('#theme-menu')).to_be_hidden()
+    # Balik ke Cerah: hiasan parade dibuang
+    pick_theme(page, 'Cerah')
+    expect(html).not_to_have_attribute('data-skin', 'parade')
+    expect(page.locator('canvas.parade-strip')).to_have_count(0)
+    assert not page.errors, page.errors
+
+
+def test_27b_parade_no_flash_on_load(browser, base_url):
+    ctx = make_context(browser, base_url)
+    ctx.add_init_script("localStorage.setItem('bqa-theme', JSON.stringify('parade'))")
+    pg = ctx.new_page()
+    seen = []
+    pg.on('domcontentloaded', lambda: seen.append(pg.evaluate("document.documentElement.getAttribute('data-skin')")))
+    pg.goto('index.html')
+    assert seen == ['parade']
+    expect(pg.locator('.hero canvas.parade-strip')).to_have_count(1)
+    ctx.close()
+
+
+@pytest.mark.parametrize('path', PAGES + ['en/index.html', 'en/pages/progress.html'])
+def test_27c_parade_every_page_no_errors(browser, base_url, path):
+    ctx = make_context(browser, base_url)
+    ctx.add_init_script("localStorage.setItem('bqa-theme', JSON.stringify('parade'))")
+    pg = ctx.new_page()
+    errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    pg.goto(path)
+    expect(pg.locator('html')).to_have_attribute('data-skin', 'parade')
+    if pg.locator('.page-hero, .hero').count():
+        expect(pg.locator('canvas.parade-strip')).to_have_count(1)
+    assert not errs, errs
+    ctx.close()
+
+
+def test_27d_parade_colours_pass_wcag_aa():
+    css = (SITE / 'css' / 'style.css').read_text(encoding='utf-8')
+    block = re.search(r':root\[data-skin="parade"\]\{(.*?)\}', css, re.S).group(1)
+    v = dict(re.findall(r'--([a-z0-9-]+):(#[0-9A-Fa-f]{6})', block))
+
+    def lum(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+    def ratio(a, b):
+        x, y = sorted([lum(v[a]), lum(v[b])], reverse=True)
+        return (x + 0.05) / (y + 0.05)
+    for fg, bg in [('ink', 'bg'), ('ink', 'surface'), ('ink', 'surface-2'), ('mute', 'bg'), ('mute', 'surface'), ('mute', 'surface-2'),
+                   ('primary', 'bg'), ('primary', 'surface'), ('primary', 'tint'), ('on-primary', 'primary'),
+                   ('primary', 'surface-2'), ('ok', 'ok-bg'), ('bad', 'bad-bg'), ('warn', 'warn-bg'), ('ink', 'code-bg')]:
+        assert ratio(fg, bg) >= 4.5, (fg, bg, round(ratio(fg, bg), 2))
+
+
+def test_27e_parade_name_per_language(page):
+    page.goto('en/index.html')
+    page.locator('[data-theme-toggle]').click()
+    expect(page.get_by_role('menuitemradio', name=re.compile('Black Parade'))).to_be_visible()
+    page.goto('index.html')
+    page.locator('[data-theme-toggle]').click()
+    expect(page.get_by_role('menuitemradio', name=re.compile('Parade Hitam'))).to_be_visible()

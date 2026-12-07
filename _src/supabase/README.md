@@ -1,0 +1,63 @@
+# Akaun Belajar QA: setup Supabase + Google
+
+Akaun membolehkan pengguna log masuk dengan Google dan menyelaraskan progress antara device.
+Kod dah siap (`js/sync.js`) tetapi **tak aktif** selagi `AUTH` dalam `_src/build.py` kosong.
+
+Kira-kira 30 minit. Semua percuma.
+
+## 1. Buat projek Supabase
+1. Daftar di https://supabase.com (boleh guna akaun GitHub).
+2. **New project**
+   - Name: `belajarqa`
+   - Region: **Southeast Asia (Singapore)**, paling dekat dengan Malaysia
+   - Database password: jana yang kuat dan simpan dalam password manager. Kod laman tak perlukan password ni.
+
+## 2. Cipta jadual progress
+1. Buka **SQL Editor > New query**.
+2. Tampal semua isi `_src/supabase/setup.sql`, kemudian tekan **Run**.
+3. Pastikan keluar "Success. No rows returned".
+
+## 3. Google OAuth client (Google Cloud Console)
+1. Pergi ke https://console.cloud.google.com, kemudian buat projek baru `Belajar QA`.
+2. Buka **APIs & Services > OAuth consent screen** (atau **Google Auth Platform**):
+   - App name: `Belajar QA`
+   - Support email: emel korang
+   - Audience: **External**
+   - Scopes: hanya `email`, `profile` dan `openid`. Ketiga-tiganya tak sensitif, jadi Google tak perlu semak app.
+   - **Publish app** (status *In production*). Kalau tak, hanya "test users" boleh log masuk.
+3. Buka **Credentials > Create credentials > OAuth client ID**:
+   - Type: **Web application**
+   - Authorized redirect URIs: `https://<PROJEK>.supabase.co/auth/v1/callback`
+     (salin URL tepat dari Supabase: **Authentication > Sign In / Providers > Google**)
+4. Salin **Client ID** dan **Client secret**.
+
+## 4. Sambung Google ke Supabase
+1. Dalam Supabase, buka **Authentication > Sign In / Providers > Google**, kemudian **Enable**.
+2. Tampal Client ID dan Client secret, kemudian **Save**.
+   Client secret hanya disimpan dalam Supabase. Jangan letak dalam repo atau beri kepada sesiapa.
+
+## 5. URL yang dibenarkan
+Dalam Supabase, buka **Authentication > URL Configuration**:
+- Site URL: `https://belajarqa.github.io`
+- Redirect URLs: tambah `https://belajarqa.github.io/**`
+  (pilihan, untuk cuba di komputer sendiri: `http://localhost:8000/**`)
+
+## 6. Aktifkan di laman
+1. Dalam Supabase, buka **Project Settings > API Keys** dan salin:
+   - **Project URL** (`https://xxxx.supabase.co`)
+   - **Publishable key** (`sb_publishable_...`), atau **anon public** key untuk projek lama
+2. Isi `AUTH` dalam `_src/build.py`:
+   ```python
+   AUTH = {'url': 'https://xxxx.supabase.co', 'key': 'sb_publishable_...'}
+   ```
+   Kedua-duanya memang awam. Keselamatan datang dari Row Level Security dalam `setup.sql`:
+   setiap pengguna hanya boleh baca dan tulis progress sendiri.
+   **JANGAN** guna `service_role` atau secret key.
+3. Kemas kini ujian `test_a11` (ia memastikan AUTH kosong), kemudian `python3 _src/build.py` dan commit.
+
+## Perlu tahu
+- **Projek percuma "tidur" selepas 7 hari tanpa aktiviti.** Kalau tiada sesiapa log masuk seminggu,
+  buka dashboard Supabase dan tekan *Restore*. Semakan harian (GitHub Actions) boleh ditambah untuk ping projek supaya ia kekal aktif.
+- Had percuma: 50,000 pengguna aktif sebulan, database 500 MB. Satu pengguna guna kira-kira 2–20 KB.
+- Padam akaun: pengguna sendiri boleh padam di page **Progress saya** (fungsi `delete_my_account`).
+- Teks privasi di footer dan page Progress bertukar automatik bila `AUTH` diisi.

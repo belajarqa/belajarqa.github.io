@@ -76,31 +76,56 @@
     return fallback();
   };
 
-  /* ---------- Tema ---------- */
+  /* ---------- Tema: Cerah / Gelap / Parade Hitam ----------
+     'parade' = data-theme="light" + data-skin="parade" (warna, font & pixel art sendiri). */
+  var THEMES = { light: '#7954DB', dark: '#14101F', parade: '#121011' };
   function currentTheme() {
+    if (root.getAttribute('data-skin') === 'parade') return 'parade';
     var t = root.getAttribute('data-theme');
     if (t) return t;
     return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  function setThemeLabel(btn) {
-    var dark = currentTheme() === 'dark';
-    btn.setAttribute('aria-label', dark ? BQA.t('Tukar ke tema cerah', 'Switch to light theme') : BQA.t('Tukar ke tema gelap', 'Switch to dark theme'));
-    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  function loadParade() {
+    if (!doc.getElementById('parade-font')) {
+      var f = doc.createElement('link'); f.rel = 'stylesheet'; f.id = 'parade-font';
+      f.href = 'https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap'; doc.head.appendChild(f);
+    }
   }
+  BQA.setTheme = function (t) {
+    if (!THEMES[t]) t = 'light';
+    root.setAttribute('data-theme', t === 'parade' ? 'light' : t);
+    if (t === 'parade') { root.setAttribute('data-skin', 'parade'); loadParade(); } else root.removeAttribute('data-skin');
+    var meta = doc.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEMES[t]);
+    doc.querySelectorAll('[data-theme-pick]').forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-theme-pick') === t ? 'true' : 'false'); });
+    doc.dispatchEvent(new CustomEvent('bqa:theme', { detail: { theme: t } }));
+  };
   function initTheme() {
-    if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', currentTheme());
-    doc.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-      setThemeLabel(btn);
-      btn.addEventListener('click', function () {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        BQA.ls.set('bqa-theme', next);
-        setThemeLabel(btn);
-        var meta = doc.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', next === 'dark' ? '#14101F' : '#7954DB');
+    var t = currentTheme();
+    BQA.setTheme(t);
+    var btn = doc.querySelector('[data-theme-toggle]'), menu = doc.getElementById('theme-menu');
+    if (!btn || !menu) return;
+    var items = [].slice.call(menu.querySelectorAll('[data-theme-pick]'));
+    function open(on, focus) {
+      menu.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on && focus) (menu.querySelector('[aria-checked="true"]') || items[0]).focus();
+    }
+    btn.addEventListener('click', function () { open(menu.hidden, true); });
+    items.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        var next = b.getAttribute('data-theme-pick');
+        BQA.setTheme(next); BQA.ls.set('bqa-theme', next);
         BQA.track('theme_toggle', { theme: next });
+        open(false); btn.focus();
+      });
+      b.addEventListener('keydown', function (e) {
+        var k = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); items[(i + k + items.length) % items.length].focus(); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); items[e.key === 'Home' ? 0 : items.length - 1].focus(); }
       });
     });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+    doc.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) open(false); });
   }
 
   /* ---------- Navigasi mobile ---------- */

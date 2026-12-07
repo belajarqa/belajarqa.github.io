@@ -37,6 +37,13 @@
       X: dark ? '#4A3F66' : '#CFC6E3',    // badge berkunci
       Z: dark ? '#2C2442' : '#E6E0F2'     // badge berkunci (dalam)
     };
+    /* Tema Parade Hitam: uniform hitam, kulit pucat, rambut perak platinum, perak & merah tirai */
+    if (doc.documentElement.getAttribute('data-skin') === 'parade') {
+      C.parade = true;
+      C.H = '#F7F6F3'; C.S = '#F1E6DC'; C.E = '#141213'; C.B = '#141213'; C.P = '#2B2627'; C.F = '#141213';
+      C.L = 'rgba(20,18,19,.18)'; C.W = '#8C8782'; C.k = '#141213'; C.R = '#9B111E';
+      C.sky1 = '#8C8782'; C.sky2 = '#9B111E'; C.X = '#B3AEA8'; C.Z = '#E6E3DE';
+    }
     return C;
   }
   readColors();
@@ -244,7 +251,7 @@
   var themeFns = [];
   function onTheme(fn) { themeFns.push(fn); }
   new MutationObserver(function () { readColors(); themeFns = themeFns.filter(function (f) { return f() !== false; }); })
-    .observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    .observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-skin', 'class'] });
 
   /* ================= Scene siap guna ================= */
 

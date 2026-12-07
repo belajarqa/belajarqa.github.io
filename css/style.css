@@ -120,6 +120,20 @@ hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
 .theme-toggle .i-sun{display:none}
 :root[data-theme="dark"] .theme-toggle .i-sun{display:block}
 :root[data-theme="dark"] .theme-toggle .i-moon{display:none}
+:root[data-skin="parade"] .theme-toggle .i-sun,:root[data-skin="parade"] .theme-toggle .i-moon{display:none}
+.theme-toggle .i-heart{display:none;width:18px;height:16px;color:var(--primary)}
+:root[data-skin="parade"] .theme-toggle .i-heart{display:block}
+.theme-wrap{position:relative}
+.theme-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:200px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.theme-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink);font:600 .92rem var(--font-body);text-align:left;cursor:pointer}
+.theme-menu button:hover,.theme-menu button:focus-visible{background:var(--tint)}
+.theme-menu button[aria-checked="true"]{color:var(--primary)}
+.theme-menu button[aria-checked="true"]::after{content:"✓";margin-left:auto;font-weight:800}
+.theme-menu small{display:block;font-weight:500;font-size:.76rem;color:var(--mute)}
+.theme-menu .sw{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.sw-light{background:linear-gradient(135deg,#F6F4FA 50%,#7954DB 50%)}
+.sw-dark{background:linear-gradient(135deg,#14101F 50%,#B79AF7 50%)}
+.sw-parade{background:linear-gradient(135deg,#D6D3CE 0 40%,#141213 40% 60%,#9B111E 60%);border-radius:3px!important}
 .nav-toggle{display:none}
 
 /* Main layout */
@@ -260,3 +274,122 @@ a.lang-opt:hover{color:var(--primary);background:var(--tint)}
 @media (max-width:400px){.header-actions{gap:6px}}
 @media (max-width:380px){.header-actions{gap:5px}.icon-btn{width:36px;height:36px}.lang-seg{height:36px}.progress-pill{padding:6px 9px;gap:6px}}
 @media (max-width:340px){.site-header .brand>span:not(.brand-mark){display:none}}
+
+/* ================= Tema "Parade Hitam" =================
+   Rujukan gaya: pancaragam perarakan. Latar konkrit kelabu, uniform hitam dengan jalur perak (piping),
+   tirai pentas merah. Pixel art asal (js/parade.js). Tiada logo, watak atau muka sebenar mana-mana band.
+   Aktif bila <html data-skin="parade"> (asas tema cerah). Warna lulus WCAG AA (ujian test_27d).
+   Font kepala Oswald dimuat hanya bila tema ni dipilih. */
+:root[data-skin="parade"]{
+  --bg:#D6D3CE; --surface:#F3F1ED; --surface-2:#E6E3DE;
+  --ink:#141213; --mute:#4A4643; --mute-card:#4A4643; --line:#B3AEA8;
+  --primary:#9B111E; --primary-hover:#7E0C17; --on-primary:#FFFFFF;
+  --deep:#121011; --lavender:#8C8782; --tint:#EFDCDD;
+  --ok:#11652F; --ok-bg:#DDEEDF; --bad:#9E1B12; --bad-bg:#F6DEDB; --warn:#7A4800; --warn-bg:#F4E7CC;
+  --code-bg:#E8E5E0;
+  --silver:#CFCBC5;
+  --piping:linear-gradient(#141213 0 3px,var(--silver) 3px 5px,#141213 5px 8px);
+  --radius:3px; --radius-sm:2px; --radius-lg:4px;
+  --shadow-sm:3px 3px 0 rgba(20,18,19,.9); --shadow:4px 4px 0 #141213; --shadow-lg:6px 6px 0 #141213;
+  --font-display:"Oswald",var(--font-head);
+  color-scheme:light;
+}
+/* Konkrit: bintik halus + bayang tepi */
+:root[data-skin="parade"] body{background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 50% 30%,transparent 55%,rgba(20,18,19,.18)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-attachment:fixed}
+:root[data-skin="parade"] h1,:root[data-skin="parade"] h2{font-family:var(--font-display);font-weight:700;letter-spacing:.01em}
+:root[data-skin="parade"] h2{font-weight:600}
+:root[data-skin="parade"] h1{text-transform:uppercase;letter-spacing:.02em}
+:root[data-skin="parade"] .toc h2,:root[data-skin="parade"] .footer-grid h2{font-family:var(--font-head);font-weight:800}
+
+/* Header = uniform hitam dengan piping perak */
+:root[data-skin="parade"] .site-header{--bg:#121011;--surface:#1C1A1A;--surface-2:#262323;--ink:#EEEBE6;--mute:#B9B4AE;--line:#3E3A3A;
+  --primary:#F06A73;--on-primary:#121011;--tint:#2E1B1D;color:var(--ink);background:#121011;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
+:root[data-skin="parade"] .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:var(--piping)}
+:root[data-skin="parade"] .brand{font-family:var(--font-display);font-weight:700;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase}
+:root[data-skin="parade"] .brand-mark{background:#141213;color:#fff;border:2px solid var(--silver);border-radius:2px;
+  box-shadow:inset 0 0 0 2px #141213,inset 0 0 0 3px var(--silver)}
+
+/* Butang: hitam berpiping perak, bayang merah */
+:root[data-skin="parade"] .btn{border-radius:2px;text-transform:uppercase;letter-spacing:.06em}
+:root[data-skin="parade"] .btn:where(:not(.danger,.soft,.ghost,.google-btn,.ayam-pay,.coffee)){--b:#141213;color:#fff;
+  box-shadow:inset 0 0 0 2px #141213,inset 0 0 0 3px var(--silver),4px 4px 0 var(--primary)}
+:root[data-skin="parade"] .btn:where(:not(.danger,.soft,.ghost,.google-btn,.ayam-pay,.coffee)):hover{--b:var(--primary)}
+:root[data-skin="parade"] .btn.ghost{--b:#141213;color:#141213;box-shadow:3px 3px 0 #141213}
+:root[data-skin="parade"] .site-header .btn.ghost{--b:var(--silver);color:var(--ink)}
+
+/* Kad & kotak: kertas poster, bingkai hitam, bayang keras */
+:root[data-skin="parade"] .card,:root[data-skin="parade"] .cert-box,:root[data-skin="parade"] .acct-card{border:2px solid #141213;box-shadow:var(--shadow)}
+:root[data-skin="parade"] .section.alt{background:rgba(243,241,237,.6);border-color:#141213}
+
+/* Garis bawah tajuk page & atas footer: piping uniform */
+:root[data-skin="parade"] .page-hero::after{left:0;right:0;width:auto;transform:none;bottom:-4px;height:8px;background:var(--piping)}
+:root[data-skin="parade"] .site-footer{position:relative;background:var(--deep);border-top:0}
+:root[data-skin="parade"] .site-footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:var(--piping)}
+
+/* Pill progress: hati pixel retak (merah) yang terisi dari bawah */
+:root[data-skin="parade"] .pill-ring{width:18px;height:16px;border-radius:0;
+  background:linear-gradient(to top,var(--primary) calc(var(--p)*1%),var(--line) 0);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%209%208'%20shape-rendering='crispEdges'%3E%3Crect%20x=%221%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%220%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%228%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%220%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%224%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%228%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%220%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%228%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%224%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%226%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%226%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%224%22%20y=%227%22%20width=%221%22%20height=%221%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%209%208'%20shape-rendering='crispEdges'%3E%3Crect%20x=%221%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%220%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%220%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%228%22%20y=%221%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%220%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%224%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%228%22%20y=%222%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%220%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%228%22%20y=%223%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%221%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%224%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%227%22%20y=%224%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%222%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%226%22%20y=%225%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%223%22%20y=%226%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%225%22%20y=%226%22%20width=%221%22%20height=%221%22/%3E%3Crect%20x=%224%22%20y=%227%22%20width=%221%22%20height=%221%22/%3E%3C/svg%3E") center/contain no-repeat}
+:root[data-skin="parade"] .pill-ring::after{display:none}
+
+/* Tanda selesai: butang perak uniform */
+:root[data-skin="parade"] .done-btn{border-radius:2px;border-color:#141213}
+:root[data-skin="parade"] .done-btn .ck{font-size:0;border-color:#141213}
+:root[data-skin="parade"] .done-btn .ck::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--lavender)}
+:root[data-skin="parade"] .done-btn[aria-pressed="true"]{background:#141213;border-color:#141213;color:#fff}
+:root[data-skin="parade"] .done-btn[aria-pressed="true"] .ck{background:#141213;border-color:var(--silver)}
+:root[data-skin="parade"] .done-btn[aria-pressed="true"] .ck::before{border:0;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#CFCBC5 40%,#6F6A65 100%)}
+:root[data-skin="parade"] .toc a .tick{color:var(--primary)}
+
+/* Jalur perarakan pixel (js/parade.js) */
+.parade-strip{display:block;width:100%;height:128px;margin-top:20px;image-rendering:pixelated;pointer-events:none}
+.parade-row{position:relative;z-index:1}
+@media (max-width:640px){.parade-strip{height:96px}}
+@media (max-width:480px){:root[data-skin="parade"] .brand{font-size:1.02rem;letter-spacing:0;gap:8px}
+  :root[data-skin="parade"] .brand-mark{width:30px;height:30px}}
+:root[data-skin="parade"] .path-card .num{color:transparent;-webkit-text-stroke:1.5px #141213;font-family:var(--font-display)}
+
+/* Practice Lab (homepage): panel uniform hitam, piping perak, jalur braid */
+:root[data-skin="parade"] .cta-band{background:#121011;color:#EEEBE6;border:2px solid #141213;border-radius:2px;padding:44px 44px 44px 92px;
+  box-shadow:inset 0 0 0 8px #121011,inset 0 0 0 10px var(--silver),6px 6px 0 var(--primary)}
+:root[data-skin="parade"] .cta-band::before{content:"";position:absolute;left:30px;top:30px;bottom:30px;width:34px;
+  background:radial-gradient(circle at 50% 7px,#fff 0 1.5px,var(--silver) 2px 4px,transparent 4.5px) 0 0/34px 22px,
+             linear-gradient(var(--silver) 0 3px,transparent 3px) 0 5.5px/34px 22px;opacity:.95}
+:root[data-skin="parade"] .cta-band .eyebrow{color:#F06A73!important}
+:root[data-skin="parade"] .cta-band h2{color:#fff}
+:root[data-skin="parade"] .cta-band p{color:#C9C4BE}
+:root[data-skin="parade"] .cta-band .btn:not(.ghost){--b:var(--silver);background:var(--silver);color:#141213;box-shadow:4px 4px 0 var(--primary)}
+:root[data-skin="parade"] .cta-band .btn:not(.ghost):hover{--b:#fff;background:#fff}
+:root[data-skin="parade"] .cta-band .btn.ghost{--b:var(--silver);color:#fff;border-color:var(--silver);box-shadow:none}
+:root[data-skin="parade"] .cta-band .btn.ghost:hover{background:rgba(255,255,255,.08)}
+:root[data-skin="parade"] .lab-list li{background:#1C1A1A;border:1px solid #3E3A3A;border-left:4px solid var(--silver);border-radius:2px;color:#EEEBE6}
+@media (max-width:640px){:root[data-skin="parade"] .cta-band{padding:28px 22px 28px 62px}
+  :root[data-skin="parade"] .cta-band::before{left:18px;top:22px;bottom:22px;width:26px;background-size:26px 22px,26px 22px}}
+
+/* Sokong: tiket konsert (kertas, bingkai hitam, tepi merah berlubang) */
+:root[data-skin="parade"] .support-card{background:var(--surface);border:2px solid #141213;border-left:0;border-radius:2px;padding-left:44px;box-shadow:var(--shadow)}
+:root[data-skin="parade"] .support-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;
+  background:radial-gradient(circle at 22px 50%,var(--bg) 0 5px,transparent 5.5px) 0 0/22px 18px,var(--primary);border-right:2px dashed #141213}
+:root[data-skin="parade"] .support-card h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem}
+:root[data-skin="parade"] .btn.coffee{background:#141213;color:#fff;border-color:#141213;
+  box-shadow:inset 0 0 0 2px #141213,inset 0 0 0 3px var(--silver),4px 4px 0 var(--primary)}
+:root[data-skin="parade"] .btn.coffee:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* Kaunter pelawat: TV hitam berbingkai perak, nombor merah menyala, dalam bingkai poster */
+:root[data-skin="parade"] .tv{background:var(--surface);border:2px solid #141213;border-radius:2px;box-shadow:var(--shadow)}
+:root[data-skin="parade"] .tv-count{font-family:var(--font-display);font-weight:700}
+:root[data-skin="parade"] .tv-art svg{filter:drop-shadow(4px 4px 0 rgba(20,18,19,.85))}
+:root[data-skin="parade"] .tv-art [fill="#D8432F"]{fill:#1C1A1A}
+:root[data-skin="parade"] .tv-art [fill="#F0694F"]{fill:#3A3434}
+:root[data-skin="parade"] .tv-art [fill="#A82E20"]{fill:#0B0A0A}
+:root[data-skin="parade"] .tv-art [fill="#2A120E"],:root[data-skin="parade"] .tv-art [fill="#2B211C"]{fill:#0B0A0A}
+:root[data-skin="parade"] .tv-art [fill="#B07A43"],:root[data-skin="parade"] .tv-art [fill="#E9D7B5"],:root[data-skin="parade"] .tv-art [fill="#C9A27A"]{fill:#CFCBC5}
+:root[data-skin="parade"] .tv-art [fill="#7A4E26"],:root[data-skin="parade"] .tv-art [fill="#5A4A40"]{fill:#77716B}
+:root[data-skin="parade"] .tv-art [fill="#14241B"]{fill:#1A0B0D}
+:root[data-skin="parade"] .tv-art [fill="#1A3024"]{fill:#260E12}
+:root[data-skin="parade"] .tv-art [fill="#6E8577"]{fill:#7A3A42}
+:root[data-skin="parade"] .tv-art [fill="#D9E6DD"]{fill:#F6D9DC}
+:root[data-skin="parade"] .tv-art [fill="#8DF0B0"]{fill:#FF5A66}
+:root[data-skin="parade"] .tv-art [fill="#FF5A3D"]{fill:#FF5A66}
+@media (max-width:600px){:root[data-skin="parade"] .support-card{padding-bottom:104px}}
