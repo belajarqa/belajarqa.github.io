@@ -908,11 +908,11 @@ def test_27_parade_theme_menu_and_persist(page):
 def test_27b_parade_no_flash_on_load(browser, base_url):
     ctx = make_context(browser, base_url)
     ctx.add_init_script("localStorage.setItem('bqa-theme', JSON.stringify('parade'))")
+    # Rekod tema di dalam page itu sendiri, pada saat CSS pertama dilukis (bukan dari Python, supaya tiada isu masa)
+    ctx.add_init_script("document.addEventListener('readystatechange', function () { if (!window.__skin) window.__skin = document.documentElement.getAttribute('data-skin') || 'none'; })")
     pg = ctx.new_page()
-    seen = []
-    pg.on('domcontentloaded', lambda: seen.append(pg.evaluate("document.documentElement.getAttribute('data-skin')")))
     pg.goto('index.html')
-    assert seen == ['parade']
+    assert pg.evaluate('window.__skin') == 'parade'
     expect(pg.locator('.hero canvas.parade-strip')).to_have_count(1)
     ctx.close()
 
