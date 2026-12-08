@@ -955,7 +955,7 @@ def test_27d_parade_colours_pass_wcag_aa():
 def test_27e_parade_name_per_language(page):
     page.goto('en/index.html')
     page.locator('[data-theme-toggle]').click()
-    expect(page.get_by_role('menuitemradio', name=re.compile('Black Parade'))).to_be_visible()
+    expect(page.get_by_role('menuitemradio', name=re.compile('Midnight Parade'))).to_be_visible()
     page.goto('index.html')
     page.locator('[data-theme-toggle]').click()
     expect(page.get_by_role('menuitemradio', name=re.compile('Parade Hitam'))).to_be_visible()
