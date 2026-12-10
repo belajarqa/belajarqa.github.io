@@ -316,7 +316,7 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .ayam-opt:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 .ayam-total{margin:18px 0 10px;font-size:1.05rem}
 .ayam-total b{font:800 1.5rem var(--font-head)}
-.ayam-pays{display:grid;grid-template-columns:1.55fr 1fr;gap:10px}
+.ayam-pays{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(max-content,1fr);gap:10px}
 .ayam-pays[data-solo]{grid-template-columns:1fr}
 .ayam-pays[data-solo] .ayam-intl{display:none}
 .ayam-intl{flex-direction:column;gap:2px;padding:6px 10px;border-color:var(--line);min-width:0}
@@ -444,3 +444,11 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .acct-status[data-state="error"],.acct-status[data-state="offline"]{color:var(--ink)}
 .acct-card .btn-row{align-items:center}
 .acct-del{color:var(--bad);font-size:.9rem;margin-left:auto}
+.acct-card .acct-data{margin:14px 0 0}
+.acct-card .acct-data .linklike{font-size:inherit}
+
+/* ---------- Notis privasi (pages/privasi) ---------- */
+.privacy-notice h2{margin-top:40px}
+.privacy-notice h3{margin-top:24px}
+.privacy-notice .box.tip ul{margin-bottom:0}
+.privacy-notice td,.privacy-notice th{vertical-align:top}

@@ -1,6 +1,6 @@
 -- Belajar QA: jadual progress untuk akaun (Supabase).
 -- Jalankan SEKALI dalam Supabase: SQL Editor > New query > tampal semua > Run.
--- Selamat dijalankan semula (guna "if not exists" / "or replace").
+-- Selamat dijalankan semula (guna "if not exists" / "or replace"; jadual cron diganti ikut nama).
 --
 -- Setiap pengguna ada SATU baris: progress mereka dalam bentuk JSON (doc).
 -- Row Level Security: pengguna hanya boleh baca/tulis baris sendiri. Tiada akses tanpa log masuk.
@@ -51,3 +51,39 @@ $$;
 
 revoke execute on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- ---------- Tempoh simpanan (PDPA: Prinsip Penyimpanan) ----------
+-- Dijanjikan dalam Notis privasi (pages/privasi): akaun tak aktif 24 bulan dipadam, log log masuk dipadam selepas 90 hari.
+-- Guna pg_cron (Supabase: Database > Extensions > pg_cron). Baris di bawah aktifkannya kalau belum.
+create extension if not exists pg_cron with schema pg_catalog;
+
+-- Akaun tak aktif: tiada log masuk DAN tiada kemas kini progress selama 24 bulan. Progress ikut terpadam (on delete cascade).
+create or replace function public.purge_inactive_accounts() returns integer
+language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+  delete from auth.users u
+  where greatest(u.created_at, coalesce(u.last_sign_in_at, u.created_at),
+                 coalesce((select p.updated_at from public.progress p where p.user_id = u.id), u.created_at))
+        < now() - interval '24 months';
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- Log log masuk (alamat IP & browser) lebih 90 hari
+create or replace function public.purge_old_auth_logs() returns integer
+language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+  delete from auth.audit_log_entries where created_at < now() - interval '90 days';
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- Hanya pentadbir (cron) boleh jalankan; bukan pengguna laman
+revoke execute on function public.purge_inactive_accounts() from public, anon, authenticated;
+revoke execute on function public.purge_old_auth_logs() from public, anon, authenticated;
+
+-- Jalan setiap Ahad pukul 3 pagi (waktu UTC). cron.schedule dengan nama yang sama menggantikan jadual lama.
+select cron.schedule('bqa-purge-inactive-accounts', '17 3 * * 0', 'select public.purge_inactive_accounts()');
+select cron.schedule('bqa-purge-old-auth-logs', '27 3 * * 0', 'select public.purge_old_auth_logs()');

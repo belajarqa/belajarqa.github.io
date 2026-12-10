@@ -3,7 +3,7 @@
    - Page & data: cuba internet dulu (sentiasa terkini), guna salinan simpanan bila offline.
    - CSS/JS ada ?v=<hash>, jadi salinan simpanan selamat diguna terus.
    - Google Analytics/Tag Manager tak disentuh langsung. */
-var CACHE = 'bqa-c10f22416d';
+var CACHE = 'bqa-36cefb30cc';
 var FONTS = 'bqa-fonts';
 var PRECACHE = [
  "/pages/automation",
@@ -14,6 +14,7 @@ var PRECACHE = [
  "/pages/learn",
  "/pages/manual-testing",
  "/pages/practice-lab",
+ "/pages/privasi",
  "/pages/progress",
  "/pages/sokong",
  "/pages/start-here",
@@ -26,12 +27,13 @@ var PRECACHE = [
  "/en/pages/learn",
  "/en/pages/manual-testing",
  "/en/pages/practice-lab",
+ "/en/pages/privasi",
  "/en/pages/progress",
  "/en/pages/sokong",
  "/en/pages/start-here",
  "/en/pages/tools",
- "/css/components.css?v=0ebbd373",
- "/css/style.css?v=8200d135",
+ "/css/components.css?v=4ce70a37",
+ "/css/style.css?v=e51a2fd6",
  "/js/assessment.js?v=aaa7331a",
  "/js/ayam.js?v=395e0c9a",
  "/js/bugreport.js?v=029c7bc5",
@@ -44,7 +46,7 @@ var PRECACHE = [
  "/js/playground.js?v=43187323",
  "/js/progress.js?v=51ed82e5",
  "/js/quiz.js?v=cf465cdd",
- "/js/sync.js?v=d8c3e69a",
+ "/js/sync.js?v=ceb996b0",
  "/js/tv-counter.js?v=b414dd1c",
  "/data/cert-quiz.json",
  "/data/en/cert-quiz.json",

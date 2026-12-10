@@ -959,3 +959,24 @@ def test_27e_parade_name_per_language(page):
     page.goto('index.html')
     page.locator('[data-theme-toggle]').click()
     expect(page.get_by_role('menuitemradio', name=re.compile('Parade Hitam'))).to_be_visible()
+
+
+# ---------- 28. Notis privasi (PDPA): BM & English, dipaut dari footer ----------
+def test_28_privacy_notice_page(page):
+    page.goto('index.html')
+    page.locator('footer').get_by_role('link', name='Notis privasi', exact=True).click()
+    expect(page).to_have_url(re.compile(r'pages/privasi(\.html)?$'))
+    expect(page.locator('h1')).to_have_text('Notis privasi')
+    body = page.locator('main')
+    for h in ('Data yang kami kumpul', 'Berapa lama data disimpan', 'Hak korang', 'Jabatan Perlindungan Data Peribadi'):
+        expect(body).to_contain_text(h)
+    # Akaun belum aktif: tiada sebut Supabase / log masuk, tiada placeholder tertinggal
+    html_ = page.content()
+    assert 'Supabase' not in html_ and '{auth' not in html_ and '{contact}' not in html_
+    expect(body.get_by_role('link', name='borang feedback').first).to_have_attribute('href', re.compile('docs.google.com/forms'))
+    # Versi English
+    body.get_by_role('link', name='English').first.click()
+    expect(page).to_have_url(re.compile(r'en/pages/privasi(\.html)?$'))
+    expect(page.locator('h1')).to_have_text('Privacy notice')
+    expect(page.locator('main')).to_contain_text('Your rights')
+    expect(page.locator('footer').get_by_role('link', name='Privacy notice', exact=True)).to_be_visible()

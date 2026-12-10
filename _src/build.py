@@ -15,6 +15,9 @@ BASE = 'https://belajarqa.github.io/'
 # JANGAN letak service_role / secret key. Cara setup penuh: _src/supabase/README.md
 AUTH = {'url': '', 'key': ''}
 AUTH_ON = bool(AUTH['url'] and AUTH['key'])
+# Emel untuk permintaan privasi (PDPA: akses, betulkan, padam, aduan). Guna emel awam khas, bukan emel kerja peribadi.
+# Kosong = notis privasi arahkan ke borang feedback.
+PRIVACY_EMAIL = ''
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
@@ -50,6 +53,7 @@ STR = {
                resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja Ayam Gepuk 🍗',
                note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja.', note2='Progress disimpan dalam browser korang sahaja.',
                privacy='<b>Privasi:</b> Website ni guna Google Analytics (termasuk Google signals) untuk tahu berapa ramai pelawat, dari mana mereka datang dan anggaran umur, jantina dan minat secara kasar. Kaunter pelawat di homepage guna Abacus (abacus.jasoncameron.dev), yang kira sekali bagi setiap browser. Kami tak kumpul nama, email atau maklumat peribadi korang. <a href="https://policies.google.com/technologies/partner-sites?hl=ms" target="_blank" rel="noopener noreferrer">Cara Google guna data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=ms" target="_blank" rel="noopener noreferrer">Tak nak dijejak</a>',
+               privacy_link='Notis privasi', privacy_full='Notis privasi penuh',
                lessons='pelajaran', open_module='Buka modul', cert_h='Sijil modul', loading='Memuatkan…', cert_js='Sijil perlukan JavaScript.',
                toc_label='Isi kandungan page', toc_h='Dalam page ni', install='Dapatkan app', ebook='Ebook percuma 📘'),
     'en': dict(html='en', og='en_US', skip='Skip to content', home_label='Belajar QA, home page', menu='Main menu',
@@ -59,6 +63,7 @@ STR = {
                resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Treat us to Ayam Gepuk 🍗',
                note1='This content is general guidance only, not a job guarantee.', note2='Your progress is saved in your browser only.',
                privacy='<b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. We do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a>',
+               privacy_link='Privacy notice', privacy_full='Full privacy notice',
                lessons='lessons', open_module='Open module', cert_h='Module certificate', loading='Loading…', cert_js='Certificates need JavaScript.',
                toc_label='Page contents', toc_h='On this page', install='Install app', ebook='Free ebook 📘'),
 }
@@ -261,15 +266,18 @@ def footer(meta, root, lang='ms', home=''):
           <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{L['feedback']}</a></li>
           <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">{L['telegram']}</a></li>
           <li><a href="{home}pages/sokong.html">{L['coffee']}</a></li>
+          <li><a href="{home}pages/privasi.html">{L['privacy_link']}</a></li>
           <li><button type="button" class="linklike" data-install hidden><span aria-hidden="true">📲</span> {L['install']}</button></li>
         </ul>
       </div>
     </div>
     <div class="footer-note">
-      <span>© <span data-year>2026</span> Belajar QA. {L['note1']}</span>
-      <span>{L['note2_sync'] if AUTH_ON else L['note2']}</span>
+      <div class="footer-legal">
+        <span>© <span data-year>2026</span> Belajar QA. {L['note1']}</span>
+        <p class="footer-privacy" id="privasi">{L['privacy_sync'] if AUTH_ON else L['privacy']} · <a href="{home}pages/privasi.html">{L['privacy_full']}</a></p>
+      </div>
+      <span class="footer-store">{L['note2_sync'] if AUTH_ON else L['note2']}</span>
     </div>
-    <p class="footer-privacy" id="privasi">{L['privacy_sync'] if AUTH_ON else L['privacy']}</p>
   </div>
 </footer>
 <script src="{root}js/main.js" defer></script>
@@ -324,6 +332,15 @@ def build_page(src, lang):
         # Kad akaun (diisi oleh js/sync.js) + nota simpanan
         body = body.replace('{account}', '<section class="card acct-card" data-account hidden aria-live="polite"></section>\n'
                             f'    <div class="box note" style="margin-top:32px">{L["store_note_sync" if AUTH_ON else "store_note"]}</div>')
+    # Notis privasi: bahagian akaun hanya bila AUTH aktif; cara hubungi ikut PRIVACY_EMAIL
+    body = re.sub(r'\{auth:on\}(.*?)\{/auth\}', lambda m: m.group(1) if AUTH_ON else '', body, flags=re.S)
+    body = re.sub(r'\{auth:off\}(.*?)\{/auth\}', lambda m: '' if AUTH_ON else m.group(1), body, flags=re.S)
+    if '{contact}' in body:
+        if PRIVACY_EMAIL:
+            c = f'<a href="mailto:{html.escape(PRIVACY_EMAIL)}">{html.escape(PRIVACY_EMAIL)}</a>'
+        else:
+            c = f'<a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{"the feedback form" if lang == "en" else "borang feedback"}</a>'
+        body = body.replace('{contact}', c)
     if '{ayam' in body:
         p = AYAM['price']
         body = (body.replace('{ayam}', html.escape(json.dumps(AYAM), quote=True))

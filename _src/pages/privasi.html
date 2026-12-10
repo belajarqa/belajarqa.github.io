@@ -1,0 +1,96 @@
+<!--meta {"path":"pages/privasi.html","page":"privasi","nav":"",
+"title":"Notis Privasi | Belajar QA",
+"description":"Data apa yang Belajar QA kumpul, kenapa, di mana ia disimpan, berapa lama, dan hak korang di bawah Akta Perlindungan Data Peribadi 2010 (PDPA)."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Notis privasi</p>
+    <span class="eyebrow">PDPA</span>
+    <h1>Notis privasi</h1>
+    <p class="lead">Data apa yang kami kumpul, kenapa, di mana ia disimpan dan hak korang. Ringkas, tanpa bahasa undang-undang yang berbelit.</p>
+  </div>
+</div>
+<section class="section tight privacy-notice">
+  <div class="wrap narrow">
+    <p class="muted">Kemas kini terakhir: 8 Disember 2026. Notis ni ada dalam Bahasa Melayu dan <a href="../en/pages/privasi.html" hreflang="en" lang="en">English</a>.</p>
+
+    <div class="box tip">
+      <h2>Ringkasnya</h2>
+      <ul>
+        <li>Korang boleh guna Belajar QA <b>tanpa daftar</b>. Progress disimpan dalam browser korang sahaja.</li>
+        {auth:on}<li>Kalau korang <b>pilih</b> untuk log masuk dengan Google, kami simpan nama, emel dan progress korang supaya progress sama di semua device.</li>
+        <li>Korang boleh <b>muat turun</b> atau <b>padam</b> data akaun bila-bila masa di page <a href="{root}pages/progress.html">Progress saya</a>.</li>{/auth}
+        <li>Kami <b>tak jual</b> dan <b>tak kongsi</b> data peribadi korang untuk iklan.</li>
+      </ul>
+    </div>
+
+    <h2 id="siapa">1. Siapa kami</h2>
+    <p>Belajar QA (belajarqa.github.io) ialah platform percuma untuk belajar software testing, dikendalikan secara persendirian di Malaysia. Untuk sebarang soalan atau permintaan tentang data peribadi, hubungi kami melalui {contact}.</p>
+
+    <h2 id="data">2. Data yang kami kumpul</h2>
+    <h3>Bila korang guna laman tanpa log masuk</h3>
+    <div class="tw"><table>
+      <tr><th>Data</th><th>Di mana</th><th>Untuk apa</th></tr>
+      <tr><td>Progress, skor kuiz, tema, bahasa, draf test case dan bug report</td><td><b>Browser korang sahaja</b> (localStorage). Kami tak nampak data ni.</td><td>Supaya progress kekal bila korang datang semula</td></tr>
+      <tr><td>Page yang dibuka, jenis device, anggaran lokasi (bandar/negara), sumber lawatan, anggaran umur, jantina dan minat (Google signals)</td><td>Google Analytics</td><td>Tahu berapa ramai yang belajar dan bahagian mana yang perlu diperbaiki</td></tr>
+      <tr><td>Satu kiraan bagi setiap browser</td><td>Abacus (kaunter pelawat homepage)</td><td>Paparkan jumlah pelawat</td></tr>
+      <tr><td>Alamat IP (seperti semua laman web)</td><td>GitHub Pages (hosting) dan Google Fonts</td><td>Hantar page dan font ke browser korang</td></tr>
+    </table></div>
+    {auth:on}<h3>Bila korang log masuk dengan Google (pilihan)</h3>
+    <div class="tw"><table>
+      <tr><th>Data</th><th>Dari mana</th><th>Untuk apa</th></tr>
+      <tr><td>Nama, emel, URL gambar profil dan ID akaun Google</td><td>Google, bila korang setuju di skrin log masuk Google</td><td>Kenal pasti akaun korang dan paparkan nama di page Progress</td></tr>
+      <tr><td>Progress belajar: pelajaran siap, skor kuiz, latihan praktikal, penilaian kendiri, nama dan bahasa pada sijil</td><td>Browser korang</td><td>Segerak progress antara telefon, laptop dan browser lain</td></tr>
+      <tr><td>Masa daftar dan log masuk terakhir, alamat IP dan jenis browser semasa log masuk</td><td>Dicatat automatik oleh Supabase</td><td>Keselamatan akaun dan kesan penyalahgunaan</td></tr>
+    </table></div>
+    <p><b>Tidak</b> dihantar ke akaun: draf test case dan bug report (teks bebas yang mungkin ada maklumat peribadi), tema, bahasa dan undi 👍/👎. Ia kekal dalam browser korang sahaja.</p>
+    <p>Kami tak pernah nampak password Google korang. Log masuk diuruskan oleh Google.</p>{/auth}
+    <h3>Bila korang hubungi atau sokong kami</h3>
+    <p><b>Borang feedback</b> (Google Forms): apa yang korang isi dalam borang. <b>Belanja Ayam Gepuk</b>: bayaran diproses oleh toyyibPay atau Buy Me a Coffee. Kami mungkin nampak nama dan emel yang korang isi di sana untuk rekod transaksi, tapi kami <b>tak nampak</b> butiran kad atau akaun bank korang.</p>
+
+    <h2 id="asas">3. Asas kami proses data</h2>
+    <p>Kami proses data dengan <b>persetujuan</b> korang: bila korang guna laman, {auth:on}tekan "Log masuk dengan Google", {/auth}isi borang atau buat bayaran. Semua ciri ni pilihan. Korang boleh tarik balik persetujuan bila-bila masa {auth:on}dengan memadam akaun, {/auth}dengan <a href="https://tools.google.com/dlpage/gaoptout?hl=ms" target="_blank" rel="noopener noreferrer">menyekat Google Analytics</a> atau dengan menghubungi kami. Data yang korang tak bagi tak menghalang korang daripada belajar.</p>
+
+    <h2 id="pemproses">4. Siapa yang memproses data untuk kami</h2>
+    <p>Kami guna perkhidmatan pihak ketiga berikut. Mereka proses data untuk kami sahaja dan ada polisi privasi masing-masing.</p>
+    <ul>
+      {auth:on}<li><b>Supabase</b>: pangkalan data akaun dan progress, dihoskan di <b>Singapura</b>.</li>{/auth}
+      <li><b>Google</b>: {auth:on}log masuk, {/auth}Analytics, Fonts dan Forms.</li>
+      <li><b>GitHub</b>: hosting laman (GitHub Pages).</li>
+      <li><b>Abacus</b> (abacus.jasoncameron.dev): kaunter pelawat.</li>
+      <li><b>toyyibPay</b> dan <b>Buy Me a Coffee</b>: bayaran sukarela.</li>
+    </ul>
+    <p>Kami tak jual data, tak kongsi untuk iklan pihak ketiga, dan hanya dedahkan data kalau diwajibkan oleh undang-undang.</p>
+
+    <h2 id="luar-negara">5. Pemindahan ke luar Malaysia</h2>
+    <p>Sesetengah data disimpan di luar Malaysia: {auth:on}data akaun di Singapura (Supabase), yang ada undang-undang perlindungan data sendiri (PDPA Singapura), {/auth}manakala Google dan GitHub mungkin memproses data di Amerika Syarikat dan negara lain. Kami pilih pembekal yang ada langkah keselamatan dan perjanjian perlindungan data yang setara.</p>
+
+    <h2 id="tempoh">6. Berapa lama data disimpan</h2>
+    <ul>
+      <li><b>Data dalam browser</b>: sehingga korang tekan "Reset semua progress" atau kosongkan data browser.</li>
+      {auth:on}<li><b>Akaun dan progress</b>: sehingga korang padam akaun. Akaun yang <b>tak aktif selama 24 bulan</b> (tiada log masuk atau kemas kini progress) dipadam automatik.</li>
+      <li><b>Log log masuk</b> (IP dan browser): dipadam selepas <b>90 hari</b>.</li>
+      <li>Bila akaun dipadam, data dibuang dari pangkalan data dengan serta-merta. Salinan sandaran pembekal (jika ada) dipadam mengikut kitaran mereka.</li>{/auth}
+      <li><b>Google Analytics</b>: mengikut tempoh simpanan yang ditetapkan dalam Google Analytics (maksimum 14 bulan).</li>
+    </ul>
+
+    <h2 id="keselamatan">7. Keselamatan</h2>
+    <p>Laman dihantar melalui HTTPS sahaja.{auth:on} Setiap pengguna hanya boleh baca dan ubah data sendiri (Row Level Security dalam pangkalan data). Data disulitkan semasa disimpan oleh Supabase. Log masuk guna aliran OAuth PKCE, dan kod log masuk dibuang dari alamat page sebelum Analytics dimuat. Emel korang disembunyikan sebahagian di page Progress supaya tak terdedah pada skrin kongsi.{/auth}</p>
+    <p>Kalau berlaku pelanggaran data yang melibatkan data peribadi, kami akan maklumkan Pesuruhjaya Perlindungan Data Peribadi dan pengguna yang terjejas seperti yang dikehendaki oleh undang-undang.</p>
+
+    <h2 id="hak">8. Hak korang</h2>
+    <ul>
+      {auth:on}<li><b>Akses dan mudah alih data</b>: tekan <b>Muat turun data saya</b> di page <a href="{root}pages/progress.html">Progress saya</a> untuk dapat salinan semua data akaun dalam fail JSON.</li>
+      <li><b>Padam</b>: tekan <b>Padam akaun</b> di page Progress saya. Akaun dan progress dalam akaun dipadam terus.</li>
+      <li><b>Betulkan</b>: nama dan emel datang dari akaun Google korang. Nama pada sijil boleh diubah di page sijil.</li>{/auth}
+      {auth:off}<li>Kami tak simpan akaun atau progress korang di server. Semua ada dalam browser korang, dan korang boleh padam dengan butang <b>Reset semua progress</b> di page <a href="{root}pages/progress.html">Progress saya</a>.</li>{/auth}
+      <li><b>Tarik balik persetujuan</b> atau <b>minta maklumat</b> tentang data korang: hubungi kami melalui {contact}. Kami akan balas dalam tempoh 21 hari.</li>
+      <li><b>Aduan</b>: kalau korang tak puas hati, korang boleh hubungi <a href="https://www.pdp.gov.my" target="_blank" rel="noopener noreferrer">Jabatan Perlindungan Data Peribadi</a>.</li>
+    </ul>
+
+    <h2 id="bawah-umur">9. Pengguna bawah 18 tahun</h2>
+    <p>Belajar QA terbuka untuk semua. {auth:on}Kalau korang bawah 18 tahun, minta izin ibu bapa atau penjaga sebelum log masuk. {/auth}Ibu bapa atau penjaga boleh hubungi kami untuk minta data anak dipadam.</p>
+
+    <h2 id="perubahan">10. Perubahan pada notis ni</h2>
+    <p>Kalau kami ubah cara kami guna data, kami kemas kini page ni dan tarikh di atas. Perubahan besar akan diumumkan di laman dan <a href="https://t.me/belajarqa" target="_blank" rel="noopener noreferrer">channel Telegram</a>.</p>
+  </div>
+</section>

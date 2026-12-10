@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 SITE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'pages/start-here.html', 'pages/learn.html', 'pages/fundamentals.html',
          'pages/manual-testing.html', 'pages/automation.html', 'pages/tools.html', 'pages/practice-lab.html',
-         'pages/career.html', 'pages/glossary.html', 'pages/progress.html', 'pages/sokong.html', '404.html']
+         'pages/career.html', 'pages/glossary.html', 'pages/progress.html', 'pages/sokong.html', 'pages/privasi.html', '404.html']
 ANALYTICS = ('googletagmanager.com', 'google-analytics.com', 'analytics.google.com', 'doubleclick.net')
 
 

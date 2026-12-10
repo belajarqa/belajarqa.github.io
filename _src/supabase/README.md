@@ -15,7 +15,9 @@ Kira-kira 30 minit. Semua percuma.
 ## 2. Cipta jadual progress
 1. Buka **SQL Editor > New query**.
 2. Tampal semua isi `_src/supabase/setup.sql`, kemudian tekan **Run**.
-3. Pastikan keluar "Success. No rows returned".
+3. Pastikan keluar "Success" (baris terakhir memaparkan ID jadual cron).
+4. Semak jadual padam automatik: **Integrations > Cron** (atau `select jobname, schedule from cron.job;`).
+   Patut ada `bqa-purge-inactive-accounts` dan `bqa-purge-old-auth-logs`. Ini janji tempoh simpanan dalam Notis privasi.
 
 ## 3. Google OAuth client (Google Cloud Console)
 1. Pergi ke https://console.cloud.google.com, kemudian buat projek baru `Belajar QA`.
@@ -24,6 +26,8 @@ Kira-kira 30 minit. Semua percuma.
    - Support email: emel korang
    - Audience: **External**
    - Scopes: hanya `email`, `profile` dan `openid`. Ketiga-tiganya tak sensitif, jadi Google tak perlu semak app.
+   - **Branding**: App home page `https://belajarqa.github.io`, Privacy policy `https://belajarqa.github.io/pages/privasi`,
+     Authorized domain `belajarqa.github.io` (dan domain Supabase `supabase.co`).
    - **Publish app** (status *In production*). Kalau tak, hanya "test users" boleh log masuk.
 3. Buka **Credentials > Create credentials > OAuth client ID**:
    - Type: **Web application**
@@ -55,9 +59,20 @@ Dalam Supabase, buka **Authentication > URL Configuration**:
    **JANGAN** guna `service_role` atau secret key.
 3. Kemas kini ujian `test_a11` (ia memastikan AUTH kosong), kemudian `python3 _src/build.py` dan commit.
 
+## 7. PDPA: sebelum buka kepada pengguna
+1. **Emel privasi**: isi `PRIVACY_EMAIL` dalam `_src/build.py` dengan emel awam khas (cth. emel Gmail baru untuk Belajar QA,
+   bukan emel kerja). Kosong = Notis privasi guna borang feedback. Permintaan akses perlu dibalas dalam 21 hari.
+2. **Perjanjian pemprosesan data (DPA)**: dalam Supabase, buka **Organization settings > Legal documents** dan terima DPA.
+3. **Pengesahan dua faktor (MFA)** untuk akaun Supabase, Google Cloud dan GitHub yang mengurus laman ni.
+4. **Pelan pelanggaran data**: kalau data akaun bocor, maklumkan Pesuruhjaya Perlindungan Data Peribadi dalam 72 jam
+   dan pengguna yang terjejas. Langkah pertama: tukar kunci di Supabase (**Project Settings > API Keys**) dan semak log.
+5. Kalau cara data digunakan berubah, kemas kini `_src/pages/privasi.html` dan `_src/pages/en/privasi.html` (serta tarikh).
+
 ## Perlu tahu
 - **Projek percuma "tidur" selepas 7 hari tanpa aktiviti.** Kalau tiada sesiapa log masuk seminggu,
   buka dashboard Supabase dan tekan *Restore*. Semakan harian (GitHub Actions) boleh ditambah untuk ping projek supaya ia kekal aktif.
 - Had percuma: 50,000 pengguna aktif sebulan, database 500 MB. Satu pengguna guna kira-kira 2–20 KB.
 - Padam akaun: pengguna sendiri boleh padam di page **Progress saya** (fungsi `delete_my_account`).
+- Muat turun data: butang **Muat turun data saya** di page Progress (fail JSON: profil + progress).
+- Data yang disegerak sengaja minimum: draf test case dan bug report (teks bebas) kekal dalam browser je.
 - Teks privasi di footer dan page Progress bertukar automatik bila `AUTH` diisi.

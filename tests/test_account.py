@@ -68,6 +68,9 @@ class FakeSupabase:
         if u.path == '/auth/v1/logout':
             self.tokens.discard(tok)
             return reply(204)
+        if u.path == '/auth/v1/user' and req.method == 'GET':
+            return reply(200, {'id': UID, 'email': 'ali@contoh.my', 'created_at': '2026-01-02T03:04:05Z', 'last_sign_in_at': '2026-12-01T00:00:00Z',
+                               'app_metadata': {'provider': 'google'}, 'user_metadata': {'full_name': 'Ali Tester'}})
         if u.path == '/rest/v1/progress' and req.method == 'GET':
             assert q['user_id'] == f'eq.{UID}'
             return reply(200, [] if self.doc is None else [{'doc': self.doc}])
@@ -165,7 +168,8 @@ def test_a2_sign_in_uploads_existing_progress(apage, fake):
     expect(apage.locator('[data-account]')).to_contain_text('Progress yang dah ada dalam browser ni akan dibawa masuk')
     apage.get_by_role('button', name='Log masuk dengan Google').click()
     expect(apage.locator('.toast')).to_contain_text('Progress dari browser ni dah disimpan dalam akaun')
-    expect(apage.locator('[data-account]')).to_contain_text('ali@contoh.my')
+    expect(apage.locator('[data-account]')).to_contain_text('al•••@contoh.my')
+    expect(apage.locator('[data-account]')).not_to_contain_text('ali@contoh.my')
     assert 'code=' not in apage.url and re.search(r'pages/progress(\.html)?$', apage.url)
     assert not analytics
     until(apage, lambda: fake.doc is not None, 'upload')
@@ -309,18 +313,18 @@ def test_a10_merge_rules(apage):
       out.cut = M(D({[P]: {lessons: {a: 100, b: 300}}}, {[P]: 300}), D({[P]: {lessons: {}, cut: 200}}, {[P]: 200}), false).data[P].lessons;
       // Sambungan pertama: tiada yang dibuang walaupun akaun pernah reset
       out.first = M(D({[P]: {lessons: {a: 100}}}, {[P]: 100}), D({[P]: {lessons: {}, cut: 200}}, {[P]: 200}), true).data[P].lessons;
-      // Test case: dicantum ikut ID (sambungan pertama)
-      out.tc = M(D({'bqa-testcases': [{id: 'TC-1', s: 'local'}, {id: 'TC-2'}]}), D({'bqa-testcases': [{id: 'tc-1', s: 'server'}]}), true).data['bqa-testcases'];
+      // Draf teks bebas (test case, bug report) tak disegerak langsung (PDPA: data minimum)
+      out.tc = Object.keys(M(D({'bqa-testcases': [{id: 'TC-1'}], 'bqa-bug-draft': {title: 'x'}}), D({'bqa-testcases': [{id: 'tc-1'}]}), true).data);
       // Selepas itu: perubahan terbaru menang
       out.name = M(D({'bqa-cert-name': 'Baru'}, {'bqa-cert-name': 500}), D({'bqa-cert-name': 'Lama'}, {'bqa-cert-name': 400}), false).data['bqa-cert-name'];
-      out.del = 'bqa-bug-draft' in M(D({}, {'bqa-bug-draft': 900}), D({'bqa-bug-draft': {title: 'x'}}, {'bqa-bug-draft': 100}), false).data;
+      out.del = 'bqa-cert-name' in M(D({}, {'bqa-cert-name': 900}), D({'bqa-cert-name': 'Lama'}, {'bqa-cert-name': 100}), false).data;
       // Sijil: skor tertinggi
       out.cert = M(D({[P]: {certs: {m1: {score: 70, at: 5}}}}), D({[P]: {certs: {m1: {score: 90, at: 3}}}}), false).data[P].certs.m1.score;
       return out;
     }''')
     assert r['cut'] == {'b': 300}
     assert r['first'] == {'a': 100}
-    assert [t['id'] for t in r['tc']] == ['tc-1', 'TC-2']
+    assert r['tc'] == []
     assert r['name'] == 'Baru' and r['del'] is False and r['cert'] == 90
 
 
@@ -341,3 +345,53 @@ def test_a11_build_with_auth_enabled():
     assert 'sync.js' in f_ms
     for k in ('service_role', 'secret'):
         assert k not in json.dumps(ns['AUTH'])
+
+
+# ---------- A12. PDPA: muat turun data saya, emel disamarkan, pautan notis privasi ----------
+def test_a12_download_my_data(apage, fake):
+    apage.goto('pages/fundamentals.html')
+    apage.locator('#sdlc .done-btn').click()
+    sign_in(apage)
+    until(apage, lambda: fake.doc is not None, 'upload')
+    card = apage.locator('[data-account]')
+    expect(card.locator('small')).to_have_text('al•••@contoh.my')
+    expect(card.get_by_role('link', name='Notis privasi')).to_have_attribute('href', re.compile(r'pages/privasi$'))
+    with apage.expect_download() as dl:
+        card.get_by_role('button', name='Muat turun data saya').click()
+    d = dl.value
+    assert d.suggested_filename == 'belajarqa-data-saya.json'
+    data = json.loads(pathlib.Path(d.path()).read_text(encoding='utf-8'))
+    assert data['account']['email'] == 'ali@contoh.my' and data['account']['name'] == 'Ali Tester' and data['account']['id'] == UID
+    assert data['account']['created_at'] and 'sdlc' in data['progress']['data']['bqa-progress-v2']['lessons']
+
+
+# ---------- A13. PDPA: draf test case & bug report (teks bebas) tak dihantar ke akaun ----------
+def test_a13_free_text_drafts_stay_local(apage, fake):
+    apage.goto('pages/fundamentals.html')
+    apage.locator('#sdlc .done-btn').click()                           # ada progress untuk dihantar
+    apage.goto('pages/progress.html')
+    apage.evaluate("""() => { BQA.ls.set('bqa-testcases', [{id: 'TC-1', title: 'Login Siti 0123456789'}]);
+                             BQA.ls.set('bqa-bug-draft', {title: 'bug', steps: 'emel saya siti@contoh.my'}); }""")
+    sign_in(apage)
+    until(apage, lambda: fake.doc is not None, 'upload')
+    assert 'bqa-testcases' not in fake.doc['data'] and 'bqa-bug-draft' not in fake.doc['data']
+    assert 'siti' not in json.dumps(fake.doc).lower() and 'sdlc' in fake.doc['data']['bqa-progress-v2']['lessons']
+    assert local(apage, 'bqa-testcases')[0]['id'] == 'TC-1'           # masih dalam browser
+
+
+# ---------- A14. Notis privasi bila AUTH diisi: bahagian akaun & Supabase muncul ----------
+def test_a14_privacy_notice_with_auth(tmp_path):
+    src = (SITE / '_src' / 'build.py').read_text(encoding='utf-8')
+    off = "AUTH = {'url': '', 'key': ''}"
+    ns = {'__name__': 'bqa_build_test', '__file__': str(SITE / '_src' / 'build.py')}
+    exec(compile(src.replace(off, f"AUTH = {{'url': '{API}', 'key': '{KEY}'}}").replace("PRIVACY_EMAIL = ''", "PRIVACY_EMAIL = 'privasi@contoh.my'"),
+                 'build.py', 'exec'), ns)
+    for f in list((SITE / 'css').glob('*.css')) + list((SITE / 'js').glob('*.js')):
+        ns['_HASH'][f.relative_to(SITE).as_posix()] = 'test'
+    ns['SITE'] = tmp_path                                               # jangan tulis ganti fail sebenar
+    for lang, srcf in (('ms', 'pages/privasi.html'), ('en', 'pages/en/privasi.html')):
+        rel = ns['build_page'](SITE / '_src' / srcf, lang)
+        page = (tmp_path / rel).read_text(encoding='utf-8')
+        assert 'Supabase' in page and 'Singap' in page and '24' in page and '90' in page
+        assert 'mailto:privasi@contoh.my' in page
+        assert '{auth' not in page and '{/auth}' not in page and '{contact}' not in page

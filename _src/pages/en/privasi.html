@@ -1,0 +1,96 @@
+<!--meta {"path":"pages/privasi.html","page":"privasi","nav":"",
+"title":"Privacy Notice | Belajar QA",
+"description":"What data Belajar QA collects, why, where it is stored, for how long, and your rights under Malaysia's Personal Data Protection Act 2010 (PDPA)."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Privacy notice</p>
+    <span class="eyebrow">PDPA</span>
+    <h1>Privacy notice</h1>
+    <p class="lead">What data we collect, why, where it is stored and your rights. Short and in plain language.</p>
+  </div>
+</div>
+<section class="section tight privacy-notice">
+  <div class="wrap narrow">
+    <p class="muted">Last updated: 8 December 2026. This notice is available in English and <a href="../../pages/privasi.html" hreflang="ms" lang="ms">Bahasa Melayu</a>.</p>
+
+    <div class="box tip">
+      <h2>In short</h2>
+      <ul>
+        <li>You can use Belajar QA <b>without signing up</b>. Your progress is saved in your browser only.</li>
+        {auth:on}<li>If you <b>choose</b> to sign in with Google, we store your name, email and progress so your progress is the same on every device.</li>
+        <li>You can <b>download</b> or <b>delete</b> your account data at any time on the <a href="{root}pages/progress.html">My progress</a> page.</li>{/auth}
+        <li>We <b>never sell</b> your personal data or share it for advertising.</li>
+      </ul>
+    </div>
+
+    <h2 id="siapa">1. Who we are</h2>
+    <p>Belajar QA (belajarqa.github.io) is a free platform for learning software testing, run independently in Malaysia. For any question or request about your personal data, contact us through {contact}.</p>
+
+    <h2 id="data">2. Data we collect</h2>
+    <h3>When you use the site without signing in</h3>
+    <div class="tw"><table>
+      <tr><th>Data</th><th>Where</th><th>Why</th></tr>
+      <tr><td>Progress, quiz scores, theme, language, test case and bug report drafts</td><td><b>Your browser only</b> (localStorage). We cannot see this data.</td><td>So your progress is still there when you come back</td></tr>
+      <tr><td>Pages viewed, device type, approximate location (city/country), how you found us, rough age, gender and interests (Google signals)</td><td>Google Analytics</td><td>To know how many people are learning and which parts need improving</td></tr>
+      <tr><td>One count per browser</td><td>Abacus (home page visitor counter)</td><td>To show the visitor count</td></tr>
+      <tr><td>IP address (as with every website)</td><td>GitHub Pages (hosting) and Google Fonts</td><td>To deliver pages and fonts to your browser</td></tr>
+    </table></div>
+    {auth:on}<h3>When you sign in with Google (optional)</h3>
+    <div class="tw"><table>
+      <tr><th>Data</th><th>Source</th><th>Why</th></tr>
+      <tr><td>Name, email, profile picture URL and Google account ID</td><td>Google, when you agree on Google's sign-in screen</td><td>To identify your account and show your name on the Progress page</td></tr>
+      <tr><td>Learning progress: completed lessons, quiz scores, practice exercises, self-assessment, name and language on certificates</td><td>Your browser</td><td>To sync progress between your phone, laptop and other browsers</td></tr>
+      <tr><td>Sign-up and last sign-in times, IP address and browser type at sign-in</td><td>Logged automatically by Supabase</td><td>Account security and abuse detection</td></tr>
+    </table></div>
+    <p><b>Not</b> sent to your account: test case and bug report drafts (free text that may contain personal details), theme, language and 👍/👎 votes. These stay in your browser only.</p>
+    <p>We never see your Google password. Sign-in is handled by Google.</p>{/auth}
+    <h3>When you contact or support us</h3>
+    <p><b>Feedback form</b> (Google Forms): whatever you enter in the form. <b>Treat us to Ayam Gepuk</b>: payments are processed by toyyibPay or Buy Me a Coffee. We may see the name and email you enter there for transaction records, but we <b>never see</b> your card or bank details.</p>
+
+    <h2 id="asas">3. Why we are allowed to process data</h2>
+    <p>We process data with your <b>consent</b>: when you use the site, {auth:on}click "Sign in with Google", {/auth}fill in a form or make a payment. All of these are optional. You can withdraw consent at any time {auth:on}by deleting your account, {/auth}by <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">blocking Google Analytics</a> or by contacting us. Not giving data never stops you from learning.</p>
+
+    <h2 id="pemproses">4. Who processes data for us</h2>
+    <p>We use the following third-party services. They process data on our behalf only and have their own privacy policies.</p>
+    <ul>
+      {auth:on}<li><b>Supabase</b>: account and progress database, hosted in <b>Singapore</b>.</li>{/auth}
+      <li><b>Google</b>: {auth:on}sign-in, {/auth}Analytics, Fonts and Forms.</li>
+      <li><b>GitHub</b>: site hosting (GitHub Pages).</li>
+      <li><b>Abacus</b> (abacus.jasoncameron.dev): visitor counter.</li>
+      <li><b>toyyibPay</b> and <b>Buy Me a Coffee</b>: voluntary payments.</li>
+    </ul>
+    <p>We do not sell data, do not share it for third-party advertising, and only disclose it when required by law.</p>
+
+    <h2 id="luar-negara">5. Transfers outside Malaysia</h2>
+    <p>Some data is stored outside Malaysia: {auth:on}account data in Singapore (Supabase), which has its own data protection law (Singapore PDPA), while {/auth}Google and GitHub may process data in the United States and other countries. We choose providers with comparable security measures and data protection agreements.</p>
+
+    <h2 id="tempoh">6. How long data is kept</h2>
+    <ul>
+      <li><b>Data in your browser</b>: until you click "Reset all progress" or clear your browser data.</li>
+      {auth:on}<li><b>Account and progress</b>: until you delete your account. Accounts that are <b>inactive for 24 months</b> (no sign-in or progress update) are deleted automatically.</li>
+      <li><b>Sign-in logs</b> (IP and browser): deleted after <b>90 days</b>.</li>
+      <li>When an account is deleted, its data is removed from the database immediately. Provider backups (if any) are deleted on their own cycle.</li>{/auth}
+      <li><b>Google Analytics</b>: according to the retention period set in Google Analytics (up to 14 months).</li>
+    </ul>
+
+    <h2 id="keselamatan">7. Security</h2>
+    <p>The site is served over HTTPS only.{auth:on} Each user can only read and change their own data (Row Level Security in the database). Supabase encrypts data at rest. Sign-in uses the OAuth PKCE flow, and the sign-in code is removed from the page address before Analytics loads. Your email is partly hidden on the Progress page so it is not exposed on shared screens.{/auth}</p>
+    <p>If a breach involving personal data happens, we will notify the Personal Data Protection Commissioner and affected users as required by law.</p>
+
+    <h2 id="hak">8. Your rights</h2>
+    <ul>
+      {auth:on}<li><b>Access and data portability</b>: click <b>Download my data</b> on the <a href="{root}pages/progress.html">My progress</a> page to get a copy of all your account data as a JSON file.</li>
+      <li><b>Delete</b>: click <b>Delete account</b> on the My progress page. Your account and the progress in it are permanently deleted.</li>
+      <li><b>Correct</b>: your name and email come from your Google account. The name on certificates can be changed on the certificate page.</li>{/auth}
+      {auth:off}<li>We do not store an account or your progress on a server. Everything is in your browser, and you can delete it with the <b>Reset all progress</b> button on the <a href="{root}pages/progress.html">My progress</a> page.</li>{/auth}
+      <li><b>Withdraw consent</b> or <b>ask about</b> your data: contact us through {contact}. We will reply within 21 days.</li>
+      <li><b>Complaints</b>: if you are not satisfied, you can contact Malaysia's <a href="https://www.pdp.gov.my" target="_blank" rel="noopener noreferrer">Personal Data Protection Department</a>.</li>
+    </ul>
+
+    <h2 id="bawah-umur">9. Users under 18</h2>
+    <p>Belajar QA is open to everyone. {auth:on}If you are under 18, ask a parent or guardian before signing in. {/auth}Parents or guardians can contact us to ask for a child's data to be deleted.</p>
+
+    <h2 id="perubahan">10. Changes to this notice</h2>
+    <p>If we change how we use data, we will update this page and the date above. Major changes will be announced on the site and our <a href="https://t.me/belajarqa" target="_blank" rel="noopener noreferrer">Telegram channel</a>.</p>
+  </div>
+</section>

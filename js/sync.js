@@ -16,8 +16,9 @@
   var API = String(cfg.url).replace(/\/+$/, '');
   var P = BQA.progress, T = BQA.t;
   var SESSION = 'bqa-auth', STATE = 'bqa-sync', PKCE = 'bqa-pkce', RETURN = 'bqa-auth-ret';
-  /* Data yang diselaraskan. Tema, bahasa, kaunter pelawat dan undi 👍/👎 kekal dalam browser je. */
-  var KEYS = ['bqa-progress-v2', 'qa-progress', 'bqa-assessment', 'bqa-testcases', 'bqa-bug-draft', 'bqa-cert-name', 'bqa-cert-lang'];
+  /* Data yang diselaraskan (minimum yang perlu, PDPA). Tema, bahasa, kaunter pelawat, undi 👍/👎 dan
+     draf teks bebas (test case, bug report: mungkin ada maklumat peribadi) kekal dalam browser je. */
+  var KEYS = ['bqa-progress-v2', 'qa-progress', 'bqa-assessment', 'bqa-cert-name', 'bqa-cert-lang'];
   var PROGRESS = 'bqa-progress-v2';
 
   var raw = { get: BQA.ls.get, set: BQA.ls.set, del: BQA.ls.del };
@@ -87,11 +88,6 @@
         var o = {};
         [s, l].forEach(function (x) { var i; x = obj(x); for (i in x) o[i] = !!(o[i] || x[i]); });
         return o;
-      }
-      if (k === 'bqa-testcases' && Array.isArray(l) && Array.isArray(s)) {
-        var ids = {};
-        s.forEach(function (t) { ids[String(t && t.id).toLowerCase()] = 1; });
-        return s.concat(l.filter(function (t) { return !ids[String(t && t.id).toLowerCase()]; }));
       }
       if (k === 'bqa-assessment') return num(obj(l).at) > num(obj(s).at) ? l : s;
     }
@@ -298,7 +294,43 @@
     });
   };
 
+  /* ---------- Muat turun data saya (hak akses & mudah alih data, PDPA) ---------- */
+  A.exportData = function () {
+    return authed().then(function (s) {
+      return Promise.all([
+        api('GET', '/auth/v1/user', null, s.access_token),
+        api('GET', '/rest/v1/progress?select=doc,updated_at&user_id=eq.' + encodeURIComponent(s.user.id), null, s.access_token)
+      ]);
+    }).then(function (r) {
+      var u = obj(r[0]), m = obj(u.user_metadata), row = obj(r[1] && r[1][0]);
+      var out = {
+        about: T('Semua data yang Belajar QA simpan dalam akaun korang.', 'All data Belajar QA stores in your account.'),
+        exported_at: new Date().toISOString(),
+        account: { id: u.id, email: u.email, name: m.full_name || m.name || null, provider: obj(u.app_metadata).provider || 'google',
+                   created_at: u.created_at || null, last_sign_in_at: u.last_sign_in_at || null },
+        progress: row.doc || null, progress_updated_at: row.updated_at || null
+      };
+      var a = doc.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+      a.download = 'belajarqa-data-saya.json';
+      doc.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      BQA.track('account_export', {});
+      return out;
+    }, function (e) {
+      if (e.message !== 'signed-out') BQA.toast(T('Tak dapat muat turun sekarang. Cuba lagi bila online.', 'Couldn\'t download right now. Try again when you\'re online.'), 4000);
+      return null;
+    });
+  };
+
   /* ---------- Kad akaun (page Progress) ---------- */
+  /* Emel disamarkan (al•••@contoh.my) supaya tak terdedah pada skrin kongsi */
+  function maskEmail(e) {
+    var i = String(e || '').indexOf('@');
+    if (i < 1) return '';
+    return e.slice(0, i > 2 ? 2 : 1) + '•••' + e.slice(i);
+  }
+  var PRIVACY = (root.getAttribute('data-home') || '') + 'pages/privasi';
   function ago(t) {
     if (!t) return '';
     var m = Math.round((Date.now() - t) / 60000);
@@ -318,11 +350,13 @@
         '<p>' + T('Log masuk supaya progress korang selamat dan sama di telefon, laptop dan browser lain. Progress yang dah ada dalam browser ni akan dibawa masuk, tiada yang hilang.',
                   'Sign in to keep your progress safe and the same on your phone, laptop and other browsers. Progress already in this browser comes with you, nothing is lost.') + '</p>' +
         '<button type="button" class="btn google-btn" data-signin>' + GOOGLE + ' <span>' + T('Log masuk dengan Google', 'Sign in with Google') + '</span></button>' +
-        '<p class="muted acct-small">' + T('Percuma. Tak wajib: tanpa akaun, progress kekal dalam browser ni.', 'Free and optional: without an account, progress stays in this browser.') + '</p>';
+        '<p class="muted acct-small">' + T('Percuma. Tak wajib: tanpa akaun, progress kekal dalam browser ni. Kami simpan nama, emel dan progress korang sahaja. ',
+                                            'Free and optional: without an account, progress stays in this browser. We only store your name, email and progress. ') +
+        '<a href="' + PRIVACY + '">' + T('Notis privasi', 'Privacy notice') + '</a></p>';
       box.querySelector('[data-signin]').addEventListener('click', A.signIn);
       return;
     }
-    var st = state(), who = s.user.name || s.user.email || T('Akaun Google', 'Google account');
+    var st = state(), who = s.user.name || maskEmail(s.user.email) || T('Akaun Google', 'Google account');
     var msg = {
       syncing: T('Menyegerak…', 'Syncing…'),
       ok: T('Disegerakkan ', 'Synced ') + ago(st.last),
@@ -332,14 +366,17 @@
     }[A.status] || '';
     box.innerHTML = '<h2><span aria-hidden="true">☁️</span> ' + T('Akaun saya', 'My account') + '</h2>' +
       '<div class="acct-who"><span class="acct-ava" aria-hidden="true">' + esc((who.trim()[0] || '?').toUpperCase()) + '</span><span><b>' + esc(who) + '</b>' +
-      (s.user.name && s.user.email ? '<small>' + esc(s.user.email) + '</small>' : '') + '</span></div>' +
+      (s.user.name && s.user.email ? '<small title="' + esc(T('Emel disembunyikan sebahagian', 'Email partly hidden')) + '">' + esc(maskEmail(s.user.email)) + '</small>' : '') + '</span></div>' +
       '<p class="acct-status" data-sync-status data-state="' + esc(A.status) + '" role="status">' + esc(msg) + '</p>' +
       '<div class="btn-row"><button type="button" class="btn small soft" data-sync-now' + (A.status === 'syncing' ? ' disabled' : '') + '>' + T('Segerak sekarang', 'Sync now') + '</button>' +
       '<button type="button" class="btn small ghost" data-signout>' + T('Log keluar', 'Sign out') + '</button>' +
-      '<button type="button" class="linklike acct-del" data-delete-account>' + T('Padam akaun', 'Delete account') + '</button></div>';
+      '<button type="button" class="linklike acct-del" data-delete-account>' + T('Padam akaun', 'Delete account') + '</button></div>' +
+      '<p class="muted acct-small acct-data"><button type="button" class="linklike" data-export>' + T('Muat turun data saya', 'Download my data') + '</button> · ' +
+      '<a href="' + PRIVACY + '">' + T('Notis privasi', 'Privacy notice') + '</a></p>';
     box.querySelector('[data-sync-now]').addEventListener('click', function () { sync(); });
     box.querySelector('[data-signout]').addEventListener('click', A.signOut);
     box.querySelector('[data-delete-account]').addEventListener('click', A.deleteAccount);
+    box.querySelector('[data-export]').addEventListener('click', function () { A.exportData(); });
   }
 
   /* ---------- Mula ---------- */
