@@ -973,7 +973,7 @@ def test_28_privacy_notice_page(page):
     # Akaun belum aktif: tiada sebut Supabase / log masuk, tiada placeholder tertinggal
     html_ = page.content()
     assert 'Supabase' not in html_ and '{auth' not in html_ and '{contact}' not in html_
-    expect(body.get_by_role('link', name='borang feedback').first).to_have_attribute('href', re.compile('docs.google.com/forms'))
+    expect(body.get_by_role('link', name='privacy@belajarqa.my').first).to_have_attribute('href', 'mailto:privacy@belajarqa.my')
     # Versi English
     body.get_by_role('link', name='English').first.click()
     expect(page).to_have_url(re.compile(r'en/pages/privasi(\.html)?$'))

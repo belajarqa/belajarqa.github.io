@@ -17,7 +17,7 @@ AUTH = {'url': '', 'key': ''}
 AUTH_ON = bool(AUTH['url'] and AUTH['key'])
 # Emel untuk permintaan privasi (PDPA: akses, betulkan, padam, aduan). Guna emel awam khas, bukan emel kerja peribadi.
 # Kosong = notis privasi arahkan ke borang feedback.
-PRIVACY_EMAIL = ''
+PRIVACY_EMAIL = 'privacy@belajarqa.my'
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "

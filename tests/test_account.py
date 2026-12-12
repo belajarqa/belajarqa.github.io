@@ -384,7 +384,7 @@ def test_a14_privacy_notice_with_auth(tmp_path):
     src = (SITE / '_src' / 'build.py').read_text(encoding='utf-8')
     off = "AUTH = {'url': '', 'key': ''}"
     ns = {'__name__': 'bqa_build_test', '__file__': str(SITE / '_src' / 'build.py')}
-    exec(compile(src.replace(off, f"AUTH = {{'url': '{API}', 'key': '{KEY}'}}").replace("PRIVACY_EMAIL = ''", "PRIVACY_EMAIL = 'privasi@contoh.my'"),
+    exec(compile(src.replace(off, f"AUTH = {{'url': '{API}', 'key': '{KEY}'}}"),
                  'build.py', 'exec'), ns)
     for f in list((SITE / 'css').glob('*.css')) + list((SITE / 'js').glob('*.js')):
         ns['_HASH'][f.relative_to(SITE).as_posix()] = 'test'
@@ -393,5 +393,5 @@ def test_a14_privacy_notice_with_auth(tmp_path):
         rel = ns['build_page'](SITE / '_src' / srcf, lang)
         page = (tmp_path / rel).read_text(encoding='utf-8')
         assert 'Supabase' in page and 'Singap' in page and '24' in page and '90' in page
-        assert 'mailto:privasi@contoh.my' in page
+        assert 'mailto:privacy@belajarqa.my' in page
         assert '{auth' not in page and '{/auth}' not in page and '{contact}' not in page

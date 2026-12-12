@@ -60,7 +60,7 @@ Dalam Supabase, buka **Authentication > URL Configuration**:
 3. Kemas kini ujian `test_a11` (ia memastikan AUTH kosong), kemudian `python3 _src/build.py` dan commit.
 
 ## 7. PDPA: sebelum buka kepada pengguna
-1. **Emel privasi**: isi `PRIVACY_EMAIL` dalam `_src/build.py` dengan emel awam khas (cth. emel Gmail baru untuk Belajar QA,
+1. **Emel privasi**: `PRIVACY_EMAIL` = privacy@belajarqa.my (Cloudflare Email Routing ke Gmail pemilik). Kalau tukar, guna emel awam khas,
    bukan emel kerja). Kosong = Notis privasi guna borang feedback. Permintaan akses perlu dibalas dalam 21 hari.
 2. **Perjanjian pemprosesan data (DPA)**: dalam Supabase, buka **Organization settings > Legal documents** dan terima DPA.
 3. **Pengesahan dua faktor (MFA)** untuk akaun Supabase, Google Cloud dan GitHub yang mengurus laman ni.
