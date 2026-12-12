@@ -13,7 +13,8 @@ BASE = 'https://belajarqa.my/'
 # Akaun (log masuk Google + segerak progress) melalui Supabase. Kosong = tak aktif (progress dalam browser je).
 # Isi dari Supabase: Project Settings > API: 'url' = Project URL, 'key' = publishable/anon key (memang awam, selamat di sini).
 # JANGAN letak service_role / secret key. Cara setup penuh: _src/supabase/README.md
-AUTH = {'url': '', 'key': ''}
+AUTH = {'url': 'https://roqtpudaqdxznthvrmoi.supabase.co', 'key': 'sb_publishable_uskLRqwl-lDsy29_k_T9vw_CeOzNNAJ',
+        'google': '552335785023-3qih5t1691egf9ag6vlgl5el4uci9atb.apps.googleusercontent.com'}
 AUTH_ON = bool(AUTH['url'] and AUTH['key'])
 # Emel untuk permintaan privasi (PDPA: akses, betulkan, padam, aduan). Guna emel awam khas, bukan emel kerja peribadi.
 # Kosong = notis privasi arahkan ke borang feedback.
@@ -134,6 +135,7 @@ def head(meta, root, lang='ms', home='', alt=None):
 <script>(function(){{var d=document.documentElement;d.className+=' js';try{{var t=JSON.parse(localStorage.getItem('bqa-theme')||'null');if(t==='parade'){{d.setAttribute('data-theme','light');d.setAttribute('data-skin','parade');var f=document.createElement('link');f.rel='stylesheet';f.id='parade-font';f.href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap';document.head.appendChild(f)}}else if(t)d.setAttribute('data-theme',t)}}catch(e){{}}
 /* Bahasa: kalau pengguna pernah pilih bahasa lain, bawa ke page yang sama dalam bahasa tu */
 /* Balik dari log masuk Google: pindah ?code= ke sessionStorage & buang dari URL sebelum Analytics dimuat (js/sync.js sambung) */
+try{{if(/[#&](id_token|error)=/.test(location.hash)&&localStorage.getItem('bqa-oidc')){{var h=new URLSearchParams(location.hash.slice(1));sessionStorage.setItem('bqa-auth-ret',JSON.stringify({{id_token:h.get('id_token'),state:h.get('state'),error:h.get('error')||(h.get('id_token')?null:'no_token')}}));history.replaceState(null,'',location.pathname+location.search)}}}}catch(e){{}}
 try{{if(/[?&](code|error)=/.test(location.search)&&localStorage.getItem('bqa-pkce')){{var u=new URLSearchParams(location.search);sessionStorage.setItem('bqa-auth-ret',JSON.stringify({{code:u.get('code'),error:u.get('error_description')||u.get('error')}}));['code','error','error_code','error_description','state'].forEach(function(k){{u.delete(k)}});var q=u.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}}}catch(e){{}}
 try{{var l=JSON.parse(localStorage.getItem('bqa-lang')||'null'),a=d.getAttribute('data-alt');if(l&&a&&l!==d.lang&&!/[?&]lang=/.test(location.search))location.replace(a+location.search+location.hash)}}catch(e){{}}}})();</script>
 <!-- Google Tag Manager -->

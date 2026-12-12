@@ -70,15 +70,39 @@ begin
   return n;
 end $$;
 
--- Log log masuk (alamat IP & browser) lebih 90 hari
+-- Log log masuk (alamat IP & browser) lebih 90 hari: log audit DAN sesi lama (auth.sessions simpan IP & jenis browser).
+-- Sesi yang tak digunakan 90 hari dipadam; pengguna cuma perlu log masuk semula di device tu.
 create or replace function public.purge_old_auth_logs() returns integer
 language plpgsql security definer set search_path = '' as $$
-declare n integer;
+declare n integer; m integer;
 begin
   delete from auth.audit_log_entries where created_at < now() - interval '90 days';
   get diagnostics n = row_count;
-  return n;
+  delete from auth.sessions where coalesce(refreshed_at, updated_at, created_at) < (now() - interval '90 days')::timestamp;
+  get diagnostics m = row_count;
+  return n + m;
 end $$;
+
+-- Data minimum: laman tak guna gambar profil Google, jadi jangan simpan URL gambar tu
+create or replace function public.strip_profile_picture() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_table_name = 'users' then
+    new.raw_user_meta_data := coalesce(new.raw_user_meta_data, '{}'::jsonb) - 'picture' - 'avatar_url';
+  else
+    new.identity_data := coalesce(new.identity_data, '{}'::jsonb) - 'picture' - 'avatar_url';
+  end if;
+  return new;
+end $$;
+revoke execute on function public.strip_profile_picture() from public, anon, authenticated;
+drop trigger if exists bqa_strip_picture on auth.users;
+create trigger bqa_strip_picture before insert or update of raw_user_meta_data on auth.users
+  for each row execute function public.strip_profile_picture();
+drop trigger if exists bqa_strip_picture on auth.identities;
+create trigger bqa_strip_picture before insert or update of identity_data on auth.identities
+  for each row execute function public.strip_profile_picture();
+update auth.users set raw_user_meta_data = raw_user_meta_data - 'picture' - 'avatar_url' where raw_user_meta_data ?| array['picture', 'avatar_url'];
+update auth.identities set identity_data = identity_data - 'picture' - 'avatar_url' where identity_data ?| array['picture', 'avatar_url'];
 
 -- Hanya pentadbir (cron) boleh jalankan; bukan pengguna laman
 revoke execute on function public.purge_inactive_accounts() from public, anon, authenticated;

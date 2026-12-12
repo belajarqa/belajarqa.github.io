@@ -11,6 +11,7 @@ from conftest import SITE, make_context
 
 API = 'https://fake-belajarqa.supabase.co'
 KEY = 'sb_publishable_test_key'
+GOOGLE_ID = '123-test.apps.googleusercontent.com'
 UID = '11111111-2222-3333-4444-555555555555'
 CORS = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS'}
 
@@ -23,6 +24,7 @@ class FakeSupabase:
         self.calls = []
         self.deleted = False
         self.n = 0
+        self.id_tokens = []
 
     def session(self):
         self.n += 1
@@ -60,6 +62,12 @@ class FakeSupabase:
                 if not want or want != got:
                     return reply(400, {'error': 'invalid_grant'})
                 return reply(200, self.session())
+            if q['grant_type'] == 'id_token':
+                pay = json.loads(base64.urlsafe_b64decode(b.get('id_token', '..').split('.')[1] + '=='))
+                ok = (b.get('provider') == 'google' and pay.get('aud') == GOOGLE_ID
+                      and hashlib.sha256(b.get('nonce', '').encode()).hexdigest() == pay.get('nonce'))
+                self.id_tokens.append(ok)
+                return reply(200, self.session()) if ok else reply(400, {'error': 'invalid nonce'})
             if q['grant_type'] == 'refresh_token':
                 return reply(200, self.session())
         tok = (req.headers.get('authorization') or '').removeprefix('Bearer ')
@@ -85,9 +93,10 @@ class FakeSupabase:
         return reply(404, {'message': 'unknown ' + u.path})
 
 
-def enable_auth(ctx, base_url):
+def enable_auth(ctx, base_url, google=None):
     """Page HTML dengan akaun aktif (sama seperti build.py bila AUTH diisi)."""
-    attr = ' data-auth="' + html.escape(json.dumps({'url': API, 'key': KEY}), quote=True) + '"'
+    cfg = {'url': API, 'key': KEY, **({'google': google} if google else {})}
+    attr = ' data-auth="' + html.escape(json.dumps(cfg), quote=True) + '"'
 
     def rewrite(route):
         if route.request.resource_type != 'document' or not route.request.url.startswith(base_url):
@@ -144,16 +153,21 @@ def sign_in(page):
 
 
 # ---------- A1. Tak aktif selagi AUTH kosong (keadaan sekarang dalam build.py) ----------
-def test_a1_account_off_by_default(page):
+def test_a1_account_on_but_quiet_until_sign_in(page):
+    # Akaun dah aktif dalam build sebenar, tapi tiada panggilan ke Supabase sebelum pengguna log masuk
     calls = []
     page.on('request', lambda r: calls.append(r.url) if 'supabase' in r.url else None)
     page.goto('pages/progress.html')
-    assert page.evaluate('BQA.account && BQA.account.enabled') is False
-    expect(page.locator('[data-account]')).to_be_hidden()
-    expect(page.locator('.box.note')).to_contain_text('tak diselaraskan antara device')
-    expect(page.locator('footer .footer-note')).to_contain_text('dalam browser korang sahaja')
-    assert page.locator('html').get_attribute('data-auth') is None
-    assert not calls
+    assert page.evaluate('BQA.account && BQA.account.enabled') is True
+    expect(page.locator('[data-account]')).to_be_visible()
+    expect(page.get_by_role('button', name='Log masuk dengan Google')).to_be_visible()
+    expect(page.locator('.box.note')).to_contain_text('Tanpa log masuk, progress hilang')
+    auth = json.loads(page.locator('html').get_attribute('data-auth'))
+    assert set(auth) == {'url', 'key', 'google'} and auth['url'] == 'https://roqtpudaqdxznthvrmoi.supabase.co'
+    assert auth['key'].startswith('sb_publishable_') and auth['google'].endswith('.apps.googleusercontent.com')
+    page.goto('pages/fundamentals.html')
+    assert page.evaluate('BQA.account && BQA.account.enabled') is True
+    assert not calls, calls
 
 
 # ---------- A2. Log masuk: progress sedia ada dalam browser dibawa masuk ke akaun ----------
@@ -175,6 +189,7 @@ def test_a2_sign_in_uploads_existing_progress(apage, fake):
     until(apage, lambda: fake.doc is not None, 'upload')
     assert 'sdlc' in fake.doc['data']['bqa-progress-v2']['lessons']
     assert local(apage, 'bqa-pkce') is None and local(apage, 'bqa-auth')['user']['id'] == UID
+    assert local(apage, 'bqa-auth')['user']['email'] == 'al•••@contoh.my'   # emel penuh tak disimpan dalam browser
     assert local(apage, 'bqa-sync')['uid'] == UID
 
 
@@ -284,11 +299,11 @@ def test_a8_offline_keeps_local_progress(apage, actx, fake):
     apage.locator('#sdlc .done-btn').click()
     apage.goto('pages/progress.html')
     expect(apage.locator('[data-sync-status]')).to_have_attribute('data-state', 'offline')
-    expect(apage.locator('[data-sync-status]')).to_contain_text('akan disegerak bila online')
+    expect(apage.locator('[data-sync-status]')).to_contain_text('akan disimpan ke akaun bila online')
     assert 'sdlc' in local(apage, 'bqa-progress-v2')['lessons']
     actx.unroute(API + '/**')
     actx.route(API + '/**', fake.handle)
-    apage.get_by_role('button', name='Segerak sekarang').click()
+    apage.get_by_role('button', name='Simpan sekarang').click()
     until(apage, lambda: fake.doc and 'sdlc' in fake.doc['data']['bqa-progress-v2']['lessons'], 'sync after online')
 
 
@@ -331,8 +346,12 @@ def test_a10_merge_rules(apage):
 # ---------- A11. build.py bila AUTH diisi: CSP, data-auth, teks privasi ----------
 def test_a11_build_with_auth_enabled():
     src = (SITE / '_src' / 'build.py').read_text(encoding='utf-8')
-    off = "AUTH = {'url': '', 'key': ''}"
-    assert off in src, 'AUTH mesti kosong dalam commit sehingga Supabase siap'
+    m = re.search(r"^AUTH = \{'url': '([^']*)', 'key': '([^']*)',\s*'google': '([^']*)'\}$", src, re.M)
+    assert m, 'AUTH: url, key, google'
+    url, key, gid = m.groups()
+    assert url == 'https://roqtpudaqdxznthvrmoi.supabase.co' and key.startswith('sb_publishable_')
+    assert gid.endswith('.apps.googleusercontent.com')
+    off = m.group(0)
     ns = {'__name__': 'bqa_build_test', '__file__': str(SITE / '_src' / 'build.py')}
     exec(compile(src.replace(off, f"AUTH = {{'url': '{API}', 'key': '{KEY}'}}"), 'build.py', 'exec'), ns)
     meta = {'path': 'pages/progress.html', 'page': 'progress', 'title': 't', 'description': 'd'}
@@ -395,3 +414,48 @@ def test_a14_privacy_notice_with_auth(tmp_path):
         assert 'Supabase' in page and 'Singap' in page and '24' in page and '90' in page
         assert 'mailto:privacy@belajarqa.my' in page
         assert '{auth' not in page and '{/auth}' not in page and '{contact}' not in page
+
+
+# ---------- A16. Log masuk terus dengan Google: page Google tunjuk belajarqa.my, Supabase sahkan ID token + nonce ----------
+def fake_google(route):
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(route.request.url).query))
+    assert q['response_type'] == 'id_token' and q['scope'] == 'openid email profile' and q['client_id'] == GOOGLE_ID
+    assert re.fullmatch(r'[0-9a-f]{64}', q['nonce'])                    # Google dapat hash, bukan nonce asal
+    assert re.search(r'/pages/progress$', q['redirect_uri'])              # sama dengan Authorized redirect URIs
+    pay = base64.urlsafe_b64encode(json.dumps({'aud': q['client_id'], 'nonce': q['nonce']}).encode()).decode().rstrip('=')
+    back = q['redirect_uri'] + '#' + urllib.parse.urlencode({'state': q['state'], 'id_token': f'h.{pay}.s', 'authuser': '0'})
+    route.fulfill(status=200, content_type='text/html', body=f'<script>location.replace({json.dumps(back)})</script>')
+
+
+def test_a16_google_direct_id_token(browser, base_url, fake):
+    ctx = make_context(browser, base_url, viewport={'width': 1280, 'height': 900})
+    enable_auth(ctx, base_url, google=GOOGLE_ID)
+    ctx.route(API + '/**', fake.handle)
+    ctx.route('https://accounts.google.com/o/oauth2/v2/auth?**', fake_google)
+    pg = ctx.new_page()
+    errors, leaked = [], []
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.on('request', lambda r: leaked.append(r.url) if 'id_token=' in r.url and 'accounts.google.com' not in r.url else None)
+    try:
+        pg.goto('pages/fundamentals.html')
+        pg.locator('#sdlc .done-btn').click()
+        pg.goto('pages/progress.html')
+        expect(pg.get_by_role('button', name='Cuba cara lain')).to_be_visible()
+        pg.get_by_role('button', name='Log masuk dengan Google').click()
+        expect(pg.locator('.toast')).to_contain_text('Progress dari browser ni dah disimpan dalam akaun')
+        expect(pg.locator('[data-account] .acct-who')).to_contain_text('Ali Tester')
+        assert fake.id_tokens == [True]
+        assert 'id_token' not in pg.url and '#' not in pg.url                 # token dibuang dari alamat page
+        assert not leaked, leaked
+        assert pg.evaluate("localStorage.getItem('bqa-oidc')") is None
+        until(pg, lambda: fake.doc is not None, 'upload')
+        assert 'sdlc' in fake.doc['data']['bqa-progress-v2']['lessons']
+        assert not [c for c in fake.calls if c[1] == '/auth/v1/authorize']   # tak lalu alamat Supabase
+        # state palsu ditolak
+        pg.evaluate("localStorage.removeItem('bqa-auth'); localStorage.setItem('bqa-oidc', JSON.stringify({nonce:'x', state:'betul'}))")
+        pg.goto('pages/progress.html#state=salah&id_token=h.e30.s')
+        expect(pg.locator('.toast')).to_contain_text('Log masuk tak berjaya')
+        assert fake.id_tokens == [True]
+        assert not errors, errors
+    finally:
+        ctx.close()

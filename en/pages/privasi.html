@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-root="../../" data-home="../" data-alt="../../pages/privasi">
+<html lang="en" data-root="../../" data-home="../" data-alt="../../pages/privasi" data-auth="{&quot;url&quot;: &quot;https://roqtpudaqdxznthvrmoi.supabase.co&quot;, &quot;key&quot;: &quot;sb_publishable_uskLRqwl-lDsy29_k_T9vw_CeOzNNAJ&quot;, &quot;google&quot;: &quot;552335785023-3qih5t1691egf9ag6vlgl5el4uci9atb.apps.googleusercontent.com&quot;}">
 <head>
 <meta charset="utf-8">
 <!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://abacus.jasoncameron.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://abacus.jasoncameron.dev https://roqtpudaqdxznthvrmoi.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=JSON.parse(localStorage.getItem('bqa-theme')||'null');if(t==='parade'){d.setAttribute('data-theme','light');d.setAttribute('data-skin','parade');var f=document.createElement('link');f.rel='stylesheet';f.id='parade-font';f.href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap';document.head.appendChild(f)}else if(t)d.setAttribute('data-theme',t)}catch(e){}
 /* Bahasa: kalau pengguna pernah pilih bahasa lain, bawa ke page yang sama dalam bahasa tu */
 /* Balik dari log masuk Google: pindah ?code= ke sessionStorage & buang dari URL sebelum Analytics dimuat (js/sync.js sambung) */
+try{if(/[#&](id_token|error)=/.test(location.hash)&&localStorage.getItem('bqa-oidc')){var h=new URLSearchParams(location.hash.slice(1));sessionStorage.setItem('bqa-auth-ret',JSON.stringify({id_token:h.get('id_token'),state:h.get('state'),error:h.get('error')||(h.get('id_token')?null:'no_token')}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 try{if(/[?&](code|error)=/.test(location.search)&&localStorage.getItem('bqa-pkce')){var u=new URLSearchParams(location.search);sessionStorage.setItem('bqa-auth-ret',JSON.stringify({code:u.get('code'),error:u.get('error_description')||u.get('error')}));['code','error','error_code','error_description','state'].forEach(function(k){u.delete(k)});var q=u.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}
 try{var l=JSON.parse(localStorage.getItem('bqa-lang')||'null'),a=d.getAttribute('data-alt');if(l&&a&&l!==d.lang&&!/[?&]lang=/.test(location.search))location.replace(a+location.search+location.hash)}catch(e){}})();</script>
 <!-- Google Tag Manager -->
@@ -88,13 +89,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <section class="section tight privacy-notice">
   <div class="wrap narrow">
-    <p class="muted">Last updated: 8 December 2026. This notice is available in English and <a href="../../pages/privasi" hreflang="ms" lang="ms">Bahasa Melayu</a>.</p>
+    <p class="muted">Last updated: 12 December 2026. This notice is available in English and <a href="../../pages/privasi" hreflang="ms" lang="ms">Bahasa Melayu</a>.</p>
 
     <div class="box tip">
       <h2>In short</h2>
       <ul>
         <li>You can use Belajar QA <b>without signing up</b>. Your progress is saved in your browser only.</li>
-        
+        <li>If you <b>choose</b> to sign in with Google, we store your name, email and progress so your progress is the same on every device.</li>
+        <li>You can <b>download</b> or <b>delete</b> your account data at any time on the <a href="../pages/progress">My progress</a> page.</li>
         <li>We <b>never sell</b> your personal data or share it for advertising.</li>
       </ul>
     </div>
@@ -111,18 +113,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <tr><td>One count per browser</td><td>Abacus (home page visitor counter)</td><td>To show the visitor count</td></tr>
       <tr><td>IP address (as with every website)</td><td>GitHub Pages (hosting) and Google Fonts</td><td>To deliver pages and fonts to your browser</td></tr>
     </table></div>
-    
+    <h3>When you sign in with Google (optional)</h3>
+    <div class="tw"><table>
+      <tr><th>Data</th><th>Source</th><th>Why</th></tr>
+      <tr><td>Name, email and Google account ID</td><td>Google, when you agree on Google's sign-in screen</td><td>To identify your account and show your name on the Progress page</td></tr>
+      <tr><td>Learning progress: completed lessons, quiz scores, practice exercises, self-assessment, name and language on certificates</td><td>Your browser</td><td>To sync progress between your phone, laptop and other browsers</td></tr>
+      <tr><td>Sign-up and last sign-in times, IP address and browser type at sign-in</td><td>Logged automatically by Supabase</td><td>Account security and abuse detection</td></tr>
+    </table></div>
+    <p><b>Not</b> sent to your account: test case and bug report drafts (free text that may contain personal details), theme, language and 👍/👎 votes. These stay in your browser only.</p>
+    <p>We never see your Google password. Sign-in is handled by Google.</p>
     <h3>When you contact or support us</h3>
     <p><b>Feedback form</b> (Google Forms): whatever you enter in the form. <b>Treat us to Ayam Gepuk</b>: payments are processed by toyyibPay or Buy Me a Coffee. We may see the name and email you enter there for transaction records, but we <b>never see</b> your card or bank details.</p>
 
     <h2 id="asas">3. Why we are allowed to process data</h2>
-    <p>We process data with your <b>consent</b>: when you use the site, fill in a form or make a payment. All of these are optional. You can withdraw consent at any time by <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">blocking Google Analytics</a> or by contacting us. Not giving data never stops you from learning.</p>
+    <p>We process data with your <b>consent</b>: when you use the site, click "Sign in with Google", fill in a form or make a payment. All of these are optional. You can withdraw consent at any time by deleting your account, by <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">blocking Google Analytics</a> or by contacting us. Not giving data never stops you from learning.</p>
 
     <h2 id="pemproses">4. Who processes data for us</h2>
     <p>We use the following third-party services. They process data on our behalf only and have their own privacy policies.</p>
     <ul>
-      
-      <li><b>Google</b>: Analytics, Fonts and Forms.</li>
+      <li><b>Supabase</b>: account and progress database, hosted in <b>Singapore</b>.</li>
+      <li><b>Google</b>: sign-in, Analytics, Fonts and Forms.</li>
       <li><b>GitHub</b>: site hosting (GitHub Pages).</li>
       <li><b>Abacus</b> (abacus.jasoncameron.dev): visitor counter.</li>
       <li><b>toyyibPay</b> and <b>Buy Me a Coffee</b>: voluntary payments.</li>
@@ -130,29 +140,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>We do not sell data, do not share it for third-party advertising, and only disclose it when required by law.</p>
 
     <h2 id="luar-negara">5. Transfers outside Malaysia</h2>
-    <p>Some data is stored outside Malaysia: Google and GitHub may process data in the United States and other countries. We choose providers with comparable security measures and data protection agreements.</p>
+    <p>Some data is stored outside Malaysia: account data in Singapore (Supabase), which has its own data protection law (Singapore PDPA), while Google and GitHub may process data in the United States and other countries. We choose providers with comparable security measures and data protection agreements.</p>
 
     <h2 id="tempoh">6. How long data is kept</h2>
     <ul>
       <li><b>Data in your browser</b>: until you click "Reset all progress" or clear your browser data.</li>
-      
+      <li><b>Account and progress</b>: until you delete your account. Accounts that are <b>inactive for 24 months</b> (no sign-in or progress update) are deleted automatically.</li>
+      <li><b>Sign-in logs</b> (IP and browser): deleted after <b>90 days</b>.</li>
+      <li>When an account is deleted, its data is removed from the database immediately. Provider backups (if any) are deleted on their own cycle.</li>
       <li><b>Google Analytics</b>: according to the retention period set in Google Analytics (up to 14 months).</li>
     </ul>
 
     <h2 id="keselamatan">7. Security</h2>
-    <p>The site is served over HTTPS only.</p>
+    <p>The site is served over HTTPS only. Each user can only read and change their own data (Row Level Security in the database). Supabase encrypts data at rest. Sign-in uses the OAuth PKCE flow, and the sign-in code is removed from the page address before Analytics loads. Your email is partly hidden on the Progress page so it is not exposed on shared screens.</p>
     <p>If a breach involving personal data happens, we will notify the Personal Data Protection Commissioner and affected users as required by law.</p>
 
     <h2 id="hak">8. Your rights</h2>
     <ul>
+      <li><b>Access and data portability</b>: click <b>Download my data</b> on the <a href="../pages/progress">My progress</a> page to get a copy of all your account data as a JSON file.</li>
+      <li><b>Delete</b>: click <b>Delete account</b> on the My progress page. Your account and the progress in it are permanently deleted.</li>
+      <li><b>Correct</b>: your name and email come from your Google account. The name on certificates can be changed on the certificate page.</li>
       
-      <li>We do not store an account or your progress on a server. Everything is in your browser, and you can delete it with the <b>Reset all progress</b> button on the <a href="../pages/progress">My progress</a> page.</li>
       <li><b>Withdraw consent</b> or <b>ask about</b> your data: contact us through <a href="mailto:privacy@belajarqa.my">privacy@belajarqa.my</a>. We will reply within 21 days.</li>
       <li><b>Complaints</b>: if you are not satisfied, you can contact Malaysia's <a href="https://www.pdp.gov.my" target="_blank" rel="noopener noreferrer">Personal Data Protection Department</a>.</li>
     </ul>
 
     <h2 id="bawah-umur">9. Users under 18</h2>
-    <p>Belajar QA is open to everyone. Parents or guardians can contact us to ask for a child's data to be deleted.</p>
+    <p>Belajar QA is open to everyone. If you are under 18, ask a parent or guardian before signing in. Parents or guardians can contact us to ask for a child's data to be deleted.</p>
 
     <h2 id="perubahan">10. Changes to this notice</h2>
     <p>If we change how we use data, we will update this page and the date above. Major changes will be announced on the site and our <a href="https://t.me/belajarqa" target="_blank" rel="noopener noreferrer">Telegram channel</a>.</p>
@@ -202,14 +216,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-note">
       <div class="footer-legal">
         <span>© <span data-year>2026</span> Belajar QA. This content is general guidance only, not a job guarantee.</span>
-        <p class="footer-privacy" id="privasi"><b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. We do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a> · <a href="../pages/privasi">Full privacy notice</a></p>
+        <p class="footer-privacy" id="privasi"><b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. If you sign in (optional), we store your Google account name and email and your learning progress in Supabase, only to sync your progress between devices. We never share or sell this data, and you can delete your account at any time on the My progress page. Without signing in, we do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a> · <a href="../pages/privasi">Full privacy notice</a></p>
       </div>
-      <span class="footer-store">Your progress is saved in your browser only.</span>
+      <span class="footer-store">Your progress is saved in your browser, and in your account if you sign in.</span>
     </div>
   </div>
 </footer>
 <script src="../../js/main.js?v=40a83fa8" defer></script>
-<script src="../../js/sync.js?v=ceb996b0" defer></script>
+<script src="../../js/sync.js?v=f6087b4f" defer></script>
 <script src="../../js/parade.js?v=f904dd55" defer></script>
 </body>
 </html>

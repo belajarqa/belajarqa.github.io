@@ -31,13 +31,18 @@ Kira-kira 30 minit. Semua percuma.
    - **Publish app** (status *In production*). Kalau tak, hanya "test users" boleh log masuk.
 3. Buka **Credentials > Create credentials > OAuth client ID**:
    - Type: **Web application**
-   - Authorized redirect URIs: `https://<PROJEK>.supabase.co/auth/v1/callback`
-     (salin URL tepat dari Supabase: **Authentication > Sign In / Providers > Google**)
+   - Authorized redirect URIs (semua ni):
+     - `https://belajarqa.my/pages/progress` dan `https://belajarqa.my/en/pages/progress`
+       (log masuk terus: page Google tunjuk "Belajar QA", bukan alamat Supabase)
+     - `https://<PROJEK>.supabase.co/auth/v1/callback` (cara sandaran "Cuba cara lain";
+       salin URL tepat dari Supabase: **Authentication > Sign In / Providers > Google**)
+     - Untuk cuba di komputer sendiri: `http://localhost:8000/pages/progress` dan `http://localhost:8000/en/pages/progress`
 4. Salin **Client ID** dan **Client secret**.
 
 ## 4. Sambung Google ke Supabase
 1. Dalam Supabase, buka **Authentication > Sign In / Providers > Google**, kemudian **Enable**.
 2. Tampal Client ID dan Client secret, kemudian **Save**.
+3. Matikan provider **Email** (laman ni guna Google sahaja).
    Client secret hanya disimpan dalam Supabase. Jangan letak dalam repo atau beri kepada sesiapa.
 
 ## 5. URL yang dibenarkan
@@ -52,16 +57,17 @@ Dalam Supabase, buka **Authentication > URL Configuration**:
    - **Publishable key** (`sb_publishable_...`), atau **anon public** key untuk projek lama
 2. Isi `AUTH` dalam `_src/build.py`:
    ```python
-   AUTH = {'url': 'https://xxxx.supabase.co', 'key': 'sb_publishable_...'}
+   AUTH = {'url': 'https://xxxx.supabase.co', 'key': 'sb_publishable_...',
+           'google': '<CLIENT_ID>.apps.googleusercontent.com'}
    ```
-   Kedua-duanya memang awam. Keselamatan datang dari Row Level Security dalam `setup.sql`:
+   Ketiga-tiganya memang awam (Client ID bukan rahsia; Client secret kekal dalam Supabase sahaja). Keselamatan datang dari Row Level Security dalam `setup.sql`:
    setiap pengguna hanya boleh baca dan tulis progress sendiri.
    **JANGAN** guna `service_role` atau secret key.
-3. Kemas kini ujian `test_a11` (ia memastikan AUTH kosong), kemudian `python3 _src/build.py` dan commit.
+3. Kemas kini ujian `test_a11` (ia semak nilai AUTH), kemudian `python3 _src/build.py` dan commit.
 
 ## 7. PDPA: sebelum buka kepada pengguna
 1. **Emel privasi**: `PRIVACY_EMAIL` = privacy@belajarqa.my (Cloudflare Email Routing ke Gmail pemilik). Kalau tukar, guna emel awam khas,
-   bukan emel kerja). Kosong = Notis privasi guna borang feedback. Permintaan akses perlu dibalas dalam 21 hari.
+   bukan emel kerja. Kosong = Notis privasi guna borang feedback. Permintaan akses perlu dibalas dalam 21 hari.
 2. **Perjanjian pemprosesan data (DPA)**: dalam Supabase, buka **Organization settings > Legal documents** dan terima DPA.
 3. **Pengesahan dua faktor (MFA)** untuk akaun Supabase, Google Cloud dan GitHub yang mengurus laman ni.
 4. **Pelan pelanggaran data**: kalau data akaun bocor, maklumkan Pesuruhjaya Perlindungan Data Peribadi dalam 72 jam

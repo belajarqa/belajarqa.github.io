@@ -331,7 +331,7 @@ def test_12_progress_persistence_and_reset(page, data):
     page.locator('#reset-progress').click()
     expect(page.locator('[data-stat="lessons"]')).to_have_text(f'0/{n}')
     expect(page.locator('[data-stat="roadmap"]')).to_have_text('0/16')
-    expect(page.locator('.box.note')).to_contain_text('tak diselaraskan antara device')
+    expect(page.locator('.box.note')).to_contain_text('Tanpa log masuk, progress hilang')
 
 
 def test_12c_module_certificate_flow(page, data):
@@ -970,9 +970,10 @@ def test_28_privacy_notice_page(page):
     body = page.locator('main')
     for h in ('Data yang kami kumpul', 'Berapa lama data disimpan', 'Hak korang', 'Jabatan Perlindungan Data Peribadi'):
         expect(body).to_contain_text(h)
-    # Akaun belum aktif: tiada sebut Supabase / log masuk, tiada placeholder tertinggal
+    # Akaun aktif: Supabase (Singapura) disebut, tiada placeholder tertinggal
     html_ = page.content()
-    assert 'Supabase' not in html_ and '{auth' not in html_ and '{contact}' not in html_
+    assert 'Supabase' in html_ and 'Singapura' in html_
+    assert '{auth' not in html_ and '{contact}' not in html_
     expect(body.get_by_role('link', name='privacy@belajarqa.my').first).to_have_attribute('href', 'mailto:privacy@belajarqa.my')
     # Versi English
     body.get_by_role('link', name='English').first.click()

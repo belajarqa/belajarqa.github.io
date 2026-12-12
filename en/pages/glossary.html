@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-root="../../" data-home="../" data-alt="../../pages/glossary">
+<html lang="en" data-root="../../" data-home="../" data-alt="../../pages/glossary" data-auth="{&quot;url&quot;: &quot;https://roqtpudaqdxznthvrmoi.supabase.co&quot;, &quot;key&quot;: &quot;sb_publishable_uskLRqwl-lDsy29_k_T9vw_CeOzNNAJ&quot;, &quot;google&quot;: &quot;552335785023-3qih5t1691egf9ag6vlgl5el4uci9atb.apps.googleusercontent.com&quot;}">
 <head>
 <meta charset="utf-8">
 <!-- Security: hadkan sumber script/style/font yang boleh dimuat. Kalau tambah tool baru dalam GTM (cth. Hotjar), tambah domain dia kat sini. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://abacus.jasoncameron.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://abacus.jasoncameron.dev https://roqtpudaqdxznthvrmoi.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=JSON.parse(localStorage.getItem('bqa-theme')||'null');if(t==='parade'){d.setAttribute('data-theme','light');d.setAttribute('data-skin','parade');var f=document.createElement('link');f.rel='stylesheet';f.id='parade-font';f.href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap';document.head.appendChild(f)}else if(t)d.setAttribute('data-theme',t)}catch(e){}
 /* Bahasa: kalau pengguna pernah pilih bahasa lain, bawa ke page yang sama dalam bahasa tu */
 /* Balik dari log masuk Google: pindah ?code= ke sessionStorage & buang dari URL sebelum Analytics dimuat (js/sync.js sambung) */
+try{if(/[#&](id_token|error)=/.test(location.hash)&&localStorage.getItem('bqa-oidc')){var h=new URLSearchParams(location.hash.slice(1));sessionStorage.setItem('bqa-auth-ret',JSON.stringify({id_token:h.get('id_token'),state:h.get('state'),error:h.get('error')||(h.get('id_token')?null:'no_token')}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 try{if(/[?&](code|error)=/.test(location.search)&&localStorage.getItem('bqa-pkce')){var u=new URLSearchParams(location.search);sessionStorage.setItem('bqa-auth-ret',JSON.stringify({code:u.get('code'),error:u.get('error_description')||u.get('error')}));['code','error','error_code','error_description','state'].forEach(function(k){u.delete(k)});var q=u.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}
 try{var l=JSON.parse(localStorage.getItem('bqa-lang')||'null'),a=d.getAttribute('data-alt');if(l&&a&&l!==d.lang&&!/[?&]lang=/.test(location.search))location.replace(a+location.search+location.hash)}catch(e){}})();</script>
 <!-- Google Tag Manager -->
@@ -147,14 +148,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-note">
       <div class="footer-legal">
         <span>© <span data-year>2026</span> Belajar QA. This content is general guidance only, not a job guarantee.</span>
-        <p class="footer-privacy" id="privasi"><b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. We do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a> · <a href="../pages/privasi">Full privacy notice</a></p>
+        <p class="footer-privacy" id="privasi"><b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. If you sign in (optional), we store your Google account name and email and your learning progress in Supabase, only to sync your progress between devices. We never share or sell this data, and you can delete your account at any time on the My progress page. Without signing in, we do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a> · <a href="../pages/privasi">Full privacy notice</a></p>
       </div>
-      <span class="footer-store">Your progress is saved in your browser only.</span>
+      <span class="footer-store">Your progress is saved in your browser, and in your account if you sign in.</span>
     </div>
   </div>
 </footer>
 <script src="../../js/main.js?v=40a83fa8" defer></script>
-<script src="../../js/sync.js?v=ceb996b0" defer></script>
+<script src="../../js/sync.js?v=f6087b4f" defer></script>
 <script src="../../js/parade.js?v=f904dd55" defer></script>
 <script src="../../js/glossary.js?v=86e6aab6" defer></script>
 </body>

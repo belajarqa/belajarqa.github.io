@@ -138,7 +138,7 @@
     var u = obj(r.user), m = obj(u.user_metadata);
     var s = { access_token: r.access_token, refresh_token: r.refresh_token,
               expires_at: r.expires_at || Math.floor(Date.now() / 1000) + num(r.expires_in || 3600),
-              user: { id: u.id, email: u.email || '', name: m.full_name || m.name || '' } };
+              user: { id: u.id, email: maskEmail(u.email), name: m.full_name || m.name || '' } };   // emel penuh tak disimpan dalam browser
     raw.set(SESSION, s);
     return s;
   }
@@ -242,6 +242,7 @@
     var ret = null;
     try { ret = JSON.parse(sessionStorage.getItem(RETURN) || 'null'); sessionStorage.removeItem(RETURN); } catch (e) {}
     if (!ret) return Promise.resolve(false);
+    if ('id_token' in ret) return finishGoogle(ret);
     var pk = raw.get(PKCE, null); raw.del(PKCE);
     if (ret.error || !ret.code || !pk) {
       BQA.toast(T('Log masuk tak berjaya. Cuba lagi.', 'Sign-in didn\'t work. Please try again.'), 4000);
@@ -249,21 +250,57 @@
       return Promise.resolve(false);
     }
     A.status = 'syncing'; render();
-    return api('POST', '/auth/v1/token?grant_type=pkce', { auth_code: ret.code, code_verifier: pk.v }).then(function (r) {
-      keepSession(r);
-      BQA.track('login', { method: 'google' });
-      return sync().then(function (res) {
-        if (res && res.first) BQA.toast(T('Dah log masuk! Progress dari browser ni dah disimpan dalam akaun korang.', 'Signed in! Your progress from this browser is now saved to your account.'), 4500);
-        else BQA.toast(T('Dah log masuk.', 'Signed in.'));
-        return true;
-      });
-    }, function (e) {
-      A.status = 'out'; render();
-      BQA.toast(T('Log masuk tak berjaya. Cuba lagi.', 'Sign-in didn\'t work. Please try again.'), 4000);
-      BQA.track('login_error', { reason: 'token_' + (e.status || 'network') });
-      return false;
+    return api('POST', '/auth/v1/token?grant_type=pkce', { auth_code: ret.code, code_verifier: pk.v }).then(signedIn, signInFailed('token_'));
+  }
+  function signedIn(r) {
+    keepSession(r);
+    BQA.track('login', { method: 'google' });
+    return sync().then(function (res) {
+      if (res && res.first) BQA.toast(T('Dah log masuk! Progress dari browser ni dah disimpan dalam akaun korang.', 'Signed in! Your progress from this browser is now saved to your account.'), 4500);
+      else BQA.toast(T('Dah log masuk.', 'Signed in.'));
+      return true;
     });
   }
+  function signInFailed(why) {
+    return function (e) {
+      A.status = 'out'; render();
+      BQA.toast(T('Log masuk tak berjaya. Cuba lagi.', 'Sign-in didn\'t work. Please try again.'), 4000);
+      BQA.track('login_error', { reason: why + (e.status || 'network') });
+      return false;
+    };
+  }
+
+  /* ---------- Log masuk terus dengan Google (page Google tunjuk "belajarqa.my", bukan alamat Supabase) ----------
+     Google hantar ID token balik ke page Progress (dalam #hash, tak sampai ke server); skrip dalam <head>
+     pindahkan ke sessionStorage sebelum Analytics dimuat. Supabase sahkan token tu dengan nonce.
+     Tiada popup atau skrip Google: jalan dalam semua browser. */
+  var OIDC = 'bqa-oidc';
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  A.signInGoogle = function () {
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return A.signIn();
+    var nonce = b64url(crypto.getRandomValues(new Uint8Array(32))), st = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    BQA.track('login_start', { method: 'google' });
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)).then(function (h) {
+      raw.set(OIDC, { nonce: nonce, state: st, at: Date.now() });
+      var back = location.origin + location.pathname.replace(/\.html$/, '');   // mesti sama dengan "Authorized redirect URIs" di Google Cloud
+      location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+        client_id: cfg.google, redirect_uri: back, response_type: 'id_token', scope: 'openid email profile',
+        nonce: hex(h), state: st, prompt: 'select_account', hl: BQA.lang === 'en' ? 'en' : 'ms'
+      }).toString());
+    });
+  };
+  function finishGoogle(ret) {
+    var o = raw.get(OIDC, null); raw.del(OIDC);
+    if (ret.error || !ret.id_token || !o || o.state !== ret.state) {
+      BQA.toast(T('Log masuk tak berjaya. Cuba lagi.', 'Sign-in didn\'t work. Please try again.'), 4000);
+      BQA.track('login_error', { reason: String(ret.error || (!o || o.state !== ret.state ? 'state' : 'no_token')).slice(0, 80) });
+      return Promise.resolve(false);
+    }
+    A.status = 'syncing'; render();
+    return api('POST', '/auth/v1/token?grant_type=id_token', { provider: 'google', id_token: ret.id_token, nonce: o.nonce })
+      .then(signedIn, signInFailed('id_token_'));
+  }
+
   function clearLocal() {
     KEYS.forEach(function (k) { raw.del(k); });
     raw.del(STATE); raw.del('qa-px-level');
@@ -334,7 +371,7 @@
   function ago(t) {
     if (!t) return '';
     var m = Math.round((Date.now() - t) / 60000);
-    if (m < 1) return T('baru tadi', 'just now');
+    if (m < 1) return T('Baru je tadi', 'Just now');
     if (m < 60) return T(m + ' minit lepas', m + (m === 1 ? ' minute ago' : ' minutes ago'));
     var d = new Date(t);
     return d.toLocaleString(BQA.lang === 'en' ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -350,25 +387,28 @@
         '<p>' + T('Log masuk supaya progress korang selamat dan sama di telefon, laptop dan browser lain. Progress yang dah ada dalam browser ni akan dibawa masuk, tiada yang hilang.',
                   'Sign in to keep your progress safe and the same on your phone, laptop and other browsers. Progress already in this browser comes with you, nothing is lost.') + '</p>' +
         '<button type="button" class="btn google-btn" data-signin>' + GOOGLE + ' <span>' + T('Log masuk dengan Google', 'Sign in with Google') + '</span></button>' +
+        (cfg.google ? '<p class="muted acct-small" data-signin-alt>' + T('Masalah log masuk? ', 'Trouble signing in? ') +
+          '<button type="button" class="linklike">' + T('Cuba cara lain', 'Try another way') + '</button></p>' : '') +
         '<p class="muted acct-small">' + T('Percuma. Tak wajib: tanpa akaun, progress kekal dalam browser ni. Kami simpan nama, emel dan progress korang sahaja. ',
                                             'Free and optional: without an account, progress stays in this browser. We only store your name, email and progress. ') +
         '<a href="' + PRIVACY + '">' + T('Notis privasi', 'Privacy notice') + '</a></p>';
-      box.querySelector('[data-signin]').addEventListener('click', A.signIn);
+      box.querySelector('[data-signin]').addEventListener('click', cfg.google ? A.signInGoogle : A.signIn);
+      if (cfg.google) box.querySelector('[data-signin-alt] button').addEventListener('click', A.signIn);
       return;
     }
     var st = state(), who = s.user.name || maskEmail(s.user.email) || T('Akaun Google', 'Google account');
     var msg = {
-      syncing: T('Menyegerak…', 'Syncing…'),
-      ok: T('Disegerakkan ', 'Synced ') + ago(st.last),
-      idle: st.last ? T('Disegerakkan ', 'Synced ') + ago(st.last) : '',
-      offline: T('Offline. Progress disimpan dalam browser dan akan disegerak bila online.', 'Offline. Progress is saved in this browser and will sync when you\'re back online.'),
-      error: T('Tak dapat segerak sekarang. Progress selamat dalam browser ni.', 'Couldn\'t sync right now. Your progress is safe in this browser.')
+      syncing: T('Sedang simpan…', 'Saving…'),
+      ok: '✓ ' + T('Progress dah disimpan dalam akaun · ', 'Progress saved to your account · ') + ago(st.last),
+      idle: st.last ? '✓ ' + T('Progress dah disimpan dalam akaun · ', 'Progress saved to your account · ') + ago(st.last) : '',
+      offline: T('Offline. Progress selamat dalam browser ni dan akan disimpan ke akaun bila online semula.', 'Offline. Your progress is safe in this browser and will be saved to your account when you\'re back online.'),
+      error: T('Tak dapat simpan ke akaun sekarang. Progress selamat dalam browser ni.', 'Couldn\'t save to your account right now. Your progress is safe in this browser.')
     }[A.status] || '';
     box.innerHTML = '<h2><span aria-hidden="true">☁️</span> ' + T('Akaun saya', 'My account') + '</h2>' +
       '<div class="acct-who"><span class="acct-ava" aria-hidden="true">' + esc((who.trim()[0] || '?').toUpperCase()) + '</span><span><b>' + esc(who) + '</b>' +
       (s.user.name && s.user.email ? '<small title="' + esc(T('Emel disembunyikan sebahagian', 'Email partly hidden')) + '">' + esc(maskEmail(s.user.email)) + '</small>' : '') + '</span></div>' +
       '<p class="acct-status" data-sync-status data-state="' + esc(A.status) + '" role="status">' + esc(msg) + '</p>' +
-      '<div class="btn-row"><button type="button" class="btn small soft" data-sync-now' + (A.status === 'syncing' ? ' disabled' : '') + '>' + T('Segerak sekarang', 'Sync now') + '</button>' +
+      '<div class="btn-row"><button type="button" class="btn small soft" data-sync-now' + (A.status === 'syncing' ? ' disabled' : '') + '>' + T('Simpan sekarang', 'Save now') + '</button>' +
       '<button type="button" class="btn small ghost" data-signout>' + T('Log keluar', 'Sign out') + '</button>' +
       '<button type="button" class="linklike acct-del" data-delete-account>' + T('Padam akaun', 'Delete account') + '</button></div>' +
       '<p class="muted acct-small acct-data"><button type="button" class="linklike" data-export>' + T('Muat turun data saya', 'Download my data') + '</button> · ' +
