@@ -68,7 +68,8 @@ Dalam Supabase, buka **Authentication > URL Configuration**:
 ## 7. PDPA: sebelum buka kepada pengguna
 1. **Emel privasi**: `PRIVACY_EMAIL` = privacy@belajarqa.my (Cloudflare Email Routing ke Gmail pemilik). Kalau tukar, guna emel awam khas,
    bukan emel kerja. Kosong = Notis privasi guna borang feedback. Permintaan akses perlu dibalas dalam 21 hari.
-2. **Perjanjian pemprosesan data (DPA)**: dalam Supabase, buka **Organization settings > Legal documents** dan terima DPA.
+2. **Perjanjian pemprosesan data (DPA)**: tiada tindakan. DPA Supabase dah termasuk dalam Terms of Service mereka untuk semua organisasi
+   (rujuk **Organization settings > Legal documents > View DPA**).
 3. **Pengesahan dua faktor (MFA)** untuk akaun Supabase, Google Cloud dan GitHub yang mengurus laman ni.
 4. **Pelan pelanggaran data**: kalau data akaun bocor, maklumkan Pesuruhjaya Perlindungan Data Peribadi dalam 72 jam
    dan pengguna yang terjejas. Langkah pertama: tukar kunci di Supabase (**Project Settings > API Keys**) dan semak log.
