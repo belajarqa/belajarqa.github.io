@@ -26,8 +26,8 @@ Kira-kira 30 minit. Semua percuma.
    - Support email: emel korang
    - Audience: **External**
    - Scopes: hanya `email`, `profile` dan `openid`. Ketiga-tiganya tak sensitif, jadi Google tak perlu semak app.
-   - **Branding**: App home page `https://belajarqa.github.io`, Privacy policy `https://belajarqa.github.io/pages/privasi`,
-     Authorized domain `belajarqa.github.io` (dan domain Supabase `supabase.co`).
+   - **Branding**: App home page `https://belajarqa.my`, Privacy policy `https://belajarqa.my/pages/privasi`,
+     Authorized domain `belajarqa.my` (dan domain Supabase `supabase.co`).
    - **Publish app** (status *In production*). Kalau tak, hanya "test users" boleh log masuk.
 3. Buka **Credentials > Create credentials > OAuth client ID**:
    - Type: **Web application**
@@ -42,8 +42,8 @@ Kira-kira 30 minit. Semua percuma.
 
 ## 5. URL yang dibenarkan
 Dalam Supabase, buka **Authentication > URL Configuration**:
-- Site URL: `https://belajarqa.github.io`
-- Redirect URLs: tambah `https://belajarqa.github.io/**`
+- Site URL: `https://belajarqa.my`
+- Redirect URLs: tambah `https://belajarqa.my/**`
   (pilihan, untuk cuba di komputer sendiri: `http://localhost:8000/**`)
 
 ## 6. Aktifkan di laman

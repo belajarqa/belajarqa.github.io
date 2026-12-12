@@ -8,7 +8,7 @@ import json, re, pathlib, html
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent
-BASE = 'https://belajarqa.github.io/'
+BASE = 'https://belajarqa.my/'
 
 # Akaun (log masuk Google + segerak progress) melalui Supabase. Kosong = tak aktif (progress dalam browser je).
 # Isi dari Supabase: Project Settings > API: 'url' = Project URL, 'key' = publishable/anon key (memang awam, selamat di sini).
@@ -347,7 +347,7 @@ def build_page(src, lang):
                 .replace('{ayam:price1}', str(p)).replace('{ayam:price2}', str(p * 2)).replace('{ayam:price5}', str(p * 5)))
     page = (head(meta, root, lang, home, alt) + header(meta, root, lang, home, alt) + '<main id="kandungan">\n'
             + body.replace('{root}', home).replace('{asset}', root) + '</main>\n' + footer(meta, root, lang, home))
-    # Link Home ke folder (bukan index.html) supaya URL bersih: belajarqa.github.io/ atau /en/
+    # Link Home ke folder (bukan index.html) supaya URL bersih: belajarqa.my/ atau /en/
     page = page.replace(f'href="{home}index.html', f'href="{home or "./"}')
     # Cache-busting: ?v=<hash isi fail> supaya browser ambil CSS/JS baru lepas setiap update
     page = re.sub(r'((?:href|src)="[^"]*?((?:css|js)/[a-z0-9-]+\.(?:css|js)))"',
@@ -361,7 +361,7 @@ def build_page(src, lang):
     return rel
 
 
-# Link pendek untuk promosi: belajarqa.github.io/threads → /?utm_source=threads (Google Analytics nampak sumbernya)
+# Link pendek untuk promosi: belajarqa.my/threads → /?utm_source=threads (Google Analytics nampak sumbernya)
 SHORT = {'threads': 'threads', 'fb': 'fb_page', 'fbgroup': 'fb_group', 'wa': 'wa_group', 'ig': 'ig_story', 'li': 'linkedin',
          'ebook': 'ebook_link#ebook'}
 # Tajuk/penerangan khas untuk preview link (Threads, WhatsApp, FB)

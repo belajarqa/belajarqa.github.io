@@ -11,7 +11,7 @@ first (python3 _src/build.py) after editing lessons, then run this again.
 import functools, html, json, pathlib, re, socketserver, sys, threading, http.server, os, datetime
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
-BASE = 'https://belajarqa.github.io/'
+BASE = 'https://belajarqa.my/'
 UTM = 'utm_source=ebook'
 MODULE_PAGES = ['start-here', 'fundamentals', 'manual-testing', 'automation', 'tools', 'career']
 
@@ -454,7 +454,7 @@ def build_html(lang, chapters, glossary, quiz, pages=None):
                f'<div class="lang">{"BAHASA MELAYU" if lang == "ms" else "ENGLISH"}</div>'
                f'<h1>{title_html}</h1><div class="sub">{e(L["subtitle"])}</div>'
                f'<div class="hero">{pixel_hero_svg()}</div>'
-               f'<div class="foot"><span>{e(L["edition"])}</span><b>belajarqa.github.io</b></div></section>')
+               f'<div class="foot"><span>{e(L["edition"])}</span><b>belajarqa.my</b></div></section>')
     # about
     home = site_url('', lang)
     out.append(f'<section class="sheet front"><h2>{e(L["about_h"])}</h2>' + ''.join(f'<p>{p}</p>' for p in L['about'])

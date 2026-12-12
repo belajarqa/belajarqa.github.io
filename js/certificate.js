@@ -17,14 +17,14 @@
       head: 'SIJIL PENYELESAIAN MODUL', headAll: 'SIJIL PENYELESAIAN PROGRAM', certify: 'Dengan ini disahkan bahawa',
       done: 'telah berjaya melengkapkan modul', doneAll: 'telah berjaya melengkapkan semua modul program',
       date: 'TARIKH', code: 'KOD SIJIL', final: 'Belajar QA: Dari Zero ke QA Hero',
-      foot: 'Sijil pembelajaran kendiri dari belajarqa.github.io. Bukan kelayakan rasmi atau akreditasi.',
+      foot: 'Sijil pembelajaran kendiri dari belajarqa.my. Bukan kelayakan rasmi atau akreditasi.',
       sub: function (n, sc) { return n + ' pelajaran · Skor kuiz sijil ' + sc + '%'; },
       subAll: function (m, n, sc) { return m + ' modul · ' + n + ' pelajaran · Purata skor kuiz sijil ' + sc + '%'; },
       month: BULAN,
       post: function (title, sc, all) {
         return (all ? 'Alhamdulillah, saya dah lengkapkan semua modul program ' + title + ' 🎓'
                     : 'Saya baru siapkan modul ' + title + ' di Belajar QA 🎓') +
-          '\n\nSkor kuiz sijil: ' + sc + '%.\n\nBelajar software testing dari kosong dalam Bahasa Melayu, percuma: https://belajarqa.github.io/?utm_source=linkedin_cert' +
+          '\n\nSkor kuiz sijil: ' + sc + '%.\n\nBelajar software testing dari kosong dalam Bahasa Melayu, percuma: https://belajarqa.my/?utm_source=linkedin_cert' +
           '\n\n#QA #SoftwareTesting #BelajarQA #QATester';
       }
     },
@@ -32,14 +32,14 @@
       head: 'CERTIFICATE OF COMPLETION', headAll: 'CERTIFICATE OF PROGRAM COMPLETION', certify: 'This is to certify that',
       done: 'has successfully completed the module', doneAll: 'has successfully completed all modules of the program',
       date: 'DATE', code: 'CERTIFICATE ID', final: 'Belajar QA: From Zero to QA Hero',
-      foot: 'Self-paced learning certificate from belajarqa.github.io. Not an official qualification or accreditation.',
+      foot: 'Self-paced learning certificate from belajarqa.my. Not an official qualification or accreditation.',
       sub: function (n, sc) { return n + ' lesson' + (n === 1 ? '' : 's') + ' · Certificate quiz score ' + sc + '%'; },
       subAll: function (m, n, sc) { return m + ' modules · ' + n + ' lessons · Average certificate quiz score ' + sc + '%'; },
       month: MONTHS,
       post: function (title, sc, all) {
         return (all ? 'I have completed all modules of the ' + title + ' program 🎓'
                     : 'I just completed the ' + title + ' module on Belajar QA 🎓') +
-          '\n\nCertificate quiz score: ' + sc + '%.\n\nLearn software testing from zero, for free (also available in Bahasa Melayu): https://belajarqa.github.io/en/?utm_source=linkedin_cert' +
+          '\n\nCertificate quiz score: ' + sc + '%.\n\nLearn software testing from zero, for free (also available in Bahasa Melayu): https://belajarqa.my/en/?utm_source=linkedin_cert' +
           '\n\n#QA #SoftwareTesting #BelajarQA #QATester';
       }
     }
@@ -289,7 +289,7 @@
         out.querySelector('[data-cert-li]').href = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME' +
           '&name=' + encodeURIComponent(title) + '&organizationName=' + encodeURIComponent('Belajar QA') +
           '&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
-          '&certUrl=' + encodeURIComponent('https://belajarqa.github.io/' + (lang === 'en' ? 'en/' : '') + '?utm_source=linkedin_profile') + '&certId=' + encodeURIComponent(code);
+          '&certUrl=' + encodeURIComponent('https://belajarqa.my/' + (lang === 'en' ? 'en/' : '') + '?utm_source=linkedin_profile') + '&certId=' + encodeURIComponent(code);
         out.querySelector('[data-cert-print]').onclick = function () { printImage(url); BQA.track('cert_print', { module: self.id }); };
         self.bindShare(out, { url: url, file: dl.download, lang: lang, text: function (pl) {
           var t = self.id === 'all' ? T[pl].final : title;

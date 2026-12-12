@@ -6,7 +6,7 @@ Semak:
   3. Pautan luar penting: bil toyyibPay (dari config Ayam Gepuk), Buy Me a Coffee, kaunter pelawat (Abacus).
 
 Hanya guna Python standard library. Exit 1 kalau ada yang gagal.
-Jalan sendiri:  python3 tests/live_check.py [https://belajarqa.github.io]
+Jalan sendiri:  python3 tests/live_check.py [https://belajarqa.my]
 """
 import concurrent.futures as cf
 import html
@@ -19,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://belajarqa.github.io').rstrip('/') + '/'
+BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://belajarqa.my').rstrip('/') + '/'
 HOST = urllib.parse.urlparse(BASE).netloc
 UA = 'Mozilla/5.0 (compatible; belajarqa-daily-check; +https://github.com/belajarqa/belajarqa.github.io)'
 EXTERNAL = {

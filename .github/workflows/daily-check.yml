@@ -1,6 +1,6 @@
 # Belajar QA: semakan harian.
 # - tests: page yang dijana (build.py) sama dengan source, dan semua ujian Playwright lulus.
-# - live:  laman live (belajarqa.github.io): semua page, fail, ebook, pautan toyyibPay & Buy Me a Coffee.
+# - live:  laman live (belajarqa.my): semua page, fail, ebook, pautan toyyibPay & Buy Me a Coffee.
 # Kalau gagal: GitHub hantar email kepada pemilik, dan satu issue "Semakan harian gagal" dibuka/dikemas kini.
 # Boleh juga jalan sendiri: tab Actions > Daily site check > Run workflow.
 name: Daily site check
@@ -56,7 +56,7 @@ jobs:
           python-version: '3.12'
 
       - name: Semak laman live
-        run: python3 tests/live_check.py https://belajarqa.github.io
+        run: python3 tests/live_check.py https://belajarqa.my
 
   report:
     name: Buka issue kalau gagal
