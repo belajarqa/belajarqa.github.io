@@ -288,6 +288,27 @@ def footer(meta, root, lang='ms', home=''):
 '''
 
 
+NOINDEX = set()   # page noindex: tak masuk sitemap
+
+
+def page_jsonld(meta, body, lang):
+    """Data berstruktur untuk page dalam: WebPage + BreadcrumbList (ikut crumbs yang nampak di page)."""
+    url = page_url(meta['path'], lang)
+    graph = [{'@type': 'WebPage', '@id': url, 'url': url, 'name': meta['title'].split(' | ')[0],
+              'description': meta['description'], 'inLanguage': 'en' if lang == 'en' else 'ms-MY',
+              'isPartOf': {'@type': 'WebSite', 'name': 'Belajar QA', 'url': page_url('index.html', lang)}}]
+    m = re.search(r'<p class="crumbs">(.*?)</p>', body, re.S)
+    if m:
+        items = []
+        for part in m.group(1).split(' / '):
+            a = re.match(r'\s*<a href="\{root\}([^"]+)">(.*?)</a>', part)
+            name = html.unescape(re.sub('<[^>]+>', '', a.group(2) if a else part)).strip()
+            items.append({'@type': 'ListItem', 'position': len(items) + 1, 'name': name,
+                          'item': page_url(a.group(1), lang) if a else url})
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': items})
+    return {'@context': 'https://schema.org', '@graph': graph}
+
+
 def build_page(src, lang):
     L = STR[lang]
     text = src.read_text(encoding='utf-8')
@@ -306,6 +327,10 @@ def build_page(src, lang):
         root = home = meta.get('root', '../' if deep else '')
         has_pair = (HERE / 'pages' / 'en' / src.name).exists()
         alt = ((('../en/' if deep else 'en/') + (meta['path'] if deep else '')) if has_pair else None)
+    if 'noindex' in meta.get('robots', ''):
+        NOINDEX.add(('en/' if lang == 'en' else '') + meta['path'])
+    elif not meta.get('jsonld'):
+        meta['jsonld'] = page_jsonld(meta, body, lang)
     if '{modules}' in body:
         meta_l = json.loads((SITE / 'data' / ('en/' if lang == 'en' else '') / 'lessons.json').read_text(encoding='utf-8'))
         cards = []
@@ -442,17 +467,36 @@ def build_pwa(pages):
     (SITE / 'sw.js').write_text(sw, encoding='utf-8')
 
 
+def lastmod(src):
+    """Tarikh commit terakhir fail sumber (YYYY-MM-DD); kalau tiada git, guna tarikh fail."""
+    import subprocess, datetime
+    try:
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', str(src)], cwd=SITE,
+                           capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        d = ''
+    return d or datetime.date.fromtimestamp(src.stat().st_mtime).isoformat()
+
+
 def build():
     out = [build_page(src, 'ms') for src in sorted((HERE / 'pages').glob('*.html'))]
     out += [build_page(src, 'en') for src in sorted((HERE / 'pages' / 'en').glob('*.html'))]
     # sitemap
     urls = [p for p in out if not p.endswith('404.html')]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for p in sorted(urls, key=lambda x: (x.startswith('en/'), x != 'index.html', x)):
+        if p in NOINDEX:
+            continue
         lang = 'en' if p.startswith('en/') else 'ms'
-        loc = page_url(p[3:] if lang == 'en' else p, lang)
-        pr = '1.0' if p in ('index.html', 'en/index.html') else '0.8'
-        sm.append(f'  <url><loc>{loc}</loc><changefreq>monthly</changefreq><priority>{pr}</priority></url>')
+        path = p[3:] if lang == 'en' else p
+        src = HERE / 'pages' / ('en' if lang == 'en' else '') / ('index.html' if path == 'index.html' else path.split('/')[-1])
+        lines = [f'  <url><loc>{page_url(path, lang)}</loc><lastmod>{lastmod(src)}</lastmod>']
+        if p.removeprefix('en/') in out and 'en/' + path in out:
+            lines += [f'    <xhtml:link rel="alternate" hreflang="ms-MY" href="{page_url(path, "ms")}"/>',
+                      f'    <xhtml:link rel="alternate" hreflang="en" href="{page_url(path, "en")}"/>',
+                      f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(path, "ms")}"/>']
+        sm += lines + ['  </url>']
     sm.append('</urlset>')
     (SITE / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
     build_short_links()

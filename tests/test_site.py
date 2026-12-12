@@ -980,3 +980,18 @@ def test_28_privacy_notice_page(page):
     expect(page.locator('h1')).to_have_text('Privacy notice')
     expect(page.locator('main')).to_contain_text('Your rights')
     expect(page.locator('footer').get_by_role('link', name='Privacy notice', exact=True)).to_be_visible()
+
+
+# ---------- SEO: data berstruktur breadcrumb & sitemap dengan hreflang ----------
+def test_seo_jsonld_and_sitemap():
+    import json as _json
+    for rel in ('pages/tools.html', 'en/pages/tools.html', 'pages/privasi.html'):
+        html_ = (SITE / rel).read_text(encoding='utf-8')
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html_, re.S)
+        assert len(blocks) == 1, rel
+        types = [n['@type'] for n in _json.loads(blocks[0])['@graph']]
+        assert 'WebPage' in types and 'BreadcrumbList' in types, rel
+    sm = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
+    assert 'pages/progress' not in sm                        # page noindex tak masuk sitemap
+    assert sm.count('<url>') == sm.count('<lastmod>') == 24
+    assert '<xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/tools"/>' in sm
