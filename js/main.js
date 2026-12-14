@@ -35,8 +35,13 @@
     }
     return cache[path];
   };
+  /* Bila pengguna tinggalkan page, browser batalkan fetch yang belum siap ("Failed to fetch"). Itu bukan ralat. */
+  var leaving = false;
+  window.addEventListener('beforeunload', function () { leaving = true; });
+  window.addEventListener('pagehide', function () { leaving = true; });
+  window.addEventListener('pageshow', function () { leaving = false; });
   BQA.loadError = function (el, err) {
-    if (!el) return;
+    if (!el || leaving) return;
     el.innerHTML = BQA.t('<div class="box warn"><b>Alamak, kandungan tak dapat dimuatkan.</b> Cuba refresh page. ' +
       'Kalau masih gagal, <a href="' + (BQA.home || './') + '#feedback">bagitahu kami</a>.</div>',
       '<div class="box warn"><b>Oops, this content couldn\'t load.</b> Try refreshing the page. ' +

@@ -996,3 +996,20 @@ def test_seo_jsonld_and_sitemap():
     assert 'pages/progress' not in sm                        # page noindex tak masuk sitemap
     assert sm.count('<url>') == sm.count('<lastmod>') == 24
     assert '<xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/tools"/>' in sm
+
+
+# ---------- Fetch yang dibatalkan sebab pengguna tinggalkan page bukan ralat ----------
+def test_load_error_quiet_when_leaving_page(page):
+    page.goto('pages/learn.html')
+    page.evaluate('''() => {
+      const el = document.createElement('div'); el.id = 'le-test'; document.body.appendChild(el);
+      window.dispatchEvent(new Event('pagehide'));
+      BQA.loadError(el, new TypeError('Failed to fetch'));
+    }''')
+    assert page.locator('#le-test').inner_html() == ''
+    page.evaluate('''() => {
+      window.dispatchEvent(new Event('pageshow'));
+      BQA.loadError(document.getElementById('le-test'), new Error('HTTP 500 test'));
+    }''')
+    expect(page.locator('#le-test .box.warn')).to_be_visible()
+    page.errors.clear()
