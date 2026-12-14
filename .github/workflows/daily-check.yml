@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # sejarah git penuh: build.py ambil tarikh <lastmod> sitemap dari commit terakhir setiap page
 
       - uses: actions/setup-python@v5
         with:
