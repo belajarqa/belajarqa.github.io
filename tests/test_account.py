@@ -459,3 +459,18 @@ def test_a16_google_direct_id_token(browser, base_url, fake):
         assert not errors, errors
     finally:
         ctx.close()
+
+
+# ---------- A17. Nota nama sijil ikut keadaan log masuk (nama disegerak ke akaun) ----------
+def test_a17_cert_name_note_matches_sign_in(apage, fake):
+    seed = json.dumps({'lessons': {}, 'quizzes': {}, 'practice': {}, 'certs': {'start': {'score': 100, 'at': int(time.time() * 1000)}}})
+    apage.goto('pages/start-here.html')
+    apage.evaluate('s => localStorage.setItem("bqa-progress-v2", s)', seed)
+    apage.reload()
+    note = apage.locator('.cert-form small').first
+    expect(note).to_have_text('Nama disimpan dalam browser ni. Kalau korang log masuk, ia juga disimpan dalam akaun korang.')
+    sign_in(apage)
+    apage.goto('pages/start-here.html')
+    expect(note).to_have_text('Nama disimpan dalam browser ni dan dalam akaun korang, supaya sama di semua device.')
+    apage.goto('en/pages/start-here.html')
+    expect(note).to_have_text('Your name is saved in this browser and in your account, so it is the same on every device.')

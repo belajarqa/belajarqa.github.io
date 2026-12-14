@@ -24,7 +24,7 @@
       post: function (title, sc, all) {
         return (all ? 'Alhamdulillah, saya dah lengkapkan semua modul program ' + title + ' 🎓'
                     : 'Saya baru siapkan modul ' + title + ' di Belajar QA 🎓') +
-          '\n\nSkor kuiz sijil: ' + sc + '%.\n\nBelajar software testing dari kosong dalam Bahasa Melayu, percuma: https://belajarqa.my/?utm_source=linkedin_cert' +
+          '\n\nSkor kuiz sijil: ' + sc + '%.\n\nBelajar software testing dari kosong dalam Bahasa Melayu dan English, percuma: https://belajarqa.my/?utm_source=linkedin_cert' +
           '\n\n#QA #SoftwareTesting #BelajarQA #QATester';
       }
     },
@@ -222,6 +222,16 @@
     }
   };
 
+  /* Di mana nama sijil disimpan: ikut keadaan log masuk (nama disegerak ke akaun bila log masuk, lihat sync.js KEYS) */
+  function nameNote() {
+    var A = BQA.account;
+    if (A && A.signedIn && A.signedIn())
+      return BQA.t('Nama disimpan dalam browser ni dan dalam akaun korang, supaya sama di semua device.', 'Your name is saved in this browser and in your account, so it is the same on every device.');
+    if (A && A.enabled)
+      return BQA.t('Nama disimpan dalam browser ni. Kalau korang log masuk, ia juga disimpan dalam akaun korang.', 'Your name is saved in this browser. If you sign in, it is also saved in your account.');
+    return BQA.t('Nama disimpan dalam browser ni je dan tak dihantar ke mana-mana.', 'Your name is saved only in this browser and is not sent anywhere.');
+  }
+
   /* Borang nama + pratonton sijil */
   Cert.prototype.formHTML = function (lead) {
     var nm = BQA.ls.get(NAME_KEY, ''), lang = BQA.ls.get(LANG_KEY, BQA.lang) === 'en' ? 'en' : 'ms';
@@ -230,7 +240,7 @@
       '<form class="cert-form" novalidate><label for="' + fid + '">' + BQA.t('Nama penuh untuk sijil', 'Full name for the certificate') + '</label>' +
       '<div class="cert-form-row"><input id="' + fid + '" name="cert-name" type="text" maxlength="60" autocomplete="name" required value="' + esc(nm) + '" placeholder="' + BQA.t('Contoh: Nur Aisyah binti Ahmad', 'Example: Nur Aisyah binti Ahmad') + '">' +
       '<button type="submit" class="btn">' + BQA.t('Jana sijil', 'Create certificate') + '</button></div>' +
-      '<small class="muted">' + BQA.t('Nama disimpan dalam browser ni je dan tak dihantar ke mana-mana.', 'Your name is saved only in this browser and is not sent anywhere.') + '</small>' +
+      '<small class="muted">' + nameNote() + '</small>' +
       '<div class="cert-lang"><span id="' + fid + '-lang">' + BQA.t('Bahasa sijil', 'Certificate language') + '</span><div class="seg" role="group" aria-labelledby="' + fid + '-lang">' +
       '<button type="button" data-lang="ms" aria-pressed="' + (lang === 'ms') + '">Bahasa Melayu</button>' +
       '<button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '">English</button></div></div></form>' +
