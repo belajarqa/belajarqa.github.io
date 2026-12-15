@@ -1019,7 +1019,7 @@ def test_30_affiliate_links_are_disclosed():
     """Every affiliate link is marked sponsored, sits in a labelled box, and is disclosed in the footer and privacy notice."""
     import pathlib
     root = pathlib.Path(__file__).resolve().parent.parent
-    for rel, tag, foot, priv in [('pages/career.html', 'Pautan affiliate', 'link affiliate', 'pages/privasi.html'),
+    for rel, tag, foot, priv in [('pages/career.html', 'Link affiliate', 'link affiliate', 'pages/privasi.html'),
                                  ('en/pages/career.html', 'Affiliate link', 'affiliate links', 'en/pages/privasi.html')]:
         src = (root / rel).read_text()
         links = re.findall(r'<a [^>]*href="https://s\.shopee\.com\.my/[^"]+"[^>]*>', src)
@@ -1037,3 +1037,16 @@ def test_30_affiliate_links_are_disclosed():
         t = p.read_text()
         if 's.shopee.com.my' in t:
             assert 'box affiliate' in t, p
+
+
+@pytest.mark.parametrize('path,lang', [('pages/career.html', 'ms'), ('en/pages/career.html', 'en')])
+def test_30b_affiliate_click_is_tracked(page, path, lang):
+    page.goto(path)
+    page.evaluate("""window.__ev = []; window.track = (n, p) => window.__ev.push([n, p]);
+      window.addEventListener('click', e => e.preventDefault());""")
+    page.locator('[data-affiliate="resume-service"] a').click()
+    ev = [e for e in page.evaluate('window.__ev') if e[0] == 'affiliate_click']
+    assert ev == [['affiliate_click', {'affiliate_item': 'resume-service', 'link_domain': 's.shopee.com.my', 'page_lang': lang}]]
+    # the generic outbound event still fires too
+    assert any(e[0] == 'outbound_click' and 's.shopee.com.my' in e[1]['url'] for e in page.evaluate('window.__ev'))
+    assert page.errors == []

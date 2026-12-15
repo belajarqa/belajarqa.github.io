@@ -415,6 +415,12 @@
     if (a) BQA.track('outbound_click', { url: a.href });
     var eb = e.target.closest && e.target.closest('a[data-ebook]');
     if (eb) BQA.track('ebook_download', { ebook_lang: eb.getAttribute('data-ebook'), page_lang: BQA.lang });
+    var af = e.target.closest && e.target.closest('[data-affiliate] a[href]');
+    if (af) {
+      var box = af.closest('[data-affiliate]'), host = '';
+      try { host = new URL(af.href).hostname; } catch (err) {}
+      BQA.track('affiliate_click', { affiliate_item: box.getAttribute('data-affiliate'), link_domain: host, page_lang: BQA.lang });
+    }
   });
 
   /* ---------- Kaunter pelawat (Abacus): kira sekali bagi setiap browser ---------- */
