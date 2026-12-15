@@ -1013,3 +1013,27 @@ def test_load_error_quiet_when_leaving_page(page):
     }''')
     expect(page.locator('#le-test .box.warn')).to_be_visible()
     page.errors.clear()
+
+
+def test_30_affiliate_links_are_disclosed():
+    """Every affiliate link is marked sponsored, sits in a labelled box, and is disclosed in the footer and privacy notice."""
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent
+    for rel, tag, foot, priv in [('pages/career.html', 'Pautan affiliate', 'link affiliate', 'pages/privasi.html'),
+                                 ('en/pages/career.html', 'Affiliate link', 'affiliate links', 'en/pages/privasi.html')]:
+        src = (root / rel).read_text()
+        links = re.findall(r'<a [^>]*href="https://s\.shopee\.com\.my/[^"]+"[^>]*>', src)
+        assert links, rel
+        for a in links:
+            assert 'rel="sponsored noopener"' in a and 'target="_blank"' in a, a
+        box = re.search(r'<div class="box affiliate"[\s\S]*?</div>', src).group(0)
+        assert tag in box and 's.shopee.com.my' in box
+        assert foot in src  # footer disclosure
+        assert 'Shopee' in (root / priv).read_text()
+    # only pages with a labelled box may carry Shopee affiliate links
+    for p in root.glob('**/*.html'):
+        if '_src' in p.parts or 'node_modules' in p.parts:
+            continue
+        t = p.read_text()
+        if 's.shopee.com.my' in t:
+            assert 'box affiliate' in t, p

@@ -452,3 +452,8 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .privacy-notice h3{margin-top:24px}
 .privacy-notice .box.tip ul{margin-bottom:0}
 .privacy-notice td,.privacy-notice th{vertical-align:top}
+
+/* Affiliate */
+.box.affiliate{border-left:5px solid var(--line);position:relative}
+.box.affiliate .aff-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.box.affiliate .aff-note{font-size:.82rem;color:var(--mute)}
