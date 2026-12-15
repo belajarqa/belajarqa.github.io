@@ -431,14 +431,26 @@
     var first = !counted();
     /* Salinan local (preview/test) guna kaunter berasingan supaya kiraan sebenar tak terusik */
     var key = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'visitors-dev' : 'visitors';
-    BQA._visitors = fetch(COUNTER + (first ? 'hit' : 'get') + '/belajarqa/' + key, { cache: 'no-store', credentials: 'omit' })
+    /* Kalau servis kaunter tergantung, berhenti tunggu lepas VISIT_TIMEOUT ms (jangan biar skrin TV static selamanya) */
+    var ctl = window.AbortController ? new AbortController() : null;
+    var req = fetch(COUNTER + (first ? 'hit' : 'get') + '/belajarqa/' + key, { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('counter ' + r.status); return r.json(); })
       .then(function (d) {
         if (typeof d.value !== 'number' || d.value < 0) throw new Error('counter value');
         if (first) { try { localStorage.setItem('bqa-visit', String(Date.now())); } catch (e) {} }
+        try { localStorage.setItem('bqa-visit-count', String(d.value)); } catch (e) {}
         return d.value;
       });
+    var timeout = new Promise(function (_, reject) {
+      setTimeout(function () { if (ctl) ctl.abort(); reject(new Error('counter timeout')); }, BQA.VISIT_TIMEOUT);
+    });
+    BQA._visitors = Promise.race([req, timeout]);
     return BQA._visitors;
+  };
+  BQA.VISIT_TIMEOUT = 6000;
+  /* Kiraan terakhir yang browser ni pernah nampak (untuk bila kaunter down) */
+  BQA.visitorsCached = function () {
+    try { var n = parseInt(localStorage.getItem('bqa-visit-count'), 10); return n > 0 ? n : null; } catch (e) { return null; }
   };
 
   function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }

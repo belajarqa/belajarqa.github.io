@@ -798,6 +798,27 @@ def test_25c_counter_down_shows_no_signal(page):
     assert page.evaluate('localStorage.getItem("bqa-visit")') is None   # cuba kira lagi lawatan depan
 
 
+def test_25d_counter_hanging_times_out(page):
+    """Abacus tergantung (tak jawab langsung): lepas timeout, TV tunjuk NO SIGNAL, bukan static selamanya."""
+    page.route('https://abacus.jasoncameron.dev/**', lambda r: None)   # tak pernah jawab
+    page.goto('index.html')
+    tv = page.locator('#pelawat .tv')
+    expect(tv).to_have_class(re.compile(r'is-off'), timeout=9000)
+    expect(tv.locator('.tv-count')).to_contain_text('Kaunter tengah rehat')
+    assert page.errors == []
+
+
+def test_25e_counter_down_shows_last_known_count(page):
+    """Browser yang pernah nampak kiraan tunjuk kiraan terakhir dengan "+" bila kaunter down."""
+    page.add_init_script("localStorage.setItem('bqa-visit', '1'); localStorage.setItem('bqa-visit-count', '987')")
+    page.route('https://abacus.jasoncameron.dev/**', lambda r: r.fulfill(status=503, body='down'))
+    page.goto('index.html')
+    tv = page.locator('#pelawat .tv')
+    expect(tv.locator('.tv-count')).to_have_text('987+')
+    expect(tv).to_have_class(re.compile(r'is-stale'))
+    expect(tv).not_to_have_class(re.compile(r'is-off'))
+
+
 # ---------- 26. Belanja Ayam Gepuk ----------
 @pytest.mark.parametrize('path', ['pages/sokong.html', 'en/pages/sokong.html'])
 def test_26_ayam_gepuk_page_picker(page, path):

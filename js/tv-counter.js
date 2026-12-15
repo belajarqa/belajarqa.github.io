@@ -142,8 +142,9 @@
   else text('------', 2);
 
   function stopNoise() { if (timer) { clearInterval(timer); timer = null; } }
-  function roll(n) {
-    label.textContent = fmt(n);
+  function roll(n, stale) {
+    label.textContent = fmt(n) + (stale ? '+' : '');
+    if (stale) el.classList.add('is-stale');
     el.setAttribute('data-count', String(n));
     if (reduce || n < 1) { showNumber(n); return; }
     var start = performance.now(), dur = 1100;
@@ -159,6 +160,8 @@
     var wait = reduce ? 0 : Math.max(0, 650 - (Date.now() - t0));
     setTimeout(function () { stopNoise(); roll(n); }, wait);
   }, function () {
-    setTimeout(function () { stopNoise(); noSignal(); led.setAttribute('fill', '#5A4A40'); }, reduce ? 0 : 650);
+    /* Kaunter down: tunjuk kiraan terakhir yang browser ni nampak (dengan "+"), kalau tak ada baru "NO SIGNAL" */
+    var last = BQA.visitorsCached && BQA.visitorsCached();
+    setTimeout(function () { stopNoise(); if (last) roll(last, true); else { noSignal(); led.setAttribute('fill', '#5A4A40'); } }, reduce ? 0 : 650);
   });
 })();
