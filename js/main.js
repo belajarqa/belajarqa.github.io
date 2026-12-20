@@ -266,6 +266,39 @@
       s.appendChild(foot);
     });
 
+    /* lesson_view: dihantar sekali bagi setiap bahagian bila pengguna sampai ke hujungnya
+       selepas bahagian tu berada di skrin sekurang-kurangnya READ_MS (bukan sekadar scroll laju). */
+    if ('IntersectionObserver' in window) {
+      var READ_MS = window.BQA_LESSON_READ_MS || 15000, firstSeen = {}, footVisible = {}, sent = {};
+      var sendView = function (id) {
+        if (sent[id] || !footVisible[id] || !firstSeen[id]) return;
+        var wait = READ_MS - (Date.now() - firstSeen[id]);
+        if (wait > 0) { setTimeout(function () { sendView(id); }, wait + 50); return; }
+        sent[id] = true;
+        BQA.track('lesson_view', { lesson: id, page: page });
+      };
+      var startIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !firstSeen[en.target.id]) {
+            firstSeen[en.target.id] = Date.now();
+            sendView(en.target.id);   // hujung mungkin dah kelihatan dulu (bahagian pendek / masa load)
+          }
+        });
+      });
+      var endIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var id = en.target.parentNode.id;
+          footVisible[id] = en.isIntersecting;
+          if (en.isIntersecting) sendView(id);
+        });
+      }, { threshold: 0.5 });
+      lessons.forEach(function (s) {
+        startIo.observe(s);
+        var f = s.querySelector('.lesson-foot');
+        if (f) endIo.observe(f);
+      });
+    }
+
     /* Scrollspy untuk TOC */
     var links = doc.querySelectorAll('.toc a[href^="#"]');
     if (links.length && 'IntersectionObserver' in window) {

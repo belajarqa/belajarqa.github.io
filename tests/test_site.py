@@ -1275,3 +1275,48 @@ def test_33c_english_privacy_and_support_addresses(page, bm, en, link):
     # Link lama masih jalan (redirect, simpan ?query dan #hash)
     page.goto(f'en/pages/{bm}?terima=1#x')
     expect(page).to_have_url(re.compile(rf'/en/pages/{en}\?terima=1#x$'))
+
+
+# ---------- 34. lesson_view: bahagian yang betul-betul dibaca ----------
+def test_34_lesson_view_needs_time_and_reaching_the_end(page):
+    # Laman sebenar tunggu 15 saat; ujian guna 2.5 saat supaya laju
+    assert 'READ_MS = window.BQA_LESSON_READ_MS || 15000' in (SITE / 'js/main.js').read_text(encoding='utf-8')
+    page.add_init_script("window.BQA_LESSON_READ_MS = 2500;")
+    page.goto('pages/fundamentals.html')
+    views = lambda lid: page.evaluate("""lid => (window.dataLayer || []).filter(a => a[0] === 'event' && a[1] === 'lesson_view'
+                                        && a[2].lesson === lid).map(a => a[2])""", lid)
+    lid = 'stlc'                                # bahagian ke-3: belum kelihatan masa load
+    assert page.evaluate("document.querySelectorAll('section.lesson')[2].id") == lid
+    foot = page.locator(f'#{lid} .lesson-foot')
+    foot.scroll_into_view_if_needed()
+    page.wait_for_timeout(300)
+    assert views(lid) == []                     # baru sampai: belum dikira dibaca
+    page.wait_for_function("""() => (window.dataLayer || []).some(a => a[0] === 'event' && a[1] === 'lesson_view'
+                              && a[2].lesson === 'stlc')""", timeout=10000)
+    assert views(lid) == [{'lesson': lid, 'page': 'fundamentals'}]
+    # Keluar dan masuk semula: tetap dikira sekali sahaja
+    page.mouse.wheel(0, 6000); page.wait_for_timeout(300)
+    foot.scroll_into_view_if_needed(); page.wait_for_timeout(3000)
+    assert len(views(lid)) == 1
+    assert page.errors == []
+
+
+def test_34a_lesson_view_when_whole_lesson_fits_on_screen_at_load(page):
+    # Bahagian pendek yang muat dalam skrin masa load: mula dan hujung kelihatan serentak, tetap dikira
+    page.set_viewport_size({'width': 1280, 'height': 1500})
+    page.add_init_script("window.BQA_LESSON_READ_MS = 1500;")
+    page.goto('pages/fundamentals.html')
+    expect(page.locator('#asas-testing .lesson-foot')).to_be_in_viewport()
+    page.wait_for_function("""() => (window.dataLayer || []).some(a => a[0] === 'event' && a[1] === 'lesson_view'
+                              && a[2].lesson === 'asas-testing')""", timeout=10000)
+    assert page.errors == []
+
+
+@pytest.mark.parametrize('path,label', [('pages/start-here.html', 'Seterusnya: Asas software testing'),
+                                        ('en/pages/start-here.html', 'Next: Software testing basics')])
+def test_34b_start_here_leads_to_first_fundamentals_lesson(page, path, label):
+    page.goto(path)
+    page.locator('.next-lesson').get_by_role('link', name=label).click()
+    expect(page).to_have_url(re.compile(r'/pages/fundamentals(\.html)?#asas-testing$'))
+    expect(page.locator('#asas-testing .done-btn')).to_be_visible()
+    assert page.errors == []
