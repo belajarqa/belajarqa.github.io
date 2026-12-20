@@ -38,7 +38,7 @@ def test_02_desktop_navigation(page):
     expect(nav).to_be_visible()
     expect(page.locator('.nav-toggle')).to_be_hidden()
     expected = [('Start Here', 'start-here'), ('Learn', 'learn'), ('Practice Lab', 'practice-lab'),
-                ('QA Career', 'career'), ('Glossary', 'glossary'), ('Home', '/')]
+                ('QA Career', 'career'), ('Glossary', 'glossary'), ('Reviews', 'ulasan'), ('Home', '/')]
     for label, path in expected:
         page.locator('#site-nav').get_by_role('link', name=label, exact=True).click()
         expect(page).to_have_url(re.compile(re.escape(path) + '$'))
@@ -1222,3 +1222,17 @@ def test_32d_review_without_consent_is_private(page):
     assert posts[0]['entry.1417717553'] == ['English']
     assert posts[0]['entry.483267535'] == ['Great site']
     assert 'entry.1400825463' not in posts[0]                                  # tak setuju: tiada persetujuan dihantar
+
+
+@pytest.mark.parametrize('width', [981, 1024, 1100, 1120, 1200, 1280])
+def test_33_desktop_menu_fits_on_one_line(page, width):
+    page.set_viewport_size({'width': width, 'height': 700})
+    page.goto('pages/ulasan.html')
+    r = page.evaluate("""() => {
+      const a = [...document.querySelectorAll('#site-nav ul a')].map(x => x.getBoundingClientRect());
+      return {sw: document.documentElement.scrollWidth, tallest: Math.max(...a.map(b => b.height)),
+              navR: a[a.length - 1].right, actL: document.querySelector('.header-actions').getBoundingClientRect().left}
+    }""")
+    assert r['sw'] <= width                      # tiada scroll ke tepi
+    assert r['tallest'] < 40                     # label menu tak pecah dua baris
+    assert r['navR'] <= r['actL']                # menu tak bertindih dengan butang kanan

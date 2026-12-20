@@ -33,6 +33,7 @@ NAV = [
     ('lab', 'Practice Lab', 'pages/practice-lab.html'),
     ('career', 'QA Career', 'pages/career.html'),
     ('glossary', 'Glossary', 'pages/glossary.html'),
+    ('reviews', 'Reviews', 'pages/ulasan.html'),
 ]
 COFFEE = 'https://buymeacoffee.com/belajarqa'
 # Belanja Ayam Gepuk (pages/sokong). Tampal pautan bayaran dari toyyibPay di 'links':
