@@ -4,7 +4,7 @@ Wraps each partial in _src/pages/*.html with the shared <head>, header and foote
 and writes plain static HTML into the repo root. Run from the repo root: python3 _src/build.py
 (GitHub Pages/Jekyll does not publish folders starting with "_", so this folder is not served.)
 """
-import json, re, pathlib, html
+import json, re, pathlib, html, urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent
@@ -44,6 +44,7 @@ FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2R
 
 ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
 ICON_HEART = '<svg class="i-heart" viewBox="0 0 9 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h3v1H0zM4 2h5v1H4zM0 3h4v1H0zM5 3h4v1H5zM1 4h2v1H1zM4 4h4v1H4zM2 5h2v1H2zM5 5h2v1H5zM3 6h1v1H3zM5 6h1v1H5zM4 7h1v1H4z"/></svg>'
+ICON_SHARE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'
 ICON_SUN = '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 # Teks layout ikut bahasa. Page English dibina dari _src/pages/en/*.html ke folder en/.
 STR = {
@@ -90,6 +91,39 @@ STR['en'].update(
     store_note='<b>Where is your progress saved?</b> Only in <b>this browser\'s localStorage</b>. It is not sent to a server and <b>is not synced between devices or browsers</b>. If you use incognito mode, clear your browser data, or change phones, your progress will start over.',
     store_note_sync='<b>Where is your progress saved?</b> Always in <b>this browser</b> first, so it works offline. If you sign in, it is also saved to your account and synced with your other devices. Without signing in, progress is lost if you use incognito mode, clear your browser data or change phones.')
 assert STR['ms']['privacy_sync'] != STR['ms']['privacy'] and STR['en']['privacy_sync'] != STR['en']['privacy']
+
+
+# Butang kongsi di bawah setiap page kandungan (link biasa, tiada script pihak ketiga)
+SHARE_SKIP = {'404', 'privasi', 'progress'}
+SHARE_STR = {
+    'ms': dict(p='Kenal sesiapa yang nak belajar QA?', btn='Kongsi page ni', copy='Salin link', label='Kongsi ke'),
+    'en': dict(p='Know someone who wants to learn QA?', btn='Share this page', copy='Copy link', label='Share to'),
+}
+
+
+def share_block(meta, lang):
+    if meta['page'] in SHARE_SKIP:
+        return ''
+    S = SHARE_STR[lang]
+    url, title = page_url(meta['path'], lang), meta['title']
+    first = title.split(' | ')[0]
+    if 'Belajar QA' in first:   # homepage: tajuk penuh terlalu panjang untuk mesej
+        title = first
+    q = lambda v: urllib.parse.quote(v, safe='')
+    nets = [
+        ('whatsapp', 'WhatsApp', f'https://wa.me/?text={q(title + " " + url)}'),
+        ('telegram', 'Telegram', f'https://t.me/share/url?url={q(url)}&text={q(title)}'),
+        ('facebook', 'Facebook', f'https://www.facebook.com/sharer/sharer.php?u={q(url)}'),
+        ('x', 'X', f'https://x.com/intent/tweet?text={q(title)}&url={q(url)}'),
+        ('threads', 'Threads', f'https://www.threads.com/intent/post?text={q(title + " " + url)}'),
+        ('linkedin', 'LinkedIn', f'https://www.linkedin.com/sharing/share-offsite/?url={q(url)}'),
+    ]
+    links = ''.join(f'<a data-share-to="{k}" href="{html.escape(h)}" target="_blank" rel="noopener noreferrer" aria-label="{S["label"]} {n}">{n}</a>'
+                    for k, n, h in nets)
+    return (f'<div class="share-bar wrap" data-share data-url="{html.escape(url)}" data-title="{html.escape(title, quote=True)}">'
+            f'<span class="muted">{S["p"]}</span>'
+            f'<details class="share-menu"><summary class="share-btn">{ICON_SHARE} {S["btn"]}</summary>'
+            f'<div class="share-list">{links}<button type="button" data-share-copy aria-label="{S["copy"]}">{S["copy"]}</button></div></details></div>\n')
 
 
 def page_url(path, lang):
@@ -373,7 +407,7 @@ def build_page(src, lang):
         body = (body.replace('{ayam}', html.escape(json.dumps(AYAM), quote=True))
                 .replace('{ayam:price1}', str(p)).replace('{ayam:price2}', str(p * 2)).replace('{ayam:price5}', str(p * 5)))
     page = (head(meta, root, lang, home, alt) + header(meta, root, lang, home, alt) + '<main id="kandungan">\n'
-            + body.replace('{root}', home).replace('{asset}', root) + '</main>\n' + footer(meta, root, lang, home))
+            + body.replace('{root}', home).replace('{asset}', root) + share_block(meta, lang) + '</main>\n' + footer(meta, root, lang, home))
     # Link Home ke folder (bukan index.html) supaya URL bersih: belajarqa.my/ atau /en/
     page = page.replace(f'href="{home}index.html', f'href="{home or "./"}')
     # Cache-busting: ?v=<hash isi fail> supaya browser ambil CSS/JS baru lepas setiap update

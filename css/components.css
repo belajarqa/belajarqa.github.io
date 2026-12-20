@@ -457,3 +457,19 @@ ul.check input:checked+label{color:var(--mute);text-decoration:line-through;text
 .box.affiliate{border-left:5px solid var(--line);position:relative}
 .box.affiliate .aff-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
 .box.affiliate .aff-note{font-size:.82rem;color:var(--mute)}
+/* Kongsi */
+.share-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:0;margin-bottom:40px;font-size:.92rem}
+.share-menu{position:relative;background:none;border:0;border-radius:0;margin:0}
+.share-menu>summary{list-style:none;font:600 .92rem/1.2 var(--font-body)}
+.share-menu>summary::-webkit-details-marker{display:none}
+.share-menu>summary::after{content:none}
+.share-menu>.share-list{margin:0}
+.share-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.share-btn:hover,.share-menu[open]>.share-btn,.share-btn:focus-visible{border-color:var(--primary);background:var(--tint);color:var(--primary)}
+.share-list{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:30;min-width:170px;display:flex;flex-direction:column;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.share-list a,.share-list button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer}
+.share-list a:hover,.share-list button:hover,.share-list a:focus-visible,.share-list button:focus-visible{background:var(--tint);color:var(--primary)}
+/* Kurangkan ruang bawah kandungan bila bar kongsi ikut selepas tu */
+main>:has(+ .share-bar){padding-bottom:40px!important}
+/* Section berlatar (contoh homepage): beri ruang yang sama atas bar kongsi */
+main>.section.alt+.share-bar{margin-top:40px}

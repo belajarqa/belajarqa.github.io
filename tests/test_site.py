@@ -1071,3 +1071,67 @@ def test_30b_affiliate_click_is_tracked(page, path, lang):
     # the generic outbound event still fires too
     assert any(e[0] == 'outbound_click' and 's.shopee.com.my' in e[1]['url'] for e in page.evaluate('window.__ev'))
     assert page.errors == []
+
+
+# ---------- 31. Butang kongsi ----------
+@pytest.mark.parametrize('path,url,heading', [
+    ('pages/tools.html', 'https://belajarqa.my/pages/tools', 'Kongsi page ni'),
+    ('en/pages/tools.html', 'https://belajarqa.my/en/pages/tools', 'Share this page'),
+    ('index.html', 'https://belajarqa.my/', 'Kongsi page ni'),
+])
+def test_31_share_bar_links(page, path, url, heading):
+    page.goto(path)
+    bar = page.locator('[data-share]')
+    expect(bar.locator('summary')).to_have_text(heading)
+    expect(bar.locator('.share-list')).to_be_hidden()   # menu tertutup, jimat ruang
+    assert bar.get_attribute('data-url') == url
+    enc = urllib.parse.quote(url, safe='')
+    hrefs = {a.get_attribute('data-share-to'): a.get_attribute('href') for a in bar.locator('a[data-share-to]').all()}
+    assert set(hrefs) == {'whatsapp', 'telegram', 'facebook', 'x', 'threads', 'linkedin'}
+    assert hrefs['whatsapp'].startswith('https://wa.me/?text=') and enc in hrefs['whatsapp']
+    assert hrefs['facebook'] == 'https://www.facebook.com/sharer/sharer.php?u=' + enc
+    assert hrefs['linkedin'] == 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc
+    assert ('url=' + enc) in hrefs['telegram'] and ('url=' + enc) in hrefs['x'] and enc in hrefs['threads']
+    for a in bar.locator('a[data-share-to]').all():
+        assert a.get_attribute('target') == '_blank' and 'noopener' in a.get_attribute('rel')
+    assert page.errors == []
+
+
+def test_31b_share_copy_and_tracking(page):
+    page.goto('pages/fundamentals.html')
+    page.evaluate("""window.__ev = []; window.track = (n, p) => window.__ev.push([n, p]);
+      window.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });""")
+    bar = page.locator('[data-share]')
+    bar.scroll_into_view_if_needed()
+    bar.locator('summary').click()                      # tiada navigator.share dalam test: menu terbuka
+    bar.locator('[data-share-to="whatsapp"]').click()
+    expect(bar.locator('.share-list')).to_be_hidden()   # menu tutup lepas pilih
+    bar.locator('summary').click()
+    bar.locator('[data-share-copy]').click()
+    expect(page.locator('.toast, [role=status]').filter(has_text='Link disalin')).to_be_visible()
+    ev = [e for e in page.evaluate('window.__ev') if e[0] == 'share']
+    assert ev == [['share', {'method': 'whatsapp', 'page': 'fundamentals'}], ['share', {'method': 'copy', 'page': 'fundamentals'}]]
+    assert page.errors == []
+
+
+@pytest.mark.parametrize('path', ['pages/privasi.html', 'pages/progress.html', 'en/pages/privasi.html', '404.html'])
+def test_31c_no_share_bar_on_utility_pages(page, path):
+    page.goto(path)
+    assert page.locator('[data-share]').count() == 0
+
+
+@pytest.mark.parametrize('path', ['index.html', 'pages/tools.html', 'pages/learn.html', 'en/pages/sokong.html'])
+def test_31d_share_bar_spacing_is_even(page, path):
+    """Ruang atas dan bawah bar kongsi sama (±6px) dan tak terlalu besar."""
+    page.goto(path)
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_timeout(900)   # biar animasi .reveal habis
+    above, below = page.evaluate("""() => {
+      const b = document.querySelector('[data-share]'), p = b.previousElementSibling;
+      let ref;
+      if (getComputedStyle(p).backgroundColor !== 'rgba(0, 0, 0, 0)') ref = p.getBoundingClientRect().bottom;
+      else { ref = 0; for (const c of p.querySelectorAll('*')) { const r = c.getBoundingClientRect(); if (r.height > 0 && r.width > 0 && r.bottom > ref) ref = r.bottom; } }
+      const r = b.getBoundingClientRect();
+      return [r.top - ref, document.querySelector('footer').getBoundingClientRect().top - r.bottom];
+    }""")
+    assert abs(above - below) <= 6 and 24 <= above <= 64, (above, below)

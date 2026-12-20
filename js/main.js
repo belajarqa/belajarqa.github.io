@@ -423,6 +423,30 @@
     }
   });
 
+  /* ---------- Butang kongsi: telefon guna share sheet sendiri, desktop buka menu kecil ---------- */
+  function initShare() {
+    var bar = doc.querySelector('[data-share]'); if (!bar) return;
+    var url = bar.getAttribute('data-url'), title = bar.getAttribute('data-title'), page = (doc.body && doc.body.getAttribute('data-page')) || location.pathname;
+    var menu = bar.querySelector('details'), sum = menu.querySelector('summary');
+    sum.addEventListener('click', function (e) {
+      /* Share sheet hanya untuk skrin sentuh (telefon/tablet); desktop dapat menu socmed */
+      var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      if (!navigator.share || !touch) return;
+      e.preventDefault();
+      navigator.share({ title: title, url: url }).then(function () { BQA.track('share', { method: 'native', page: page }); }, function () {});
+    });
+    doc.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; sum.focus(); } });
+    bar.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-share-to]');
+      if (a) { BQA.track('share', { method: a.getAttribute('data-share-to'), page: page }); menu.open = false; }
+      if (e.target.closest('[data-share-copy]')) {
+        menu.open = false;
+        BQA.copy(url).then(function () { BQA.toast(BQA.t('Link disalin. Tampal kat mana-mana socmed.', 'Link copied. Paste it anywhere.')); BQA.track('share', { method: 'copy', page: page }); });
+      }
+    });
+  }
+
   /* ---------- Kaunter pelawat (Abacus): kira sekali bagi setiap browser ---------- */
   var COUNTER = 'https://abacus.jasoncameron.dev/';
   function counted() { try { return !!localStorage.getItem('bqa-visit'); } catch (e) { return true; } }
@@ -456,7 +480,7 @@
   function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
     initTheme(); initNav(); initLessons(); initRateBlocks(); initReveal(); initHeaderScroll(); initCopyButtons();
-    initApp();
+    initApp(); initShare();
     /* Pelawat baru dikira walaupun mula dari page lain (homepage baca kiraan dalam tv-counter.js) */
     if (!counted() && !doc.querySelector('[data-visitors]')) BQA.visitors().catch(function () {});
     updatePill(); P.on(updatePill);
