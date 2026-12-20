@@ -820,7 +820,7 @@ def test_25e_counter_down_shows_last_known_count(page):
 
 
 # ---------- 26. Belanja Ayam Gepuk ----------
-@pytest.mark.parametrize('path', ['pages/sokong.html', 'en/pages/sokong.html'])
+@pytest.mark.parametrize('path', ['pages/sokong.html', 'en/pages/support.html'])
 def test_26_ayam_gepuk_page_picker(page, path):
     page.goto(path)
     expect(page.locator('.ayam-art svg')).to_be_visible()
@@ -998,7 +998,7 @@ def test_28_privacy_notice_page(page):
     expect(body.get_by_role('link', name='privacy@belajarqa.my').first).to_have_attribute('href', 'mailto:privacy@belajarqa.my')
     # Versi English
     body.get_by_role('link', name='English').first.click()
-    expect(page).to_have_url(re.compile(r'en/pages/privasi(\.html)?$'))
+    expect(page).to_have_url(re.compile(r'en/pages/privacy(\.html)?$'))
     expect(page.locator('h1')).to_have_text('Privacy notice')
     expect(page.locator('main')).to_contain_text('Your rights')
     expect(page.locator('footer').get_by_role('link', name='Privacy notice', exact=True)).to_be_visible()
@@ -1041,7 +1041,7 @@ def test_30_affiliate_links_are_disclosed():
     import pathlib
     root = pathlib.Path(__file__).resolve().parent.parent
     for rel, tag, foot, priv in [('pages/career.html', 'Link affiliate', 'link affiliate', 'pages/privasi.html'),
-                                 ('en/pages/career.html', 'Affiliate link', 'affiliate links', 'en/pages/privasi.html')]:
+                                 ('en/pages/career.html', 'Affiliate link', 'affiliate links', 'en/pages/privacy.html')]:
         src = (root / rel).read_text()
         links = re.findall(r'<a [^>]*href="https://s\.shopee\.com\.my/[^"]+"[^>]*>', src)
         assert links, rel
@@ -1114,13 +1114,13 @@ def test_31b_share_copy_and_tracking(page):
     assert page.errors == []
 
 
-@pytest.mark.parametrize('path', ['pages/privasi.html', 'pages/progress.html', 'en/pages/privasi.html', '404.html'])
+@pytest.mark.parametrize('path', ['pages/privasi.html', 'pages/progress.html', 'en/pages/privacy.html', '404.html'])
 def test_31c_no_share_bar_on_utility_pages(page, path):
     page.goto(path)
     assert page.locator('[data-share]').count() == 0
 
 
-@pytest.mark.parametrize('path', ['index.html', 'pages/tools.html', 'pages/learn.html', 'en/pages/sokong.html'])
+@pytest.mark.parametrize('path', ['index.html', 'pages/tools.html', 'pages/learn.html', 'en/pages/support.html'])
 def test_31d_share_bar_spacing_is_even(page, path):
     """Ruang atas dan bawah bar kongsi sama (±6px) dan tak terlalu besar."""
     page.goto(path)
@@ -1252,3 +1252,26 @@ def test_33b_english_reviews_address_and_old_link(page):
     page.goto('en/pages/ulasan#tulis')
     expect(page).to_have_url(re.compile(r'/en/pages/reviews#tulis$'))
     expect(page.locator('h1')).to_be_visible()
+
+
+@pytest.mark.parametrize('bm,en,link', [('privasi', 'privacy', 'Privacy notice'), ('sokong', 'support', None)])
+def test_33c_english_privacy_and_support_addresses(page, bm, en, link):
+    # Footer English bawa ke alamat English; butang BM/EN pasangkan kedua-dua arah
+    page.goto('en/pages/learn.html')
+    foot = page.locator('footer')
+    a = foot.get_by_role('link', name=link, exact=True) if link else foot.locator(f'a[href$="pages/{en}"]').first
+    a.click()
+    expect(page).to_have_url(re.compile(rf'/en/pages/{en}$'))
+    assert page.locator('link[rel=canonical]').get_attribute('href') == f'https://belajarqa.my/en/pages/{en}'
+    page.locator('.lang-seg a[data-lang-switch="ms"]').click()
+    expect(page).to_have_url(re.compile(rf'/pages/{bm}$'))
+    page.locator('.lang-seg a[data-lang-switch="en"]').click()
+    expect(page).to_have_url(re.compile(rf'/en/pages/{en}$'))
+    # Tiada link English yang masih guna alamat lama
+    html_ = '\n'.join((SITE / p).read_text(encoding='utf-8') for p in ('en/index.html', 'en/pages/learn.html', 'en/pages/reviews.html'))
+    assert not re.search(rf'href="(?:\.\./)?pages/{bm}["#?]', html_)
+    sm = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
+    assert f'/en/pages/{en}' in sm and f'/en/pages/{bm}<' not in sm
+    # Link lama masih jalan (redirect, simpan ?query dan #hash)
+    page.goto(f'en/pages/{bm}?terima=1#x')
+    expect(page).to_have_url(re.compile(rf'/en/pages/{en}\?terima=1#x$'))

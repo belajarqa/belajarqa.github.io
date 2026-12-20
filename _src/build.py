@@ -146,7 +146,7 @@ def share_block(meta, lang):
 
 # Alamat English yang berbeza dari BM (sumber kekal _src/pages/en/<nama BM>.html).
 # Alamat lama /en/<path BM> dapat page redirect supaya link lama tak rosak.
-EN_PATH = {'pages/ulasan.html': 'pages/reviews.html'}
+EN_PATH = {'pages/ulasan.html': 'pages/reviews.html', 'pages/privasi.html': 'pages/privacy.html', 'pages/sokong.html': 'pages/support.html'}
 EN_PATH_BM = {v: k for k, v in EN_PATH.items()}
 
 

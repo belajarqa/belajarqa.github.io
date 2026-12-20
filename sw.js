@@ -3,7 +3,7 @@
    - Page & data: cuba internet dulu (sentiasa terkini), guna salinan simpanan bila offline.
    - CSS/JS ada ?v=<hash>, jadi salinan simpanan selamat diguna terus.
    - Google Analytics/Tag Manager tak disentuh langsung. */
-var CACHE = 'bqa-7ccb609c98';
+var CACHE = 'bqa-9c5be4e7f6';
 var FONTS = 'bqa-fonts';
 var PRECACHE = [
  "/pages/automation",
@@ -28,9 +28,9 @@ var PRECACHE = [
  "/en/pages/learn",
  "/en/pages/manual-testing",
  "/en/pages/practice-lab",
- "/en/pages/privasi",
+ "/en/pages/privacy",
  "/en/pages/progress",
- "/en/pages/sokong",
+ "/en/pages/support",
  "/en/pages/start-here",
  "/en/pages/tools",
  "/en/pages/reviews",
@@ -49,7 +49,7 @@ var PRECACHE = [
  "/js/progress.js?v=51ed82e5",
  "/js/quiz.js?v=cf465cdd",
  "/js/reviews.js?v=1442705b",
- "/js/sync.js?v=f6087b4f",
+ "/js/sync.js?v=f5fdec00",
  "/js/tv-counter.js?v=df7870cc",
  "/data/cert-quiz.json",
  "/data/en/cert-quiz.json",

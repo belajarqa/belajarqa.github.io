@@ -367,7 +367,7 @@
     if (i < 1) return '';
     return e.slice(0, i > 2 ? 2 : 1) + '•••' + e.slice(i);
   }
-  var PRIVACY = (root.getAttribute('data-home') || '') + 'pages/privasi';
+  var PRIVACY = (root.getAttribute('data-home') || '') + (BQA.lang === 'en' ? 'pages/privacy' : 'pages/privasi');
   function ago(t) {
     if (!t) return '';
     var m = Math.round((Date.now() - t) / 60000);

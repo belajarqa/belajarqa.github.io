@@ -42,12 +42,12 @@
   </url>
   <url><loc>https://belajarqa.my/pages/privasi</loc><lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/privasi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/privasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/privasi"/>
   </url>
   <url><loc>https://belajarqa.my/pages/sokong</loc><lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/sokong"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/sokong"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/support"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/sokong"/>
   </url>
   <url><loc>https://belajarqa.my/pages/start-here</loc><lastmod>2026-12-06</lastmod>
@@ -105,9 +105,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/practice-lab"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/practice-lab"/>
   </url>
-  <url><loc>https://belajarqa.my/en/pages/privasi</loc><lastmod>2026-12-20</lastmod>
+  <url><loc>https://belajarqa.my/en/pages/privacy</loc><lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/privasi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/privasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/privasi"/>
   </url>
   <url><loc>https://belajarqa.my/en/pages/reviews</loc><lastmod>2026-12-20</lastmod>
@@ -115,15 +115,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/reviews"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/ulasan"/>
   </url>
-  <url><loc>https://belajarqa.my/en/pages/sokong</loc><lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/sokong"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/sokong"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/sokong"/>
-  </url>
   <url><loc>https://belajarqa.my/en/pages/start-here</loc><lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/start-here"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/start-here"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/start-here"/>
+  </url>
+  <url><loc>https://belajarqa.my/en/pages/support</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/sokong"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/sokong"/>
   </url>
   <url><loc>https://belajarqa.my/en/pages/tools</loc><lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/tools"/>
