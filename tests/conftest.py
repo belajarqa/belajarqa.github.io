@@ -12,6 +12,7 @@ SITE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'pages/start-here.html', 'pages/learn.html', 'pages/fundamentals.html',
          'pages/manual-testing.html', 'pages/automation.html', 'pages/tools.html', 'pages/practice-lab.html',
          'pages/career.html', 'pages/glossary.html', 'pages/progress.html', 'pages/sokong.html', 'pages/ulasan.html', 'pages/privasi.html', '404.html']
+EN_PATH = {'pages/ulasan.html': 'pages/reviews.html'}   # alamat English yang lain dari BM (sama macam _src/build.py)
 ANALYTICS = ('googletagmanager.com', 'google-analytics.com', 'analytics.google.com', 'doubleclick.net')
 
 

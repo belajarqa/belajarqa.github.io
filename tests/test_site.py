@@ -6,7 +6,7 @@ Run:  pip install playwright pytest && python -m pytest tests -v
 import csv, html, io, json, re, urllib.parse
 import pytest
 from playwright.sync_api import expect
-from conftest import PAGES, SITE, make_context
+from conftest import PAGES, SITE, EN_PATH, make_context
 
 
 # ---------- 1. Homepage rendering ----------
@@ -38,7 +38,7 @@ def test_02_desktop_navigation(page):
     expect(nav).to_be_visible()
     expect(page.locator('.nav-toggle')).to_be_hidden()
     expected = [('Start Here', 'start-here'), ('Learn', 'learn'), ('Practice Lab', 'practice-lab'),
-                ('QA Career', 'career'), ('Glossary', 'glossary'), ('Reviews', 'ulasan'), ('Home', '/')]
+                ('QA Career', 'career'), ('Glossary', 'glossary'), ('Reviews', 'pages/ulasan'), ('Home', '/')]
     for label, path in expected:
         page.locator('#site-nav').get_by_role('link', name=label, exact=True).click()
         expect(page).to_have_url(re.compile(re.escape(path) + '$'))
@@ -564,7 +564,7 @@ BM_WORDS = re.compile(r'\b(korang|kami|anda|dengan|untuk|belajar sekarang|pelaja
 
 @pytest.mark.parametrize('path', EN_PAGES)
 def test_20_english_pages_render(page, path):
-    page.goto('en/' + path.replace('.html', '').replace('index', ''))
+    page.goto('en/' + EN_PATH.get(path, path).replace('.html', '').replace('index', ''))
     expect(page.locator('html')).to_have_attribute('lang', 'en')
     page.wait_for_load_state('networkidle')
     main = page.locator('main').inner_text()
@@ -1154,7 +1154,7 @@ def _form_posts(page):
     return posts
 
 
-@pytest.mark.parametrize('path,empty', [('pages/ulasan.html', 'Belum ada ulasan lagi'), ('en/pages/ulasan.html', 'No reviews yet')])
+@pytest.mark.parametrize('path,empty', [('pages/ulasan.html', 'Belum ada ulasan lagi'), ('en/pages/reviews.html', 'No reviews yet')])
 def test_32_reviews_empty_state(page, path, empty):
     page.goto(path)
     expect(page.locator('[data-review-list]')).to_contain_text(empty)
@@ -1165,7 +1165,7 @@ def test_32_reviews_empty_state(page, path, empty):
 
 def test_32a_reviews_in_sitemap_and_footer():
     sm = (SITE / 'sitemap.xml').read_text()
-    assert 'https://belajarqa.my/pages/ulasan' in sm and 'https://belajarqa.my/en/pages/ulasan' in sm
+    assert 'https://belajarqa.my/pages/ulasan' in sm and 'https://belajarqa.my/en/pages/reviews' in sm and '/en/pages/ulasan' not in sm
     assert 'href="pages/ulasan"' in (SITE / 'index.html').read_text()
 
 
@@ -1213,7 +1213,7 @@ def test_32c_review_submit_goes_to_google_form(page):
 
 def test_32d_review_without_consent_is_private(page):
     posts = _form_posts(page)
-    page.goto('en/pages/ulasan.html')
+    page.goto('en/pages/reviews.html')
     form = page.locator('[data-review-form]')
     form.locator('label[for=r5]').click()
     form.locator('#rv-text').fill('Great site')
@@ -1236,3 +1236,19 @@ def test_33_desktop_menu_fits_on_one_line(page, width):
     assert r['sw'] <= width                      # tiada scroll ke tepi
     assert r['tallest'] < 40                     # label menu tak pecah dua baris
     assert r['navR'] <= r['actL']                # menu tak bertindih dengan butang kanan
+
+
+def test_33b_english_reviews_address_and_old_link(page):
+    # Menu English bawa ke /en/pages/reviews, butang BM/EN pasangkan dengan /pages/ulasan
+    page.goto('en/pages/learn.html')
+    page.locator('#site-nav').get_by_role('link', name='Reviews', exact=True).click()
+    expect(page).to_have_url(re.compile(r'/en/pages/reviews$'))
+    assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://belajarqa.my/en/pages/reviews'
+    page.locator('.lang-seg a[data-lang-switch="ms"]').click()
+    expect(page).to_have_url(re.compile(r'/pages/ulasan$'))
+    page.locator('.lang-seg a[data-lang-switch="en"]').click()
+    expect(page).to_have_url(re.compile(r'/en/pages/reviews$'))
+    # Link lama /en/pages/ulasan masih jalan (redirect, simpan #hash)
+    page.goto('en/pages/ulasan#tulis')
+    expect(page).to_have_url(re.compile(r'/en/pages/reviews#tulis$'))
+    expect(page.locator('h1')).to_be_visible()

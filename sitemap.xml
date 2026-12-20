@@ -62,7 +62,7 @@
   </url>
   <url><loc>https://belajarqa.my/pages/ulasan</loc><lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/ulasan"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/ulasan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/reviews"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/ulasan"/>
   </url>
   <url><loc>https://belajarqa.my/en/</loc><lastmod>2026-12-12</lastmod>
@@ -110,6 +110,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/privasi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/privasi"/>
   </url>
+  <url><loc>https://belajarqa.my/en/pages/reviews</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/ulasan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/reviews"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/ulasan"/>
+  </url>
   <url><loc>https://belajarqa.my/en/pages/sokong</loc><lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/sokong"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/sokong"/>
@@ -124,10 +129,5 @@
     <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/tools"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/tools"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/tools"/>
-  </url>
-  <url><loc>https://belajarqa.my/en/pages/ulasan</loc><lastmod>2026-12-20</lastmod>
-    <xhtml:link rel="alternate" hreflang="ms-MY" href="https://belajarqa.my/pages/ulasan"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/ulasan"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://belajarqa.my/pages/ulasan"/>
   </url>
 </urlset>

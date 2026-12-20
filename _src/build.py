@@ -144,7 +144,17 @@ def share_block(meta, lang):
             f'<div class="share-list">{links}<button type="button" data-share-copy aria-label="{S["copy"]}">{S["copy"]}</button></div></details></div>\n')
 
 
+# Alamat English yang berbeza dari BM (sumber kekal _src/pages/en/<nama BM>.html).
+# Alamat lama /en/<path BM> dapat page redirect supaya link lama tak rosak.
+EN_PATH = {'pages/ulasan.html': 'pages/reviews.html'}
+EN_PATH_BM = {v: k for k, v in EN_PATH.items()}
+
+
 def page_url(path, lang):
+    if lang == 'en':
+        path = EN_PATH.get(path, path)
+    else:
+        path = EN_PATH_BM.get(path, path)
     p = '' if path == 'index.html' else path.removesuffix('.html')
     return BASE + ('en/' if lang == 'en' else '') + p
 
@@ -383,9 +393,9 @@ def build_page(src, lang):
     else:
         root = home = meta.get('root', '../' if deep else '')
         has_pair = (HERE / 'pages' / 'en' / src.name).exists()
-        alt = ((('../en/' if deep else 'en/') + (meta['path'] if deep else '')) if has_pair else None)
+        alt = ((('../en/' if deep else 'en/') + (EN_PATH.get(meta['path'], meta['path']) if deep else '')) if has_pair else None)
     if 'noindex' in meta.get('robots', ''):
-        NOINDEX.add(('en/' if lang == 'en' else '') + meta['path'])
+        NOINDEX.add(('en/' + EN_PATH.get(meta['path'], meta['path'])) if lang == 'en' else meta['path'])
     elif not meta.get('jsonld'):
         meta['jsonld'] = page_jsonld(meta, body, lang)
     if '{modules}' in body:
@@ -443,8 +453,12 @@ def build_page(src, lang):
     page = re.sub(r'((?:href|src)="[^"]*?((?:css|js)/[a-z0-9-]+\.(?:css|js)))"',
                   lambda m: f'{m.group(1)}?v={asset_hash(m.group(2))}"', page)
     # URL bersih tanpa .html: GitHub Pages serve pages/learn.html untuk /pages/learn
+    if lang == 'en':
+        # Link ke page English lain (bukan link ../../ ke versi BM) guna alamat English
+        for bm, en in EN_PATH.items():
+            page = re.sub(r'(href="(?:\.\./)?)' + re.escape(bm.removesuffix('.html')) + r'(?:\.html)?(?=["#?])', r'\g<1>' + en.removesuffix('.html'), page)
     page = re.sub(r'(pages/[a-z0-9-]+)\.html', r'\1', page)
-    rel = ('en/' if lang == 'en' else '') + meta['path']
+    rel = ('en/' + EN_PATH.get(meta['path'], meta['path'])) if lang == 'en' else meta['path']
     dest = SITE / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(page, encoding='utf-8')
@@ -543,6 +557,20 @@ def lastmod(src):
     return d or datetime.date.fromtimestamp(src.stat().st_mtime).isoformat()
 
 
+def build_en_redirects():
+    """Alamat English lama (contoh /en/pages/ulasan) → alamat baru, termasuk ?query dan #hash."""
+    for bm, en in EN_PATH.items():
+        new, rel = page_url(bm, 'en'), en.split('/')[-1].removesuffix('.html')   # rel: folder sama, jalan juga secara tempatan
+        (SITE / 'en' / bm).write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{new}">
+<meta http-equiv="refresh" content="0; url={rel}">
+<script>location.replace('{rel}' + location.search + location.hash)</script>
+</head><body><p>This page has moved to <a href="{rel}">{new}</a>.</p></body></html>
+''', encoding='utf-8')
+
+
 def build():
     out = [build_page(src, 'ms') for src in sorted((HERE / 'pages').glob('*.html'))]
     out += [build_page(src, 'en') for src in sorted((HERE / 'pages' / 'en').glob('*.html'))]
@@ -554,10 +582,10 @@ def build():
         if p in NOINDEX:
             continue
         lang = 'en' if p.startswith('en/') else 'ms'
-        path = p[3:] if lang == 'en' else p
+        path = EN_PATH_BM.get(p[3:], p[3:]) if lang == 'en' else p   # path BM (kunci sumber)
         src = HERE / 'pages' / ('en' if lang == 'en' else '') / ('index.html' if path == 'index.html' else path.split('/')[-1])
         lines = [f'  <url><loc>{page_url(path, lang)}</loc><lastmod>{lastmod(src)}</lastmod>']
-        if p.removeprefix('en/') in out and 'en/' + path in out:
+        if path in out and 'en/' + EN_PATH.get(path, path) in out:
             lines += [f'    <xhtml:link rel="alternate" hreflang="ms-MY" href="{page_url(path, "ms")}"/>',
                       f'    <xhtml:link rel="alternate" hreflang="en" href="{page_url(path, "en")}"/>',
                       f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(path, "ms")}"/>']
@@ -565,6 +593,7 @@ def build():
     sm.append('</urlset>')
     (SITE / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
     build_short_links()
+    build_en_redirects()
     build_pwa(out)
     print('built:', ', '.join(out), '+ short links:', ', '.join('/' + k for k in SHORT))
 
