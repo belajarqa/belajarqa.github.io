@@ -1015,7 +1015,7 @@ def test_seo_jsonld_and_sitemap():
         assert 'WebPage' in types and 'BreadcrumbList' in types, rel
     sm = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
     assert 'pages/progress' not in sm                        # page noindex tak masuk sitemap
-    assert sm.count('<url>') == sm.count('<lastmod>') == 24
+    assert sm.count('<url>') == sm.count('<lastmod>') == 26
     assert '<xhtml:link rel="alternate" hreflang="en" href="https://belajarqa.my/en/pages/tools"/>' in sm
 
 
@@ -1135,3 +1135,90 @@ def test_31d_share_bar_spacing_is_even(page, path):
       return [r.top - ref, document.querySelector('footer').getBoundingClientRect().top - r.bottom];
     }""")
     assert abs(above - below) <= 6 and 24 <= above <= 64, (above, below)
+
+
+# ---------- 32. Page ulasan ----------
+DEMO_REVIEWS = {'reviews': [
+    {'name': 'Pengguna Demo A', 'rating': 5, 'text': 'Contoh ulasan untuk test <b>bukan sebenar</b>.', 'date': '2026-12', 'helped': ['Report bug / Bug reports']},
+    {'name': '', 'rating': 4, 'text': 'Contoh kedua.', 'date': '2026-11'},
+    {'name': 'Rosak', 'rating': 9, 'text': 'rating tak sah, tak dipapar'},
+]}
+
+
+def _form_posts(page):
+    posts = []
+    def handle(route):
+        posts.append(urllib.parse.parse_qs(route.request.post_data or '', keep_blank_values=True))
+        route.fulfill(status=200, body='ok')
+    page.route('https://docs.google.com/forms/**', handle)
+    return posts
+
+
+@pytest.mark.parametrize('path,empty', [('pages/ulasan.html', 'Belum ada ulasan lagi'), ('en/pages/ulasan.html', 'No reviews yet')])
+def test_32_reviews_empty_state(page, path, empty):
+    page.goto(path)
+    expect(page.locator('[data-review-list]')).to_contain_text(empty)
+    expect(page.locator('[data-review-draft]')).to_be_hidden()           # soalan baru dah ada dalam Google Form
+    assert 'noindex' not in page.locator('meta[name=robots]').get_attribute('content')
+    assert page.errors == []
+
+
+def test_32a_reviews_in_sitemap_and_footer():
+    sm = (SITE / 'sitemap.xml').read_text()
+    assert 'https://belajarqa.my/pages/ulasan' in sm and 'https://belajarqa.my/en/pages/ulasan' in sm
+    assert 'href="pages/ulasan"' in (SITE / 'index.html').read_text()
+
+
+def test_32b_reviews_list_renders_and_escapes(page):
+    page.route('**/data/reviews.json', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(DEMO_REVIEWS)))
+    page.goto('pages/ulasan.html')
+    cards = page.locator('.review-card')
+    expect(cards).to_have_count(2)                                     # rating 9 ditapis
+    expect(page.locator('[data-review-summary]')).to_contain_text('4.5')
+    expect(page.locator('[data-review-summary]')).to_contain_text('dari 2 ulasan')
+    expect(cards.nth(0)).to_contain_text('<b>bukan sebenar</b>')       # HTML dipapar sebagai teks
+    expect(cards.nth(0).locator('.rv-tag')).to_have_text('Report bug')
+    expect(cards.nth(1)).to_contain_text('Tanpa nama')
+    assert page.errors == []
+
+
+def test_32c_review_submit_goes_to_google_form(page):
+    posts = _form_posts(page)
+    page.goto('pages/ulasan.html')
+    page.evaluate("window.__ev = []; window.track = (n, p) => window.__ev.push([n, p])")
+    form = page.locator('[data-review-form]')
+    form.locator('button[type=submit]').click()
+    expect(form.locator('[data-err=rating]')).to_be_visible()          # rating wajib
+    assert posts == []
+    form.locator('label[for=r4]').click()
+    expect(form.locator('[data-stars]')).to_have_attribute('data-v', '4')
+    form.locator('#rv-text').fill('Bahagian bug report sangat membantu.')
+    form.locator('#rv-name').fill('Aina')
+    form.locator('.chip-check', has_text='Report bug').click()
+    form.locator('input[name=consent]').check()
+    form.locator('button[type=submit]').click()
+    expect(page.locator('[data-review-done] [data-done-public]')).to_be_visible()
+    assert len(posts) == 1
+    q = posts[0]
+    assert q['entry.757660775'] == ['4']
+    assert q['entry.527291905'] == ['Report bug / Bug reports']
+    assert q['entry.1417717553'] == ['Bahasa Melayu']
+    assert q['entry.483267535'] == ['Bahagian bug report sangat membantu.']   # ulasan
+    assert q['entry.47003347'] == ['Aina']                                     # nama paparan
+    assert q['entry.1400825463'] == ['Ya, boleh papar / Yes, you may show it'] # setuju dipapar
+    assert 'entry.1166746553' not in q and 'entry.28459034' not in q           # cadangan & emel kosong tak dihantar
+    ev = [e for e in page.evaluate('window.__ev') if e[0] == 'review_submit']
+    assert ev == [['review_submit', {'rating': 4, 'consent': True, 'has_text': True}]]
+
+
+def test_32d_review_without_consent_is_private(page):
+    posts = _form_posts(page)
+    page.goto('en/pages/ulasan.html')
+    form = page.locator('[data-review-form]')
+    form.locator('label[for=r5]').click()
+    form.locator('#rv-text').fill('Great site')
+    form.locator('button[type=submit]').click()
+    expect(page.locator('[data-review-done] [data-done-private]')).to_be_visible()
+    assert posts[0]['entry.1417717553'] == ['English']
+    assert posts[0]['entry.483267535'] == ['Great site']
+    assert 'entry.1400825463' not in posts[0]                                  # tak setuju: tiada persetujuan dihantar

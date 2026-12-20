@@ -3,7 +3,7 @@
    - Page & data: cuba internet dulu (sentiasa terkini), guna salinan simpanan bila offline.
    - CSS/JS ada ?v=<hash>, jadi salinan simpanan selamat diguna terus.
    - Google Analytics/Tag Manager tak disentuh langsung. */
-var CACHE = 'bqa-20584e075b';
+var CACHE = 'bqa-e7e79690d8';
 var FONTS = 'bqa-fonts';
 var PRECACHE = [
  "/pages/automation",
@@ -19,6 +19,7 @@ var PRECACHE = [
  "/pages/sokong",
  "/pages/start-here",
  "/pages/tools",
+ "/pages/ulasan",
  "/en/pages/automation",
  "/en/pages/career",
  "/en/pages/fundamentals",
@@ -32,7 +33,8 @@ var PRECACHE = [
  "/en/pages/sokong",
  "/en/pages/start-here",
  "/en/pages/tools",
- "/css/components.css?v=d3d5cf20",
+ "/en/pages/ulasan",
+ "/css/components.css?v=aad1a311",
  "/css/style.css?v=e51a2fd6",
  "/js/assessment.js?v=aaa7331a",
  "/js/ayam.js?v=395e0c9a",
@@ -46,6 +48,7 @@ var PRECACHE = [
  "/js/playground.js?v=43187323",
  "/js/progress.js?v=51ed82e5",
  "/js/quiz.js?v=cf465cdd",
+ "/js/reviews.js?v=1442705b",
  "/js/sync.js?v=f6087b4f",
  "/js/tv-counter.js?v=df7870cc",
  "/data/cert-quiz.json",
@@ -56,6 +59,7 @@ var PRECACHE = [
  "/data/glossary.json",
  "/data/lessons.json",
  "/data/quiz.json",
+ "/data/reviews.json",
  "/manifest.webmanifest",
  "/assets/icons/icon-192.png",
  "/assets/icons/apple-touch-icon.png"

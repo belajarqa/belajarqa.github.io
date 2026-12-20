@@ -1,0 +1,94 @@
+<!--meta {"path":"pages/ulasan.html","page":"ulasan","nav":"","scripts":["reviews.js"],
+"title":"Ulasan pengguna | Belajar QA",
+"description":"Apa kata pengguna tentang Belajar QA, dan tempat untuk kongsi ulasan korang sendiri."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Ulasan</p>
+    <span class="eyebrow">Ulasan</span>
+    <h1>Apa kata pengguna</h1>
+    <p class="lead">Ulasan jujur dari orang yang belajar QA kat sini. Dah guna Belajar QA? Kongsi pengalaman korang di bawah.</p>
+  </div>
+</div>
+<section class="section tight">
+  <div class="wrap" data-reviews="{reviews}" {reviews:draft}>
+    <div class="box note review-draft" data-review-draft hidden><b>Draf:</b> page ni belum aktif. Soalan “nama paparan”, “ulasan” dan “setuju dipapar” perlu ditambah dalam Google Form dulu.</div>
+
+    <div class="review-summary" data-review-summary hidden></div>
+    <div class="review-list" data-review-list aria-live="polite">
+      <p class="muted">Memuatkan ulasan…</p>
+    </div>
+    <noscript><p class="muted">Ulasan perlukan JavaScript.</p></noscript>
+
+    <div class="review-bottom">
+    <form class="card review-form" id="tulis" data-review-form novalidate>
+      <h2>Tulis ulasan</h2>
+      <p class="muted">Ambil masa kurang dari 1 minit. Ulasan dipapar selepas kami semak.</p>
+
+      <fieldset class="field stars-field">
+        <legend class="label">Rating korang <span aria-hidden="true">*</span></legend>
+        <div class="stars" data-stars>
+          <input type="radio" name="rating" id="r1" value="1" required><label for="r1" title="1 bintang"><span class="sr-only">1 bintang</span></label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 bintang"><span class="sr-only">2 bintang</span></label>
+          <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 bintang"><span class="sr-only">3 bintang</span></label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 bintang"><span class="sr-only">4 bintang</span></label>
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 bintang"><span class="sr-only">5 bintang</span></label>
+        </div>
+        <span class="hint field-error" data-err="rating" hidden>Pilih rating dulu.</span>
+      </fieldset>
+
+      <div class="field">
+        <label for="rv-text">Ulasan korang</label>
+        <textarea id="rv-text" name="review" maxlength="600" placeholder="Contoh: Saya switch dari admin ke QA. Bahagian test case dan bug report paling membantu."></textarea>
+        <span class="hint"><span data-count>0</span>/600</span>
+      </div>
+
+      <div class="field">
+        <label for="rv-name">Nama paparan</label>
+        <input type="text" id="rv-name" name="name" maxlength="40" placeholder="Contoh: Aina, Johor" autocomplete="nickname">
+        <span class="hint">Boleh guna nama samaran. Kosongkan untuk “Tanpa nama”.</span>
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">Bahagian mana yang paling membantu?</legend>
+        <div class="chips chip-checks">{reviews:helped}</div>
+      </fieldset>
+
+      <details class="review-more">
+        <summary>Cadangan atau emel (tak dipapar)</summary>
+        <div class="field">
+          <label for="rv-improve">Apa yang perlu kami tambah atau perbaiki?</label>
+          <textarea id="rv-improve" name="improve" maxlength="1000"></textarea>
+        </div>
+        <div class="field">
+          <label for="rv-email">Emel (pilihan, kalau nak kami balas)</label>
+          <input type="email" id="rv-email" name="email" autocomplete="email">
+          <span class="hint">Emel tak dipapar. Hanya untuk kami balas.</span>
+        </div>
+      </details>
+
+      <label class="consent"><input type="checkbox" name="consent" value="yes"> <span>Saya setuju ulasan, rating dan nama paparan ni dipapar di Belajar QA. Kalau tak tick, ulasan dihantar sebagai feedback peribadi je.</span></label>
+
+      <div class="btn-row">
+        <button type="submit" class="btn">Hantar ulasan</button>
+      </div>
+      <p class="hint">Dihantar melalui Google Forms. Baca <a href="{root}pages/privasi.html">notis privasi</a>.</p>
+    </form>
+      <aside class="card review-how">
+        <h2>Macam mana ulasan dipapar?</h2>
+        <ol>
+          <li><b>Korang hantar</b> ulasan dan tick “setuju dipapar”.</li>
+          <li><b>Kami semak</b> dulu: buang spam dan apa-apa maklumat peribadi.</li>
+          <li><b>Ulasan keluar</b> di page ni, biasanya dalam beberapa hari.</li>
+        </ol>
+        <p class="muted">Emel dan cadangan tak pernah dipapar. Nak ulasan dibuang? Beritahu kami melalui <a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">borang feedback</a>.</p>
+      </aside>
+    </div>
+
+    <div class="box tip review-done" data-review-done hidden role="status" tabindex="-1">
+      <h2>Terima kasih! 🙌</h2>
+      <p data-done-public>Ulasan korang dah sampai. Kami akan papar di sini selepas semak, biasanya dalam beberapa hari.</p>
+      <p data-done-private hidden>Feedback korang dah sampai. Kami tak papar feedback ni sebab korang tak tick setuju.</p>
+    </div>
+    <div class="box warn" data-review-error hidden role="alert">Tak dapat hantar sekarang. Cuba lagi, atau guna <a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Google Form</a>.</div>
+  </div>
+</section>

@@ -40,6 +40,23 @@ COFFEE = 'https://buymeacoffee.com/belajarqa'
 # Selagi semua kosong, butang guna Buy Me a Coffee (COFFEE).
 AYAM = {'price': 10, 'links': {'1': 'https://toyyibpay.com/belajarqa-1set', '2': 'https://toyyibpay.com/belajarqa-2set', '5': 'https://toyyibpay.com/belajarqa-5set', 'custom': 'https://toyyibpay.com/belajarqa-ayamgepuk'}}
 TELEGRAM = 'https://t.me/belajarqa'
+# Page ulasan (pages/ulasan): borang di page hantar terus ke Google Form feedback yang sama.
+# 'name', 'review', 'consent' = entry ID soalan baru (nama paparan, ulasan awam, setuju dipapar).
+# Kosong = soalan belum ditambah dalam Google Form, jadi page kekal DRAF (noindex, tiada link dalam menu).
+REVIEWS = {
+    'action': 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/formResponse',
+    'rating': 'entry.757660775', 'helped': 'entry.527291905', 'improve': 'entry.1166746553',
+    'lang': 'entry.1417717553', 'email': 'entry.28459034',
+    'name': 'entry.47003347', 'review': 'entry.483267535', 'consent': 'entry.1400825463',
+    'consent_yes': 'Ya, boleh papar / Yes, you may show it',
+    'lang_values': {'ms': 'Bahasa Melayu', 'en': 'English'},
+    'helped_options': ['Asas (SDLC, jenis testing) / QA Fundamentals', 'Tulis test case / Writing test cases', 'Report bug / Bug reports',
+                       'Tools asas / QA Tools', 'Automation dan AI / Automation & AI', 'Roadmap 6 bulan / 6-month roadmap',
+                       'Switch dari bidang non-IT / Switching from a non-IT career', 'Kuiz / Quiz', 'Glosari / Glossary', 'Practice Lab',
+                       'Sijil modul / Module certificates', 'Ebook percuma / Free ebook', 'App (install, offline)',
+                       'Simpan progress dalam akaun / Account & progress sync', 'Versi English / English version'],
+}
+REVIEWS_READY = all(REVIEWS[k] for k in ('name', 'review', 'consent'))
 FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform'
 
 ICON_MOON = '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
@@ -52,7 +69,7 @@ STR = {
                theme='Pilih tema', t_light='Cerah', t_dark='Gelap', t_parade='Parade Hitam', t_parade_d='Pancaragam hitam &amp; perak', open_menu='Buka menu', switch='EN', switch_lang='en', switch_label='Read this page in English',
                tagline='Belajar. Praktis. Jadi QA. Platform belajar software testing percuma dalam Bahasa Melayu untuk newbie dan career switcher non-IT.',
                f_learn='Belajar', f_practice='Praktis &amp; kerjaya', f_about='Tentang &amp; hubungi', my_progress='Progress saya',
-               resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', telegram='Channel Telegram', coffee='Belanja Ayam Gepuk 🍗',
+               resources='Resources luar', about='Tentang Belajar QA', feedback='Bagi feedback', reviews='Ulasan pengguna', telegram='Channel Telegram', coffee='Belanja Ayam Gepuk 🍗',
                note1='Kandungan ni panduan umum je, bukan jaminan dapat kerja. Sesetengah link ialah link affiliate.', note2='Progress disimpan dalam browser korang sahaja.',
                privacy='<b>Privasi:</b> Website ni guna Google Analytics (termasuk Google signals) untuk tahu berapa ramai pelawat, dari mana mereka datang dan anggaran umur, jantina dan minat secara kasar. Kaunter pelawat di homepage guna Abacus (abacus.jasoncameron.dev), yang kira sekali bagi setiap browser. Kami tak kumpul nama, email atau maklumat peribadi korang. <a href="https://policies.google.com/technologies/partner-sites?hl=ms" target="_blank" rel="noopener noreferrer">Cara Google guna data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=ms" target="_blank" rel="noopener noreferrer">Tak nak dijejak</a>',
                privacy_link='Notis privasi', privacy_full='Notis privasi penuh',
@@ -62,7 +79,7 @@ STR = {
                theme='Choose theme', t_light='Light', t_dark='Dark', t_parade='Midnight Parade', t_parade_d='Black &amp; silver marching band', open_menu='Open menu', switch='BM', switch_lang='ms', switch_label='Baca page ni dalam Bahasa Melayu',
                tagline='Learn. Practise. Become a QA. A free software testing learning platform for beginners and non-IT career switchers.',
                f_learn='Learn', f_practice='Practice &amp; career', f_about='About &amp; contact', my_progress='My progress',
-               resources='External resources', about='About Belajar QA', feedback='Give feedback', telegram='Telegram channel', coffee='Treat us to Ayam Gepuk 🍗',
+               resources='External resources', about='About Belajar QA', feedback='Give feedback', reviews='Reviews', telegram='Telegram channel', coffee='Treat us to Ayam Gepuk 🍗',
                note1='This content is general guidance only, not a job guarantee. Some links are affiliate links.', note2='Your progress is saved in your browser only.',
                privacy='<b>Privacy:</b> This site uses Google Analytics (including Google signals) to see how many people visit, where they come from, and rough age, gender and interest groups. The visitor counter on the home page uses Abacus (abacus.jasoncameron.dev) and counts each browser once. We do not collect your name, email or other personal details. <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a>',
                privacy_link='Privacy notice', privacy_full='Full privacy notice',
@@ -102,7 +119,7 @@ SHARE_STR = {
 
 
 def share_block(meta, lang):
-    if meta['page'] in SHARE_SKIP:
+    if meta['page'] in SHARE_SKIP or 'noindex' in meta.get('robots', ''):
         return ''
     S = SHARE_STR[lang]
     url, title = page_url(meta['path'], lang), meta['title']
@@ -299,6 +316,7 @@ def footer(meta, root, lang='ms', home=''):
         <ul>
           <li><a href="{home}index.html#about">{L['about']}</a></li>
           <li><a href="{home}index.html#ebook">{L['ebook']}</a></li>
+          <li><a href="{home}pages/ulasan.html">{L['reviews']}</a></li>
           <li><a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{L['feedback']}</a></li>
           <li><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer">{L['telegram']}</a></li>
           <li><a href="{home}pages/sokong.html">{L['coffee']}</a></li>
@@ -353,6 +371,8 @@ def build_page(src, lang):
         raise SystemExit(f'{src}: missing <!--meta {{...}} --> block')
     meta = json.loads(m.group(1))
     body = text[m.end():]
+    if '{reviews}' in body and not REVIEWS_READY:
+        meta['robots'] = 'noindex, nofollow'   # draf: jangan index sampai soalan baru ada dalam Google Form
     deep = meta['path'].startswith('pages/')
     # root = akar aset (css/js/data, sentiasa di akar repo); home = akar link page ikut bahasa
     if lang == 'en':
@@ -402,6 +422,14 @@ def build_page(src, lang):
         else:
             c = f'<a href="{FEEDBACK}" target="_blank" rel="noopener noreferrer">{"the feedback form" if lang == "en" else "borang feedback"}</a>'
         body = body.replace('{contact}', c)
+    if '{reviews}' in body:
+        idx = 1 if lang == 'en' else 0
+        chips = ''.join(f'<label class="chip-check"><input type="checkbox" name="helped" value="{html.escape(o, quote=True)}"><span>{html.escape(o.split(" / ")[idx] if " / " in o else o)}</span></label>'
+                        for o in REVIEWS['helped_options'])
+        cfg = {k: v for k, v in REVIEWS.items() if k != 'helped_options'}
+        cfg['lang_value'] = REVIEWS['lang_values'][lang]
+        body = (body.replace('{reviews}', html.escape(json.dumps(cfg), quote=True)).replace('{reviews:helped}', chips)
+                .replace('{reviews:draft}', '' if REVIEWS_READY else 'data-draft'))
     if '{ayam' in body:
         p = AYAM['price']
         body = (body.replace('{ayam}', html.escape(json.dumps(AYAM), quote=True))

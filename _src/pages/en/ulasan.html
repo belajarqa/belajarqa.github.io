@@ -1,0 +1,94 @@
+<!--meta {"path":"pages/ulasan.html","page":"ulasan","nav":"","scripts":["reviews.js"],
+"title":"User reviews | Belajar QA",
+"description":"What people say about Belajar QA, and a place to share your own review."} -->
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="{root}index.html">Home</a> / Reviews</p>
+    <span class="eyebrow">Reviews</span>
+    <h1>What learners say</h1>
+    <p class="lead">Honest reviews from people learning QA here. Used Belajar QA? Share your experience below.</p>
+  </div>
+</div>
+<section class="section tight">
+  <div class="wrap" data-reviews="{reviews}" {reviews:draft}>
+    <div class="box note review-draft" data-review-draft hidden><b>Draft:</b> this page is not live yet. The “display name”, “review” and “consent to show” questions need to be added to the Google Form first.</div>
+
+    <div class="review-summary" data-review-summary hidden></div>
+    <div class="review-list" data-review-list aria-live="polite">
+      <p class="muted">Loading reviews…</p>
+    </div>
+    <noscript><p class="muted">Reviews need JavaScript.</p></noscript>
+
+    <div class="review-bottom">
+    <form class="card review-form" id="tulis" data-review-form novalidate>
+      <h2>Write a review</h2>
+      <p class="muted">Takes less than 1 minute. Reviews appear after we check them.</p>
+
+      <fieldset class="field stars-field">
+        <legend class="label">Your rating <span aria-hidden="true">*</span></legend>
+        <div class="stars" data-stars>
+          <input type="radio" name="rating" id="r1" value="1" required><label for="r1" title="1 star"><span class="sr-only">1 star</span></label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2 stars"><span class="sr-only">2 stars</span></label>
+          <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3 stars"><span class="sr-only">3 stars</span></label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4 stars"><span class="sr-only">4 stars</span></label>
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5 stars"><span class="sr-only">5 stars</span></label>
+        </div>
+        <span class="hint field-error" data-err="rating" hidden>Choose a rating first.</span>
+      </fieldset>
+
+      <div class="field">
+        <label for="rv-text">Your review</label>
+        <textarea id="rv-text" name="review" maxlength="600" placeholder="For example: I switched from admin work to QA. The test case and bug report lessons helped most."></textarea>
+        <span class="hint"><span data-count>0</span>/600</span>
+      </div>
+
+      <div class="field">
+        <label for="rv-name">Display name</label>
+        <input type="text" id="rv-name" name="name" maxlength="40" placeholder="For example: Aina, Johor" autocomplete="nickname">
+        <span class="hint">A nickname is fine. Leave empty to show “Anonymous”.</span>
+      </div>
+
+      <fieldset class="field">
+        <legend class="label">Which parts helped you most?</legend>
+        <div class="chips chip-checks">{reviews:helped}</div>
+      </fieldset>
+
+      <details class="review-more">
+        <summary>Suggestions or email (not shown)</summary>
+        <div class="field">
+          <label for="rv-improve">What should we add or improve?</label>
+          <textarea id="rv-improve" name="improve" maxlength="1000"></textarea>
+        </div>
+        <div class="field">
+          <label for="rv-email">Email (optional, if you'd like a reply)</label>
+          <input type="email" id="rv-email" name="email" autocomplete="email">
+          <span class="hint">Your email is never shown. We only use it to reply.</span>
+        </div>
+      </details>
+
+      <label class="consent"><input type="checkbox" name="consent" value="yes"> <span>I agree that my review, rating and display name may be shown on Belajar QA. If you leave this unticked, your review is sent as private feedback only.</span></label>
+
+      <div class="btn-row">
+        <button type="submit" class="btn">Send review</button>
+      </div>
+      <p class="hint">Sent through Google Forms. Read the <a href="{root}pages/privasi.html">privacy notice</a>.</p>
+    </form>
+      <aside class="card review-how">
+        <h2>How are reviews shown?</h2>
+        <ol>
+          <li><b>You send</b> a review and tick “ok to show”.</li>
+          <li><b>We check it</b> first: we remove spam and any personal details.</li>
+          <li><b>It appears</b> on this page, usually within a few days.</li>
+        </ol>
+        <p class="muted">Emails and suggestions are never shown. Want a review removed? Tell us through the <a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">feedback form</a>.</p>
+      </aside>
+    </div>
+
+    <div class="box tip review-done" data-review-done hidden role="status" tabindex="-1">
+      <h2>Thank you! 🙌</h2>
+      <p data-done-public>Your review has arrived. We will show it here after checking, usually within a few days.</p>
+      <p data-done-private hidden>Your feedback has arrived. We will not show it because you did not tick the consent box.</p>
+    </div>
+    <div class="box warn" data-review-error hidden role="alert">Could not send right now. Try again, or use the <a href="https://docs.google.com/forms/d/e/1FAIpQLScKTR1RsyawZIUmAIvJ995n3M2REhDTOSoOBnSYVwjmrskr-w/viewform" target="_blank" rel="noopener noreferrer">Google Form</a>.</div>
+  </div>
+</section>
